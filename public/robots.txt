@@ -1,0 +1,5 @@
+# The Atlas databases are published for use through the site itself.
+# Bulk collection of the databases is not permitted — see the Terms of Use.
+User-agent: *
+Disallow: /api/sales/
+Disallow: /data/sales/
