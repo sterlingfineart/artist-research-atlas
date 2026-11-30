@@ -9,6 +9,7 @@ const { degrees } = require('./lib/degrees');
 const report = require('./lib/report');
 const ai = require('./lib/ai');
 const mail = require('./lib/mail');
+const sales = require('./lib/sales');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const PUBLIC = path.join(__dirname, 'public');
@@ -45,6 +46,23 @@ function limited(ip) {
   return h.length > 120;
 }
 
+/* Stricter budget for the sales archive: the deep corpora are served
+ * page by page (at most 50 records per request) and must not be
+ * harvestable at bulk speed. 60 requests/minute/IP on top of the
+ * global API limit — a determined harvester is slowed to at most
+ * ~3,000 records a minute, and the counts/search endpoints expose
+ * nothing beyond what one page shows. */
+const SALES_WINDOW = 60000;
+const SALES_MAX = 60;
+const salesHits = new Map();
+function salesLimited(ip) {
+  const now = Date.now();
+  const h = (salesHits.get(ip) || []).filter((t) => now - t < SALES_WINDOW);
+  h.push(now);
+  salesHits.set(ip, h);
+  return h.length > SALES_MAX;
+}
+
 const routes = {
   '/api/health': async () => ({ ok: true }),
   '/api/config': async () => ({ ai: ai.enabled(), aiModel: ai.enabled() ? ai.model : null }),
@@ -67,6 +85,26 @@ const routes = {
   '/api/report/catalogue': async (u) => report.catalogue(need(params(u))),
   '/api/report/lifetime': async (u) => report.lifetime(need(params(u))),
   '/api/report/synthesis': async (u) => ai.synthesize(params(u)),
+  /* Historic Art Sales — the protected serving layer (lib/sales.js).
+   * pageSize is hard-capped at 50 in the store; no endpoint returns an
+   * unbounded result set, and no corpus file is statically served. */
+  '/api/sales/search': async (u) => sales.search({
+    q: u.searchParams.get('q') || '',
+    source: u.searchParams.get('source') || 'all',
+    page: u.searchParams.get('page'),
+    pageSize: u.searchParams.get('pageSize'),
+  }),
+  '/api/sales/counts': async () => sales.counts(),
+  '/api/sales/today': async (u) => {
+    const m = parseInt(u.searchParams.get('m') || '', 10);
+    const d = parseInt(u.searchParams.get('d') || '', 10);
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) throw Object.assign(new Error('Bad date'), { status: 400 });
+    return sales.today(m, d);
+  },
+  '/api/sales/random': async (u) => sales.random({
+    pic: u.searchParams.get('pic') === '1',
+    avoid: u.searchParams.get('avoid') || null,
+  }),
 };
 function need(p) {
   if (!p.name) throw Object.assign(new Error('Missing name'), { status: 400 });
@@ -147,6 +185,9 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname.startsWith('/api/')) {
     const ip = req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress;
     if (limited(ip)) return send(res, 429, { error: 'Too many requests — please wait a minute.' });
+    if (url.pathname.startsWith('/api/sales/') && salesLimited(ip)) {
+      return send(res, 429, { error: 'Too many sales requests — please wait a minute.' });
+    }
     if (url.pathname === '/api/feedback') {
       if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
       return handleFeedback(req, res, ip);
@@ -163,6 +204,13 @@ const server = http.createServer(async (req, res) => {
       console.log(`${req.method} ${url.pathname}${url.search.slice(0, 80)} ${Date.now() - t0}ms`);
     }
     return;
+  }
+  // The removed bulk sales corpora must answer a plain 404, not the
+  // SPA fallback page: only the reference files that stayed public
+  // (conversions, picture matches) may be served from /data/sales/.
+  if (url.pathname.startsWith('/data/sales/') && url.pathname.endsWith('.json')
+    && !['conversions.json', 'picture-matches.json'].includes(path.basename(url.pathname))) {
+    return send(res, 404, { error: 'Not found' });
   }
   // static files
   let file = path.normalize(path.join(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname));
@@ -187,4 +235,7 @@ server.listen(PORT, '0.0.0.0', () => {
   // (never blocks startup).
   warmCountryFacets();
   warmBrowseCache();
+  // Load the sales serving store (indexes only; record bodies stay on
+  // disk). Sales routes answer 503 until this finishes — a few seconds.
+  sales.init().catch((e) => console.error('sales store failed to load:', e));
 });
