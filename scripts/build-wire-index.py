@@ -10,9 +10,12 @@ pages serve — the source databases are never modified):
   public/data/loan/all.json                       Graves, Loan Exhibitions
   public/data/ra/<year>.json                      Royal Academy dictionary
   public/data/salon/<year>.json                   Paris Salon livrets
-  public/data/sales/graves-vol{1,2,3}.json        Graves, Art Sales
-  public/data/sales/redford-vol2.json             Redford, Art Sales
-  public/data/sales/modern.json                   verified modern sales
+  data/sales/graves-vol{1,2,3}.json               Graves, Art Sales
+  data/sales/redford-vol2.json                    Redford, Art Sales
+  data/sales/modern.json                          verified modern sales
+  (the sales corpora moved server-side in Nov 2026 — they are no longer
+  published files; the canonical copies live in data/sales/, and the
+  tab is served by lib/sales.js from data/sales/store/)
 
 Writes a server-side index under data/wire/ (not public/, like the
 Browse result cache):
@@ -352,11 +355,12 @@ def build_salon(idx):
             idx.stats['salon'] += 1
 
 SALES_FILES = ['graves-vol1', 'graves-vol2', 'graves-vol3', 'redford-vol2']
+SALES_DIR = os.path.join(ROOT, 'data', 'sales')
 
 def build_sales(idx):
-    manifest = {s['id']: s for s in json.load(open(os.path.join(PUB, 'sales', 'index.json')))['sources']}
+    manifest = {s['id']: s for s in json.load(open(os.path.join(SALES_DIR, 'index.json')))['sources']}
     for sid in SALES_FILES:
-        d = json.load(open(os.path.join(PUB, 'sales', sid + '.json')))
+        d = json.load(open(os.path.join(SALES_DIR, sid + '.json')))
         label = manifest.get(sid, {}).get('label') or d.get('label') or sid
         short = manifest.get(sid, {}).get('short') or label
         for r in d['records']:
@@ -385,7 +389,7 @@ def build_sales(idx):
                            'pb': buyer or '', 'ow': owner or ''})
             idx.stats['sales'] += 1
     # Modern landmark sales (object records, natural-order names).
-    d = json.load(open(os.path.join(PUB, 'sales', 'modern.json')))
+    d = json.load(open(os.path.join(SALES_DIR, 'modern.json')))
     for r in d['records']:
         ikey = idx.identity(r.get('artist') or '')
         y = int(str(r.get('sale_date') or '')[:4]) or None
