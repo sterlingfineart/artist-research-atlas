@@ -1,0 +1,227 @@
+{
+ "sources": [
+  {
+   "id": "redford-vol2",
+   "file": "redford-vol2.json",
+   "label": "Redford, Art Sales, Vol. II (1888)",
+   "short": "Redford II",
+   "count": 23957,
+   "years": [
+    1505,
+    1889
+   ],
+   "blurb": "George Redford, “Art Sales” (1888), Vol. II — sales records as printed, parsed from the published volume.",
+   "kind": "historic",
+   "wire": true,
+   "artistsFile": "redford-vol2.artists.json",
+   "parts": [
+    {
+     "jsonl": "redford-vol2.part-000.jsonl",
+     "idx": "redford-vol2.part-000.idx.json",
+     "count": 23957
+    }
+   ]
+  },
+  {
+   "id": "graves-vol1",
+   "file": "graves-vol1.json",
+   "label": "Graves, Art Sales, Vol. I (1918)",
+   "short": "Graves I",
+   "count": 14621,
+   "years": [
+    1314,
+    1910
+   ],
+   "blurb": "Algernon Graves, “Art Sales”, Vol. I (A–G) — every record verified against the page image.",
+   "kind": "historic",
+   "wire": true,
+   "artistsFile": "graves-vol1.artists.json",
+   "parts": [
+    {
+     "jsonl": "graves-vol1.part-000.jsonl",
+     "idx": "graves-vol1.part-000.idx.json",
+     "count": 14621
+    }
+   ]
+  },
+  {
+   "id": "graves-vol2",
+   "file": "graves-vol2.json",
+   "label": "Graves, Art Sales, Vol. II (1921)",
+   "short": "Graves II",
+   "count": 14607,
+   "years": [
+    1709,
+    1913
+   ],
+   "blurb": "Algernon Graves, “Art Sales”, Vol. II (H–REME) — every record verified against the page image.",
+   "kind": "historic",
+   "wire": true,
+   "artistsFile": "graves-vol2.artists.json",
+   "parts": [
+    {
+     "jsonl": "graves-vol2.part-000.jsonl",
+     "idx": "graves-vol2.part-000.idx.json",
+     "count": 14607
+    }
+   ]
+  },
+  {
+   "id": "graves-vol3",
+   "file": "graves-vol3.json",
+   "label": "Graves, Art Sales, Vol. III (1921)",
+   "short": "Graves III",
+   "count": 13520,
+   "years": [
+    1709,
+    1913
+   ],
+   "blurb": "Algernon Graves, “Art Sales”, Vol. III (REYNOLDS–ZURBARAN) — every record verified against the page image.",
+   "kind": "historic",
+   "wire": true,
+   "artistsFile": "graves-vol3.artists.json",
+   "parts": [
+    {
+     "jsonl": "graves-vol3.part-000.jsonl",
+     "idx": "graves-vol3.part-000.idx.json",
+     "count": 13520
+    }
+   ]
+  },
+  {
+   "id": "apc",
+   "file": "apc-all.json",
+   "label": "Art Prices Current (1907–1929)",
+   "short": "APC",
+   "count": 180071,
+   "years": [
+    1907,
+    1929
+   ],
+   "blurb": "Art Prices Current — the London saleroom record published season by season: Vols I–IX (1907–1916) and New Series II–VIII (1922–1929). New Series Vol. I (1921–22) has not been traced.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "apc.artists.json",
+   "parts": [
+    {
+     "jsonl": "apc.part-000.jsonl",
+     "idx": "apc.part-000.idx.json",
+     "count": 31049
+    },
+    {
+     "jsonl": "apc.part-001.jsonl",
+     "idx": "apc.part-001.idx.json",
+     "count": 30670
+    },
+    {
+     "jsonl": "apc.part-002.jsonl",
+     "idx": "apc.part-002.idx.json",
+     "count": 26465
+    },
+    {
+     "jsonl": "apc.part-003.jsonl",
+     "idx": "apc.part-003.idx.json",
+     "count": 20534
+    },
+    {
+     "jsonl": "apc.part-004.jsonl",
+     "idx": "apc.part-004.idx.json",
+     "count": 26433
+    },
+    {
+     "jsonl": "apc.part-005.jsonl",
+     "idx": "apc.part-005.idx.json",
+     "count": 24348
+    },
+    {
+     "jsonl": "apc.part-006.jsonl",
+     "idx": "apc.part-006.idx.json",
+     "count": 20572
+    }
+   ]
+  },
+  {
+   "id": "mireur",
+   "file": "mireur-all.json",
+   "label": "Mireur, Dictionnaire des ventes d'art (1901–1912)",
+   "short": "Mireur",
+   "count": 173134,
+   "years": [
+    1050,
+    1984
+   ],
+   "blurb": "Hippolyte Mireur, “Dictionnaire des ventes d'art faites en France et à l'étranger” — sales with the seller named and prices in francs, as printed.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "mireur.artists.json",
+   "parts": [
+    {
+     "jsonl": "mireur.part-000.jsonl",
+     "idx": "mireur.part-000.idx.json",
+     "count": 43333
+    },
+    {
+     "jsonl": "mireur.part-001.jsonl",
+     "idx": "mireur.part-001.idx.json",
+     "count": 42326
+    },
+    {
+     "jsonl": "mireur.part-002.jsonl",
+     "idx": "mireur.part-002.idx.json",
+     "count": 44507
+    },
+    {
+     "jsonl": "mireur.part-003.jsonl",
+     "idx": "mireur.part-003.idx.json",
+     "count": 42968
+    }
+   ]
+  },
+  {
+   "id": "seguier-1870",
+   "file": "seguier-1870.json",
+   "label": "Seguier, A Critical and Commercial Dictionary of the Works of Painters (1870)",
+   "short": "Seguier",
+   "count": 9005,
+   "years": [
+    1760,
+    1869
+   ],
+   "blurb": "Frederick Peter Seguier (1870) — works with their sale year, the seller or collection dispersed, and the price, as printed. Seller-side provenance witnesses for sales of 1760–1869.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "seguier-1870.artists.json",
+   "parts": [
+    {
+     "jsonl": "seguier-1870.part-000.jsonl",
+     "idx": "seguier-1870.part-000.idx.json",
+     "count": 9005
+    }
+   ]
+  },
+  {
+   "id": "modern",
+   "file": "modern.json",
+   "label": "Modern landmark sales",
+   "short": "Modern",
+   "count": 10,
+   "years": [
+    1990,
+    2026
+   ],
+   "blurb": "Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.",
+   "kind": "modern",
+   "wire": true,
+   "artistsFile": "modern.artists.json",
+   "parts": [
+    {
+     "jsonl": "modern.part-000.jsonl",
+     "idx": "modern.part-000.idx.json",
+     "count": 10
+    }
+   ]
+  }
+ ],
+ "conversionsBaseYear": 2025,
+ "totalRecords": 428925
+}
