@@ -77,6 +77,7 @@
     if (path === '/restitution') return viewRestitution();
     if (path === '/artist' && (p.wd || p.ulan)) return viewReport(p);
     if (path === '/about') return viewAbout();
+    if (path === '/terms') return viewTerms();
     return viewHome();
   }
   window.addEventListener('hashchange', route);
@@ -2213,32 +2214,48 @@
   ];
 
   /* ==================================================== art sales view */
-  /* Historic record rows are compact arrays built by
-     scripts/build-sales-data.py:
+  /* Historic record rows are compact arrays (built into the server's
+     store by scripts/build-sales-store.js, in the shape
+     scripts/build-sales-data.py established):
      [artist, artistDates, subject, lot, saleDate, saleYear, auctioneer,
       owner, buyer, pricePounds, priceShillings, pricePence,
-      priceAsPrinted, currency, francAmount, page, note, flags]
-     flags bit 1 = braced/shared price. currency "GBP" or "FRF". */
+      priceAsPrinted, currency, francAmount, page, note, flags,
+      dimensions, x]
+     flags bit 1 = braced/shared price. currency "GBP" or "FRF".
+     The rows arrive one page at a time from /api/sales/search — the
+     corpora themselves are never sent to the browser. */
   const SALES_PAGE_SIZE = 50;
   let salesManifest = null;
   let salesConv = null;
-  const salesData = new Map(); // source id -> records array
   let salesLoadPromise = null;
-  const salesState = { equiv: 'off', query: '', source: 'all', page: 1, results: null, counts: null, today: null, gamePool: null, game: null, ended: false, score: { played: 0, correct: 0, streak: 0, best: 0 } };
-  let salesPicDoc = null; // picture-matches.json — Confirmed sales↔pool-work links only
+  const salesState = { equiv: 'off', query: '', source: 'all', page: 1, results: null, counts: null, total: 0, pageRows: null, modernRows: [], today: null, game: null, ended: false, score: { played: 0, correct: 0, streak: 0, best: 0 } };
 
+  /* The corpora are no longer files the browser downloads: they are
+     served a page at a time by the Atlas's own API (lib/sales.js),
+     which is also why searches now run on the server. The records
+     arrive in exactly the shapes this view has always rendered —
+     compact arrays for the historic sources, objects for the modern
+     landmarks. A 503 means the server's sales store is still loading
+     after a restart; retry briefly before giving up. */
+  async function salesFetchJSON(url) {
+    for (let attempt = 0; ; attempt++) {
+      try { return await salonFetchJSON(url); } catch (e) {
+        if (!/HTTP 503/.test(e.message) || attempt >= 8) throw e;
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
+  }
   async function loadSales() {
     if (!salesLoadPromise) {
       salesLoadPromise = (async () => {
-        salesManifest = await salonFetchJSON('/data/sales/index.json');
-        salesConv = await salonFetchJSON('/data/sales/conversions.json');
-        await Promise.all(salesManifest.sources.map(async (s) => {
-          const doc = await salonFetchJSON('/data/sales/' + s.file);
-          salesData.set(s.id, doc.records);
-        }));
-        /* Picture matches are an enhancement, never a dependency: a
-           missing file must not take the archive down with it. */
-        try { salesPicDoc = await salonFetchJSON('/data/sales/picture-matches.json'); } catch (e) { salesPicDoc = null; }
+        const [manifest, conv, modern] = await Promise.all([
+          salesFetchJSON('/api/sales/counts'),
+          salonFetchJSON('/data/sales/conversions.json'),
+          salesFetchJSON('/api/sales/search?source=modern&page=1&pageSize=' + SALES_PAGE_SIZE),
+        ]);
+        salesManifest = manifest;
+        salesConv = conv;
+        salesState.modernRows = modern.records.map((x) => x.rec);
         return salesManifest;
       })().catch((e) => { salesLoadPromise = null; throw e; });
     }
@@ -2289,52 +2306,18 @@
     const short = n.length > 160 ? n.slice(0, 160) + '…' : n;
     return '<div class="meta" title="' + esc(n) + '">' + esc(short) + '</div>';
   }
-  const SALES_MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12, january: 1, february: 2, march: 3, april: 4, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
   const SALES_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  function parseSalesDate(sd) {
-    const m = /^(\d{4}) ([A-Za-z]+)\.? (\d{1,2})$/.exec(String(sd || '').trim());
-    if (!m) return null;
-    const mo = SALES_MONTHS[m[2].toLowerCase()];
-    return mo ? { y: +m[1], m: mo, d: +m[3] } : null;
-  }
-  function salesGravesRows() {
-    const out = [];
-    for (const id of ['graves-vol1', 'graves-vol2']) {
-      const recs = salesData.get(id) || [];
-      for (const w of recs) out.push({ id, w });
-    }
-    return out;
-  }
   /* "Sold on this day": the highest-priced Graves sale whose full date
      matches today's month and day; if none matches, the nearest day
-     that has one, labelled as such. Never invents a match. */
-  function pickSalesToday(now) {
-    const tm = now.getMonth() + 1;
-    const td = now.getDate();
-    const cum = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335];
-    const doy = (m, d) => cum[m - 1] + d;
-    const target = doy(tm, td);
-    const byDay = new Map();
-    for (const r of salesGravesRows()) {
-      const p = parseSalesDate(r.w[4]);
-      if (!p || r.w[9] == null) continue;
-      const key = p.m + '-' + p.d;
-      if (!byDay.has(key)) byDay.set(key, { m: p.m, d: p.d, rows: [] });
-      byDay.get(key).rows.push(r);
-    }
-    const bestOf = (rows) => rows.reduce((a, b) => (salesDec(b.w) > salesDec(a.w) ? b : a));
-    const exact = byDay.get(tm + '-' + td);
-    if (exact) return { exact: true, m: tm, d: td, pick: bestOf(exact.rows), n: exact.rows.length };
-    let best = null;
-    for (const day of byDay.values()) {
-      const dd = Math.abs(doy(day.m, day.d) - target);
-      const dist = Math.min(dd, 366 - dd);
-      const pick = bestOf(day.rows);
-      if (!best || dist < best.dist || (dist === best.dist && salesDec(pick.w) > salesDec(best.pick.w))) {
-        best = { exact: false, m: day.m, d: day.d, pick, n: day.rows.length, dist };
-      }
-    }
-    return best;
+     that has one, labelled as such. Never invents a match. The pick is
+     computed on the server now (the Graves volumes no longer ship to
+     the browser); the visitor's own month/day are sent up so the
+     feature follows their calendar, not the server's. */
+  async function fetchSalesToday() {
+    const now = new Date();
+    const t = await salesFetchJSON('/api/sales/today?m=' + (now.getMonth() + 1) + '&d=' + now.getDate());
+    if (!t) return null;
+    return { exact: t.exact, m: t.m, d: t.d, n: t.n, pick: { id: t.pick.id, w: t.pick.w } };
   }
   function renderSalesToday() {
     const el = $('#sales-today');
@@ -2358,30 +2341,8 @@
      (scripts/build-sales-picture-matches.py) confirmed the identity at
      the Atlas's Confirmed standard; the match carries the pool work's
      image and museum credit. Most records have none — period pictures
-     are largely untraced — and the game says so rather than guessing. */
-  function salesPicFor(id, w) {
-    if (!salesPicDoc || !Array.isArray(salesPicDoc.matches)) return null;
-    return salesPicDoc.matches.find((m) => m.source === id && m.artist === w[0] && m.subject === w[2]
-      && m.saleDate === w[4] && String(m.lot) === String(w[3]) && m.page === w[15]) || null;
-  }
-  function salesGamePool() {
-    if (salesState.gamePool) return salesState.gamePool;
-    const pool = [];
-    for (const r of salesGravesRows()) {
-      const w = r.w;
-      if (w[13] !== 'GBP' || w[9] == null || w[9] <= 0) continue;
-      if (w[10] == null || w[11] == null) continue;         // complete £sd triple
-      if (w[17] & 1) continue;                              // no braced/shared prices
-      if (!w[8] || !w[8].trim()) continue;                  // named buyer preferred — required here
-      if (!w[2] || w[2].trim().length < 6) continue;        // a real subject
-      if (w[5] == null) continue;
-      const pic = salesPicFor(r.id, w);
-      if (pic) r.pic = pic;
-      pool.push(r);
-    }
-    salesState.gamePool = pool;
-    return pool;
-  }
+     are largely untraced — and the game says so rather than guessing.
+     The server applies the match when it deals a round (below). */
   function salesShuffle(a) {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -2399,24 +2360,19 @@
     if (s === 20) { p += 1; s = 0; }
     return { p, s, d: 0, dec: p + s / 20 };
   }
-  function newSalesRound() {
-    const pool = salesGamePool();
-    if (!pool.length) return null;
-    let pick = null;
-    const picPool = pool.filter((r) => r.pic);
-    if (picPool.length && Math.random() < 1 / 3) {
-      /* Picture rounds are rare treasure: favour the picture deck
-         regularly so they actually occur, without repeating the
-         picture just shown. */
-      let cands = picPool;
-      if (salesState.game && salesState.game.pick) {
-        const fresh = picPool.filter((r) => r !== salesState.game.pick);
-        if (fresh.length) cands = fresh;
-      }
-      pick = cands[Math.floor(Math.random() * cands.length)];
-    } else {
-      pick = pool[Math.floor(Math.random() * pool.length)];
-    }
+  /* One round is dealt by the server from the eligible Graves pool
+     (complete £sd price, named buyer, a real subject — the filters the
+     pool here used to apply). Picture rounds are rare treasure: the
+     client asks for the picture deck about a third of the time, and
+     the server falls back to the full pool when it cannot deal one.
+     The previous pick's key is sent so the same lot is not dealt
+     straight back. */
+  async function fetchSalesRound() {
+    const last = salesState.game && salesState.game.pick;
+    const avoid = last ? [last.id, last.w[0], last.w[2], last.w[4], String(last.w[3]), last.w[15]].join('|') : '';
+    const r = await salesFetchJSON('/api/sales/random?pic=' + (Math.random() < 1 / 3 ? '1' : '0') + (avoid ? '&avoid=' + enc(avoid) : ''));
+    if (!r) return null;
+    const pick = { id: r.source, w: r.rec, pic: r.pic || null };
     const trueDec = salesDec(pick.w);
     const seen = new Set([trueDec]);
     const options = [{ price: [pick.w[9], pick.w[10], pick.w[11]], isTrue: true }];
@@ -2455,10 +2411,10 @@
         + '<div class="sales-game-q">Saleroom rank: ' + esc(salesRank(s.played, s.correct)) + '</div>'
         + '<div class="pager"><button class="btn btn-primary" id="sales-game-again">Play again</button></div></div>';
       const again = $('#sales-game-again');
-      if (again) again.addEventListener('click', () => {
+      if (again) again.addEventListener('click', async () => {
         salesState.score = { played: 0, correct: 0, streak: 0, best: 0 };
         salesState.ended = false;
-        salesState.game = newSalesRound();
+        salesState.game = await fetchSalesRound().catch(() => null);
         renderSalesGame();
       });
       return;
@@ -2521,46 +2477,28 @@
       renderSalesGame();
     }));
     const next = $('#sales-game-next');
-    if (next) next.addEventListener('click', () => { salesState.game = newSalesRound(); renderSalesGame(); });
+    if (next) next.addEventListener('click', async () => { salesState.game = await fetchSalesRound().catch(() => null); renderSalesGame(); });
     const end = $('#sales-game-end');
     if (end) end.addEventListener('click', () => { salesState.ended = true; renderSalesGame(); });
   }
   /* --------------------------------------------------------- searching */
-  function salesWords(q) {
-    return q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  }
-  function salesMatchHistoric(w, words) {
-    const hay = (w[0] + ' ' + w[2] + ' ' + w[6] + ' ' + w[7] + ' ' + w[8]).toLowerCase();
-    return words.every((word) => hay.includes(word) || word === String(w[5]));
-  }
-  function salesMatchModern(r, words) {
-    const hay = (r.artist + ' ' + r.work_title + ' ' + r.house + ' ' + (r.city || '') + ' ' + r.sale_date).toLowerCase();
-    return words.every((word) => hay.includes(word));
-  }
-  function runSalesSearch() {
-    const words = salesWords(salesState.query);
-    const counts = {};
-    let results = [];
-    for (const meta of salesManifest.sources) {
-      const recs = salesData.get(meta.id) || [];
-      let matched = [];
-      if (meta.kind === 'modern') {
-        matched = recs.filter((r) => salesMatchModern(r, words)).map((r) => ({ kind: 'm', id: meta.id, r }));
-        matched.sort((a, b) => a.r.sale_date.localeCompare(b.r.sale_date));
-      } else {
-        matched = recs.filter((w) => salesMatchHistoric(w, words)).map((w) => ({ kind: 'h', id: meta.id, w }));
-        matched.sort((a, b) => ((a.w[5] ?? 9999) - (b.w[5] ?? 9999)) || a.w[0].localeCompare(b.w[0]));
-      }
-      counts[meta.id] = matched.length;
-      if (salesState.source === 'all' || salesState.source === meta.id) results = results.concat(matched);
-    }
-    if (salesState.source === 'all') {
-      const yr = (x) => (x.kind === 'm' ? +x.r.sale_date.slice(0, 4) : (x.w[5] ?? 9999));
-      results.sort((a, b) => (yr(a) - yr(b)) || (a.kind === 'm' ? a.r.artist : a.w[0]).localeCompare(b.kind === 'm' ? b.r.artist : b.w[0]));
-    }
-    salesState.counts = counts;
-    salesState.results = results;
-    salesState.page = 1;
+  /* Matching, counting and sorting happen on the server now, under
+     the same rules this view used to apply in the browser: every word
+     of the query must appear in the record's artist/title/house/
+     owner/buyer text (or equal its sale year), results are ordered by
+     year then artist, and the counts beside the source chips are the
+     counts for this query across every source. One page at a time is
+     fetched; the pager walks the server's pages. */
+  async function fetchSalesPage(page) {
+    const data = await salesFetchJSON('/api/sales/search?q=' + enc(salesState.query)
+      + '&source=' + enc(salesState.source) + '&page=' + page + '&pageSize=' + SALES_PAGE_SIZE);
+    salesState.counts = data.counts;
+    salesState.total = data.total;
+    salesState.page = data.page;
+    salesState.pageRows = data.records.map((x) => (Array.isArray(x.rec)
+      ? { kind: 'h', id: x.source, w: x.rec }
+      : { kind: 'm', id: x.source, r: x.rec }));
+    salesState.results = { total: data.total };
     renderSalesResults();
     renderSalesChips();
     renderSalesModern();
@@ -2573,26 +2511,29 @@
   function renderSalesResults() {
     const wrap = $('#sales-results');
     if (!wrap) return;
-    const rows = salesState.results;
-    if (!rows) { wrap.innerHTML = ''; return; }
-    if (!rows.length) {
+    if (!salesState.results) { wrap.innerHTML = ''; return; }
+    const pageRows = salesState.pageRows || [];
+    if (!salesState.total) {
       wrap.innerHTML = '<div class="notice">No sales match “' + esc(salesState.query) + '” in the selected source — try the surname alone, a distinctive word from the title, the auction house, or a year.</div>';
       return;
     }
-    const pages = Math.max(1, Math.ceil(rows.length / SALES_PAGE_SIZE));
+    const pages = Math.max(1, Math.ceil(salesState.total / SALES_PAGE_SIZE));
     if (salesState.page > pages) salesState.page = pages;
     const start = (salesState.page - 1) * SALES_PAGE_SIZE;
-    const pageRows = rows.slice(start, start + SALES_PAGE_SIZE);
     const hRow = (x) => {
       const w = x.w;
       const meta = salesSrcMeta(x.id);
-      return '<tr><td><a href="#/search?q=' + enc(w[0]) + '">' + esc(w[0]) + '</a>' + (w[1] ? '<div class="meta">' + esc(w[1]) + '</div>' : '') + '</td>'
+      /* The Sale cell shows the printed date text; where a source
+         prints only a partial date or none (Mireur, Seguier), the year
+         stands with it so the cell is never blank. */
+      const when = w[4] ? (w[5] != null && !String(w[4]).includes(String(w[5])) ? w[4] + ' · ' + w[5] : w[4]) : (w[5] != null ? String(w[5]) : '');
+      return '<tr><td>' + (w[0] ? '<a href="#/search?q=' + enc(w[0]) + '">' + esc(w[0]) + '</a>' : '<span class="muted">—</span>') + (w[1] ? '<div class="meta">' + esc(w[1]) + '</div>' : '') + '</td>'
         + '<td>' + esc(w[2]) + salesNoteHtml(w) + '</td>'
-        + '<td>' + esc(w[4]) + '<div class="meta">' + esc(w[6]) + '</div></td>'
+        + '<td>' + esc(when) + '<div class="meta">' + esc(w[6]) + '</div></td>'
         + '<td class="salon-num">' + esc(w[3] || '—') + '</td>'
         + '<td>' + (w[7] ? esc(w[7]) : '<span class="muted">—</span>') + (w[8] ? ' → ' + esc(w[8]) : '') + '</td>'
         + '<td>' + salesPriceCell(w) + '</td>'
-        + '<td class="meta">' + esc(meta ? meta.short : x.id) + (w[15] != null ? ', p. ' + esc(w[15]) : '') + '</td></tr>';
+        + '<td class="meta">' + esc(meta ? meta.short : x.id) + (w[19] && w[19].volume != null ? ' · Vol. ' + esc(w[19].volume) : '') + (w[15] != null ? ', p. ' + esc(w[15]) : '') + '</td></tr>';
     };
     const mRow = (x) => {
       const r = x.r;
@@ -2609,18 +2550,18 @@
         + '<td>' + priceBits.join('<br>') + '</td>'
         + '<td class="meta">Modern · <a href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + esc(r.source_name) + '</a></td></tr>';
     };
-    wrap.innerHTML = '<div class="meta" style="margin-bottom:8px">' + plural(rows.length, 'sale') + ' match “' + esc(salesState.query) + '”'
+    wrap.innerHTML = '<div class="meta" style="margin-bottom:8px">' + plural(salesState.total, 'sale') + ' match “' + esc(salesState.query) + '”'
       + (salesState.counts ? ' — ' + salesManifest.sources.map((s) => esc(s.short) + ' ' + (salesState.counts[s.id] || 0).toLocaleString()).join(' · ') : '')
-      + (rows.length > 5000 ? ' — a lot; add a year or the auction house to narrow it down' : '') + '</div>'
+      + (salesState.total > 5000 ? ' — a lot; add a year or the auction house to narrow it down' : '') + '</div>'
       + '<div class="table-wrap"><table class="table salon-table"><thead><tr><th>Artist</th><th>Work</th><th>Sale</th><th>Lot</th><th>Owner → Buyer / Estimate</th><th>Price</th><th>Source</th></tr></thead>'
       + '<tbody>' + pageRows.map((x) => (x.kind === 'm' ? mRow(x) : hRow(x))).join('') + '</tbody></table></div>'
       + '<div class="pager"><button class="btn btn-sm" id="sales-prev-page" ' + (salesState.page <= 1 ? 'disabled' : '') + '>← Previous</button>'
-      + '<span class="meta">Page ' + salesState.page + ' of ' + pages.toLocaleString() + ' · showing ' + (start + 1).toLocaleString() + '–' + Math.min(start + SALES_PAGE_SIZE, rows.length).toLocaleString() + ' of ' + rows.length.toLocaleString() + ' sales</span>'
+      + '<span class="meta">Page ' + salesState.page + ' of ' + pages.toLocaleString() + ' · showing ' + (start + 1).toLocaleString() + '–' + Math.min(start + SALES_PAGE_SIZE, salesState.total).toLocaleString() + ' of ' + salesState.total.toLocaleString() + ' sales</span>'
       + '<button class="btn btn-sm" id="sales-next-page" ' + (salesState.page >= pages ? 'disabled' : '') + '>Next →</button></div>';
     const prev = $('#sales-prev-page');
     const next = $('#sales-next-page');
-    if (prev) prev.addEventListener('click', () => { salesState.page--; renderSalesResults(); });
-    if (next) next.addEventListener('click', () => { salesState.page++; renderSalesResults(); });
+    if (prev) prev.addEventListener('click', () => { fetchSalesPage(salesState.page - 1).catch(() => {}); });
+    if (next) next.addEventListener('click', () => { fetchSalesPage(salesState.page + 1).catch(() => {}); });
   }
   function renderSalesChips() {
     const el = $('#sales-chips');
@@ -2631,7 +2572,7 @@
     el.innerHTML = html;
     el.querySelectorAll('[data-sales-src]').forEach((b) => b.addEventListener('click', () => {
       salesState.source = b.dataset.salesSrc;
-      if (salesState.results) runSalesSearch();
+      if (salesState.results) fetchSalesPage(1).catch(() => {});
       else renderSalesChips();
     }));
   }
@@ -2639,7 +2580,7 @@
     const el = $('#sales-modern');
     if (!el) return;
     if (salesState.results) { el.innerHTML = ''; return; }
-    const recs = [...(salesData.get('modern') || [])].sort((a, b) => (b.price_with_premium || 0) - (a.price_with_premium || 0));
+    const recs = [...salesState.modernRows].sort((a, b) => (b.price_with_premium || 0) - (a.price_with_premium || 0));
     el.innerHTML = '<div class="results-head"><div><h2 style="font-size:26px">Modern landmark sales</h2><div class="meta">Ten landmark sales, each verified against public sources and cited on its record. Hammer and price-with-premium are always separate figures.</div></div></div>'
       + '<div class="table-wrap"><table class="table salon-table"><thead><tr><th>Artist</th><th>Work</th><th>Sale</th><th>Lot</th><th>Estimate</th><th>Price</th><th>Citation</th></tr></thead><tbody>'
       + recs.map((r) => {
@@ -2661,7 +2602,7 @@
     salesState.counts = null;
     salesState.page = 1;
     app.innerHTML = '<h1 style="font-size:38px">Historic Art Sales</h1>'
-      + '<p class="lede" style="text-align:left;margin:0 0 20px;max-width:900px">What pictures actually made, sale by sale, as the great sale historians printed it — Redford’s “Art Sales” (1888) and Graves’s “Art Sales” (1918–1921), every Graves record checked against the page — together with a small strand of modern landmark sales, each verified and cited. Hammer and price-with-premium are kept separate throughout, and no figure here comes from a paywalled price database.</p>'
+      + '<p class="lede" style="text-align:left;margin:0 0 20px;max-width:900px">What pictures actually made, sale by sale, as the great sale historians printed it — Redford’s “Art Sales” (1888) and Graves’s “Art Sales” (1918–1921), every Graves record checked against the page — joined by Seguier’s dictionary of 1870, Mireur’s “Dictionnaire des ventes d’art”, and Art Prices Current’s season-by-season saleroom record (1907–1929), together with a small strand of modern landmark sales, each verified and cited. Hammer and price-with-premium are kept separate throughout, and no figure here comes from a paywalled price database. The archive is served a page at a time from the Atlas’s own store.</p>'
       + '<div id="sales-today">' + spinner('Loading the sales archive…') + '</div>'
       + '<div id="sales-game"></div>'
       + '<div class="sales-switch"><span class="meta" style="font-weight:600">Today’s-money equivalents:</span>'
@@ -2688,8 +2629,8 @@
       e.preventDefault();
       salesState.query = $('#sales-q').value.trim();
       if (!salesManifest) return;
-      if (salesState.query) runSalesSearch();
-      else { salesState.results = null; salesState.counts = null; renderSalesResults(); renderSalesChips(); renderSalesModern(); }
+      if (salesState.query) fetchSalesPage(1).catch(() => {});
+      else { salesState.results = null; salesState.counts = null; salesState.pageRows = null; renderSalesResults(); renderSalesChips(); renderSalesModern(); }
     });
     try {
       await loadSales();
@@ -2697,16 +2638,16 @@
       $('#sales-today').innerHTML = '<div class="notice error">The sales archive could not be loaded: ' + esc(e.message) + '</div>';
       return;
     }
-    salesState.today = pickSalesToday(new Date());
+    salesState.today = await fetchSalesToday().catch(() => null);
     renderSalesToday();
-    salesState.game = newSalesRound();
+    salesState.game = await fetchSalesRound().catch(() => null);
     renderSalesGame();
     renderSalesChips();
     renderSalesModern();
     const countsLine = salesManifest.sources.map((s) => esc(s.short) + ' ' + s.count.toLocaleString()).join(' · ');
-    $('#sales-about').innerHTML = '<div class="notice">About these records — ' + countsLine + ' · ' + salesManifest.totalRecords.toLocaleString() + ' sales in all. The historic records stand exactly as Redford and Graves printed them, including their spelling and their errors; Graves set out to correct Redford, and where Redford gives only the year, Graves usually gives the full date and lot number. One caveat travels with the Graves set: for some early sales whose catalogues printed no prices, Graves supplied the figures “to the best of my ability”, unmarked — those figures are his estimates, not catalogue records. Prices are in pounds, shillings and pence as printed; the small number of franc-priced Paris sales stand in francs. A “braced” price is one printed figure covering two lots together, and it stands on both records.</div>'
+    $('#sales-about').innerHTML = '<div class="notice">About these records — ' + countsLine + ' · ' + salesManifest.totalRecords.toLocaleString() + ' sales in all. The historic records stand exactly as their sources printed them, including their spelling and their errors; Graves set out to correct Redford, and where Redford gives only the year, Graves usually gives the full date and lot number. One caveat travels with the Graves set: for some early sales whose catalogues printed no prices, Graves supplied the figures “to the best of my ability”, unmarked — those figures are his estimates, not catalogue records. The sources complement rather than repeat each other, and records from different sources are never merged or de-duplicated: Seguier names the seller or collection dispersed, often decades before Graves’s earliest record of the same picture; Mireur names the seller and prices in francs; Art Prices Current names the buyer against most lots but no seller. Prices are in pounds, shillings and pence as printed; franc-priced sales stand in francs. A “braced” price is one printed figure covering two lots together, and it stands on both records.</div>'
       + '<details class="more"><summary>About the today’s-money conversions</summary><div class="notice">Equivalents are expressed in ' + salesConv.baseYear + ' pounds, and are built from two published sources. The Bank of England’s “A millennium of macroeconomic data for the UK” (version 3.1, Thomas &amp; Dimsdale), sheet A1. Headline series, runs to 2016: its consumer price index (2015 = 100) is used for “By prices” and its average weekly earnings for “By earnings”. From 2017 to ' + salesConv.baseYear + ' both series are extended with Office for National Statistics figures compounded onto the 2016 values — the CPI annual rate (series D7G7) for “By prices” and Average Weekly Earnings growth (series KAB9, whole economy total pay) for “By earnings”. Sources accessed November 2026. The multiplier for a sale year is the ' + salesConv.baseYear + ' index value divided by that year’s. Results are rounded to three significant figures and marked “≈”; the printed historic figure is always the primary number. Sterling records only: franc-priced sales show no equivalent, and the modern landmark sales are given as reported.</div></details>';
-    if (salesState.query) runSalesSearch();
+    if (salesState.query) await fetchSalesPage(1).catch(() => {});
   }
 
   /* ================================================ who painted it? */
@@ -3758,6 +3699,36 @@
       <p>Open data is uneven: famous artists are richly documented, lesser-known ones may have few records. Name-based searches (academic literature, period sources) can include namesakes for common names — check each item. Always verify against the cited original.</p>
       <h3>Privacy &amp; analytics</h3>
       <p>The Atlas is free to use. It has no accounts, no sign-in and no payments, and it does not ask for or store your name, email address or any personal information. To understand how the site is used, visits are counted by two analytics services. <b>GoatCounter</b> counts page views without cookies and without tracking you across sites. <b>Google Analytics</b> uses cookies to measure visits, the pages viewed and approximate location (country and region). Google Signals is enabled: if you are signed in to a Google account when you visit, Google may associate the visit with that account in order to give this site aggregated, anonymous statistics — the age ranges, genders and interests of its readers as a group — and to count a reader who uses more than one device as one person. No individual reader is identified to us, and nothing recorded here is used to contact you. Questions about this note: <a href="mailto:john@sterlingfineart.com">john@sterlingfineart.com</a>.</p>
+      <h3>Use of the databases</h3>
+      <p>The Atlas is free to use, and its databases are published to be used through this site. Individual records may be quoted and cited with attribution. Bulk downloading, automated scraping, and republication of the databases or any substantial part of them are not permitted — see the <a href="#/terms">Terms of use</a>. The databases are a compilation: the historical facts they record belong to no one, but the selection, transcription, arrangement and correction of the records are the Atlas's own work, and are protected as a compilation.</p>
+    </section>`;
+  }
+
+  /* ================================================================ terms */
+  function viewTerms() {
+    app.innerHTML = `<section class="rs prose" style="max-width:900px;margin:0 auto">
+      <h2>Terms of use</h2>
+      <h3>1 · What this site is</h3>
+      <p>The Artist Research Atlas is a free research resource published by Sterling Fine Arts. It presents databases of historical art exhibitions and art sales, compiled from published sources, together with artist reports drawn from those databases and from public reference sources.</p>
+      <h3>2 · The databases are a compilation</h3>
+      <p>The historical facts recorded here — that a work was exhibited in a stated year, or that it sold for a stated price on a stated date — are facts, and no one owns them. What is original to the Atlas is the compilation itself: the selection, transcription, arrangement, correction and annotation of hundreds of thousands of records drawn from sources that are often rare, scattered or difficult of access. That compilation is protected as such under the copyright law of the United States and, where they apply, by database rights in the United Kingdom and the European Union. The Atlas claims no right in the underlying historical facts, and none in the public-domain sources from which the records are drawn.</p>
+      <h3>3 · What you may do</h3>
+      <p>Use the site freely for research, scholarship, teaching and private study. Search and browse the databases through the site's own interface. Quote and cite individual records and reasonable extracts, with attribution to the Artist Research Atlas and a link to this site. Nothing in these terms restricts your use of the underlying historical facts, however you come by them.</p>
+      <h3>4 · What you may not do</h3>
+      <ul>
+        <li>Collect the databases, or any substantial part of them, by automated means — scraping, crawling, bulk downloading, or systematic querying — other than through an interface the site expressly offers for that purpose.</li>
+        <li>Republish, redistribute, or incorporate into another database, website or service the databases or any substantial part of them, whether in whole or in reconstructed form.</li>
+        <li>Circumvent, or attempt to circumvent, the site's technical measures, including its rate limits and paginated access.</li>
+        <li>Use automated access in a way that burdens the site's operation.</li>
+      </ul>
+      <h3>5 · Why these restrictions exist</h3>
+      <p>The Atlas is published to be used, and it is free. The restrictions above exist for one reason: the databases represent years of compilation work, and wholesale copying would allow a third party to republish that work as its own and make the Atlas itself redundant. They are directed at wholesale taking, not at research.</p>
+      <h3>6 · Accuracy</h3>
+      <p>Records are transcribed as printed in the cited sources. Errors in the originals, and transcription errors of our own, are possible. The databases are a finding aid, not a substitute for the originals: always verify against the cited source. The site provides general information, not professional advice.</p>
+      <h3>7 · Permission and contact</h3>
+      <p>Requests to use the databases beyond these terms — including research projects that would benefit from bulk access — are welcome and will be considered on their merits: <a href="mailto:john@sterlingfineart.com">john@sterlingfineart.com</a>.</p>
+      <h3>8 · Changes</h3>
+      <p>These terms may be updated from time to time. The current version is the one posted here.</p>
     </section>`;
   }
 
