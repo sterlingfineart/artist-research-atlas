@@ -1,17 +1,17 @@
 {
  "builtFrom": "public/data (Record of Exhibitions, Loan, RA, Salon, Graves/Redford sales)",
- "records": 524419,
- "identities": 97659,
- "groups": 1034,
- "shards": 562,
+ "records": 527105,
+ "identities": 98272,
+ "groups": 1035,
+ "shards": 564,
  "shardFiles": 27,
- "shardBytes": 89408143,
+ "shardBytes": 89840521,
  "stats": {
   "record": 47482,
   "record_skipped_noname": 15,
   "loan": 42727,
   "ra": 161019,
-  "salon": 206502,
+  "salon": 209188,
   "sales": 66679,
   "sales_skipped_noname": 26,
   "sales_modern": 10
