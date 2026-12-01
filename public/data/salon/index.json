@@ -1268,9 +1268,22 @@
     "SCULPTURE": 744
    },
    "name": "Société des Artistes Français · Galerie des Machines"
+  },
+  {
+   "year": 1899,
+   "works": 2686,
+   "artists": 937,
+   "sections": {
+    "PEINTURE": 2096,
+    "SCULPTURE": 382,
+    "ARCHITECTURE": 43,
+    "GRAVURE": 165
+   },
+   "name": "Société Nationale des Beaux-Arts · Champ-de-Mars",
+   "key": "1899-snba"
   }
  ],
- "totalWorks": 206502,
+ "totalWorks": 209188,
  "totalYears": 116,
  "range": [
   1673,

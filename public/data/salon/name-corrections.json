@@ -5912,7 +5912,12 @@
   "Alfbed-Charlks": "Alfred-Charles",
   "Marie-Jean-Lbon": "Marie-Jean-Léon",
   "Denjamin": "Benjamin",
-  "Étiennr-Maximh": "Étienne-Maxime"
+  "Étiennr-Maximh": "Étienne-Maxime",
+  "JÉÀïr-AûOLPHE": "Jean-Adolphe",
+  "Alfked-Maije": "Alfred-Marie",
+  "CflAiiLfiS-EDoHARii": "Charles-Édouard",
+  "ERNÊST-éMiLÉ": "Ernest-Émile",
+  "M'** Laura-Thérésa": "Laura-Thérésa"
  },
  "surname": {
   "M De la Joue": "DE LA JOUE",
@@ -7761,7 +7766,9 @@
   "yUILLIER": "THUILLIER",
   "CAPLAIN": "CHAPLAIN",
   "LHERWITTE": "LHERMITTE",
-  "CORET": "COROT"
+  "CORET": "COROT",
+  "BËAUCÉ": "BEAUCÉ",
+  "AIVASOVSKY": "AIVAZOVSKY"
  },
  "teacher": {
   "A. Dumout": "A. DUMONT",
@@ -7779,5 +7786,14 @@
   "Julien Roox": "Julien ROUX",
   "Vihert": "VIBERT",
   "bavid": "DAVID"
- }
+ },
+ "pairs": [
+  {
+   "year": 1874,
+   "surname": "terdam",
+   "given": "Pays-Bas",
+   "toSurname": "HERLIN",
+   "toGiven": "Auguste"
+  }
+ ]
 }
