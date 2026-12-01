@@ -8,7 +8,8 @@
     "GRAVURE": 1,
     "PEINTURE": 6,
     "SCULPTURE": 1
-   }
+   },
+   "name": "Académie Royale · Palais Royal"
   },
   {
    "year": 1699,
@@ -17,7 +18,8 @@
    "sections": {
     "PEINTURE": 12,
     "SCULPTURE": 2
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1704,
@@ -26,7 +28,8 @@
    "sections": {
     "SCULPTURE": 2,
     "PEINTURE": 8
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1737,
@@ -35,7 +38,8 @@
    "sections": {
     "PEINTURE": 90,
     "SCULPTURE": 4
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1738,
@@ -44,7 +48,8 @@
    "sections": {
     "PEINTURE": 108,
     "SCULPTURE": 5
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1739,
@@ -52,7 +57,8 @@
    "artists": 36,
    "sections": {
     "PEINTURE": 43
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1740,
@@ -60,7 +66,8 @@
    "artists": 26,
    "sections": {
     "PEINTURE": 107
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1741,
@@ -68,7 +75,8 @@
    "artists": 23,
    "sections": {
     "PEINTURE": 116
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1742,
@@ -76,7 +84,8 @@
    "artists": 29,
    "sections": {
     "PEINTURE": 121
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1743,
@@ -84,7 +93,8 @@
    "artists": 16,
    "sections": {
     "PEINTURE": 112
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1745,
@@ -92,7 +102,8 @@
    "artists": 16,
    "sections": {
     "PEINTURE": 138
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1746,
@@ -100,7 +111,8 @@
    "artists": 21,
    "sections": {
     "PEINTURE": 137
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1747,
@@ -108,7 +120,8 @@
    "artists": 17,
    "sections": {
     "PEINTURE": 108
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1748,
@@ -116,7 +129,8 @@
    "artists": 13,
    "sections": {
     "PEINTURE": 99
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1750,
@@ -124,7 +138,8 @@
    "artists": 15,
    "sections": {
     "PEINTURE": 118
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1751,
@@ -132,7 +147,8 @@
    "artists": 8,
    "sections": {
     "PEINTURE": 86
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1753,
@@ -140,7 +156,8 @@
    "artists": 14,
    "sections": {
     "PEINTURE": 105
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1755,
@@ -148,7 +165,8 @@
    "artists": 15,
    "sections": {
     "PEINTURE": 126
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1757,
@@ -156,7 +174,8 @@
    "artists": 20,
    "sections": {
     "PEINTURE": 93
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1759,
@@ -164,7 +183,8 @@
    "artists": 18,
    "sections": {
     "PEINTURE": 98
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1761,
@@ -172,7 +192,8 @@
    "artists": 16,
    "sections": {
     "PEINTURE": 103
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1763,
@@ -180,7 +201,8 @@
    "artists": 21,
    "sections": {
     "PEINTURE": 158
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1765,
@@ -188,7 +210,8 @@
    "artists": 23,
    "sections": {
     "PEINTURE": 205
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1767,
@@ -196,7 +219,8 @@
    "artists": 35,
    "sections": {
     "PEINTURE": 181
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1769,
@@ -204,7 +228,8 @@
    "artists": 42,
    "sections": {
     "PEINTURE": 216
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1771,
@@ -212,7 +237,8 @@
    "artists": 46,
    "sections": {
     "PEINTURE": 273
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1773,
@@ -220,7 +246,8 @@
    "artists": 31,
    "sections": {
     "PEINTURE": 227
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1775,
@@ -228,7 +255,8 @@
    "artists": 34,
    "sections": {
     "PEINTURE": 264
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1777,
@@ -236,7 +264,8 @@
    "artists": 37,
    "sections": {
     "PEINTURE": 232
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1779,
@@ -244,7 +273,8 @@
    "artists": 30,
    "sections": {
     "PEINTURE": 216
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1781,
@@ -252,7 +282,8 @@
    "artists": 25,
    "sections": {
     "PEINTURE": 207
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1783,
@@ -260,7 +291,8 @@
    "artists": 24,
    "sections": {
     "PEINTURE": 209
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1785,
@@ -268,7 +300,8 @@
    "artists": 46,
    "sections": {
     "PEINTURE": 211
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1787,
@@ -277,7 +310,8 @@
    "sections": {
     "PEINTURE": 233,
     "SCULPTURE": 1
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1789,
@@ -286,7 +320,8 @@
    "sections": {
     "PEINTURE": 242,
     "SCULPTURE": 2
-   }
+   },
+   "name": "Académie Royale · Salon du Louvre"
   },
   {
    "year": 1791,
@@ -294,7 +329,8 @@
    "artists": 17,
    "sections": {
     "PEINTURE": 565
-   }
+   },
+   "name": "Louvre · Assemblée Nationale"
   },
   {
    "year": 1793,
@@ -303,7 +339,8 @@
    "sections": {
     "SCULPTURE": 153,
     "ARCHITECTURE": 153
-   }
+   },
+   "name": "Commune-générale des Arts · Salon du Louvre"
   },
   {
    "year": 1795,
@@ -312,7 +349,8 @@
    "sections": {
     "PEINTURE": 120,
     "GRAVURE": 11
-   }
+   },
+   "name": "Muséum · Louvre"
   },
   {
    "year": 1796,
@@ -322,7 +360,8 @@
     "PEINTURE": 235,
     "GRAVURE": 31,
     "SCULPTURE": 22
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1797,
@@ -333,7 +372,8 @@
     "GRAVURE": 16,
     "SCULPTURE": 27,
     "ARCHITECTURE": 5
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1798,
@@ -344,7 +384,8 @@
     "GRAVURE": 13,
     "SCULPTURE": 36,
     "ARCHITECTURE": 7
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1799,
@@ -355,7 +396,8 @@
     "PEINTURE": 307,
     "SCULPTURE": 29,
     "GRAVURE": 17
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1800,
@@ -366,7 +408,8 @@
     "GRAVURE": 20,
     "SCULPTURE": 41,
     "ARCHITECTURE": 7
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1801,
@@ -377,7 +420,8 @@
     "SCULPTURE": 37,
     "ARCHITECTURE": 5,
     "GRAVURE": 9
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1802,
@@ -388,7 +432,8 @@
     "SCULPTURE": 71,
     "ARCHITECTURE": 9,
     "GRAVURE": 16
-   }
+   },
+   "name": "Musée Central des Arts"
   },
   {
    "year": 1804,
@@ -399,7 +444,8 @@
     "GRAVURE": 60,
     "SCULPTURE": 33,
     "ARCHITECTURE": 5
-   }
+   },
+   "name": "Musée Napoléon"
   },
   {
    "year": 1806,
@@ -410,7 +456,8 @@
     "GRAVURE": 40,
     "ARCHITECTURE": 13,
     "SCULPTURE": 39
-   }
+   },
+   "name": "Musée Napoléon"
   },
   {
    "year": 1808,
@@ -420,7 +467,8 @@
     "PEINTURE": 352,
     "SCULPTURE": 50,
     "GRAVURE": 22
-   }
+   },
+   "name": "Musée Napoléon"
   },
   {
    "year": 1810,
@@ -431,7 +479,8 @@
     "SCULPTURE": 72,
     "ARCHITECTURE": 13,
     "GRAVURE": 44
-   }
+   },
+   "name": "Musée Napoléon"
   },
   {
    "year": 1812,
@@ -442,7 +491,8 @@
     "ARCHITECTURE": 1,
     "SCULPTURE": 2,
     "GRAVURE": 5
-   }
+   },
+   "name": "Musée Napoléon"
   },
   {
    "year": 1814,
@@ -453,7 +503,8 @@
     "GRAVURE": 45,
     "SCULPTURE": 76,
     "ARCHITECTURE": 6
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1817,
@@ -464,7 +515,8 @@
     "PEINTURE": 669,
     "ARCHITECTURE": 12,
     "GRAVURE": 94
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1819,
@@ -475,7 +527,8 @@
     "SCULPTURE": 197,
     "ARCHITECTURE": 28,
     "GRAVURE": 138
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1822,
@@ -486,7 +539,8 @@
     "PEINTURE": 1271,
     "GRAVURE": 163,
     "ARCHITECTURE": 12
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1824,
@@ -497,7 +551,8 @@
     "GRAVURE": 127,
     "SCULPTURE": 189,
     "ARCHITECTURE": 12
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1827,
@@ -507,7 +562,8 @@
     "SCULPTURE": 288,
     "PEINTURE": 1044,
     "GRAVURE": 264
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1830,
@@ -515,7 +571,8 @@
    "artists": 214,
    "sections": {
     "PEINTURE": 569
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1831,
@@ -525,7 +582,8 @@
     "PEINTURE": 2400,
     "GRAVURE": 255,
     "SCULPTURE": 184
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1833,
@@ -536,7 +594,8 @@
     "SCULPTURE": 216,
     "ARCHITECTURE": 104,
     "GRAVURE": 173
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1834,
@@ -546,7 +605,8 @@
     "PEINTURE": 1834,
     "SCULPTURE": 191,
     "GRAVURE": 144
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1835,
@@ -557,7 +617,8 @@
     "ARCHITECTURE": 22,
     "GRAVURE": 144,
     "SCULPTURE": 123
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1836,
@@ -568,7 +629,8 @@
     "SCULPTURE": 131,
     "ARCHITECTURE": 23,
     "GRAVURE": 92
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1837,
@@ -579,7 +641,8 @@
     "SCULPTURE": 127,
     "ARCHITECTURE": 25,
     "GRAVURE": 77
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1838,
@@ -590,7 +653,8 @@
     "GRAVURE": 68,
     "ARCHITECTURE": 32,
     "SCULPTURE": 111
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1839,
@@ -601,7 +665,8 @@
     "SCULPTURE": 121,
     "GRAVURE": 123,
     "ARCHITECTURE": 22
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1840,
@@ -612,7 +677,8 @@
     "SCULPTURE": 79,
     "GRAVURE": 76,
     "ARCHITECTURE": 12
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1841,
@@ -623,7 +689,8 @@
     "SCULPTURE": 79,
     "GRAVURE": 122,
     "ARCHITECTURE": 10
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1842,
@@ -633,7 +700,8 @@
     "PEINTURE": 1659,
     "SCULPTURE": 131,
     "GRAVURE": 68
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1843,
@@ -644,7 +712,8 @@
     "SCULPTURE": 108,
     "GRAVURE": 68,
     "ARCHITECTURE": 13
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1844,
@@ -655,7 +724,8 @@
     "GRAVURE": 99,
     "SCULPTURE": 120,
     "ARCHITECTURE": 22
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1845,
@@ -666,7 +736,8 @@
     "SCULPTURE": 151,
     "GRAVURE": 38,
     "ARCHITECTURE": 68
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1846,
@@ -677,7 +748,8 @@
     "GRAVURE": 275,
     "ARCHITECTURE": 35,
     "SCULPTURE": 42
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1847,
@@ -688,7 +760,8 @@
     "SCULPTURE": 113,
     "GRAVURE": 127,
     "ARCHITECTURE": 14
-   }
+   },
+   "name": "Musée Royal · Louvre"
   },
   {
    "year": 1848,
@@ -699,7 +772,8 @@
     "GRAVURE": 176,
     "SCULPTURE": 316,
     "ARCHITECTURE": 35
-   }
+   },
+   "name": "Musée National du Louvre"
   },
   {
    "year": 1849,
@@ -710,7 +784,8 @@
     "SCULPTURE": 237,
     "ARCHITECTURE": 103,
     "GRAVURE": 109
-   }
+   },
+   "name": "Palais des Tuileries"
   },
   {
    "year": 1850,
@@ -721,7 +796,8 @@
     "ARCHITECTURE": 45,
     "SCULPTURE": 449,
     "GRAVURE": 196
-   }
+   },
+   "name": "Palais National"
   },
   {
    "year": 1852,
@@ -732,7 +808,8 @@
     "GRAVURE": 142,
     "SCULPTURE": 260,
     "ARCHITECTURE": 67
-   }
+   },
+   "name": "Palais-Royal"
   },
   {
    "year": 1853,
@@ -743,7 +820,8 @@
     "GRAVURE": 150,
     "ARCHITECTURE": 70,
     "SCULPTURE": 294
-   }
+   },
+   "name": "Menus-Plaisirs"
   },
   {
    "year": 1855,
@@ -754,7 +832,8 @@
     "GRAVURE": 599,
     "ARCHITECTURE": 335,
     "SCULPTURE": 690
-   }
+   },
+   "name": "Exposition Universelle · Palais des Beaux-Arts"
   },
   {
    "year": 1857,
@@ -765,7 +844,8 @@
     "SCULPTURE": 421,
     "GRAVURE": 232,
     "ARCHITECTURE": 101
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1859,
@@ -777,7 +857,8 @@
     "SCULPTURE": 451,
     "ARCHITECTURE": 104,
     "GRAVURE": 244
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1861,
@@ -788,7 +869,8 @@
     "SCULPTURE": 455,
     "GRAVURE": 269,
     "ARCHITECTURE": 91
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1863,
@@ -799,7 +881,8 @@
     "SCULPTURE": 356,
     "GRAVURE": 137,
     "ARCHITECTURE": 91
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1864,
@@ -811,7 +894,8 @@
     "MONUMENTS PUBLICS": 7,
     "ARCHITECTURE": 52,
     "GRAVURE": 250
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1865,
@@ -822,7 +906,8 @@
     "ARCHITECTURE": 35,
     "SCULPTURE": 291,
     "GRAVURE": 322
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1866,
@@ -833,7 +918,8 @@
     "GRAVURE": 166,
     "SCULPTURE": 281,
     "ARCHITECTURE": 70
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1867,
@@ -844,7 +930,8 @@
     "GRAVURE": 157,
     "SCULPTURE": 315,
     "ARCHITECTURE": 49
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1868,
@@ -855,7 +942,8 @@
     "SCULPTURE": 425,
     "GRAVURE": 204,
     "ARCHITECTURE": 49
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1869,
@@ -866,7 +954,8 @@
     "ARCHITECTURE": 79,
     "SCULPTURE": 464,
     "GRAVURE": 292
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1870,
@@ -877,7 +966,8 @@
     "GRAVURE": 289,
     "ARCHITECTURE": 102,
     "SCULPTURE": 580
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1872,
@@ -888,7 +978,8 @@
     "ARCHITECTURE": 58,
     "GRAVURE": 146,
     "SCULPTURE": 333
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1873,
@@ -899,7 +990,8 @@
     "ARCHITECTURE": 42,
     "GRAVURE": 201,
     "SCULPTURE": 411
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1874,
@@ -910,7 +1002,8 @@
     "ARCHITECTURE": 109,
     "SCULPTURE": 568,
     "GRAVURE": 362
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1875,
@@ -921,7 +1014,8 @@
     "GRAVURE": 476,
     "SCULPTURE": 614,
     "ARCHITECTURE": 114
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1876,
@@ -932,7 +1026,8 @@
     "SCULPTURE": 618,
     "GRAVURE": 315,
     "ARCHITECTURE": 79
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1877,
@@ -943,7 +1038,8 @@
     "SCULPTURE": 536,
     "GRAVURE": 359,
     "ARCHITECTURE": 89
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1878,
@@ -954,7 +1050,8 @@
     "SCULPTURE": 553,
     "GRAVURE": 228,
     "ARCHITECTURE": 42
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1879,
@@ -965,7 +1062,8 @@
     "SCULPTURE": 505,
     "GRAVURE": 303,
     "ARCHITECTURE": 75
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1880,
@@ -976,7 +1074,8 @@
     "SCULPTURE": 597,
     "GRAVURE": 329,
     "ARCHITECTURE": 103
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1881,
@@ -987,7 +1086,8 @@
     "ARCHITECTURE": 142,
     "GRAVURE": 355,
     "SCULPTURE": 711
-   }
+   },
+   "name": "Palais des Champs-Élysées"
   },
   {
    "year": 1882,
@@ -998,7 +1098,8 @@
     "GRAVURE": 545,
     "ARCHITECTURE": 99,
     "SCULPTURE": 857
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1883,
@@ -1007,7 +1108,8 @@
    "sections": {
     "PEINTURE": 2454,
     "SCULPTURE": 1035
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1884,
@@ -1018,7 +1120,8 @@
     "SCULPTURE": 703,
     "GRAVURE": 501,
     "ARCHITECTURE": 176
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1885,
@@ -1030,7 +1133,8 @@
     "SCULPTURE": 983,
     "ARCHITECTURE": 177,
     "MONUMENTS PUBLICS": 4
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1886,
@@ -1041,7 +1145,8 @@
     "PEINTURE": 2949,
     "SCULPTURE": 1081,
     "ARCHITECTURE": 24
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1887,
@@ -1050,7 +1155,8 @@
    "sections": {
     "PEINTURE": 2451,
     "SCULPTURE": 1015
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1889,
@@ -1059,7 +1165,8 @@
    "sections": {
     "PEINTURE": 2735,
     "SCULPTURE": 1084
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1890,
@@ -1070,7 +1177,8 @@
     "SCULPTURE": 1236,
     "GRAVURE": 548,
     "ARCHITECTURE": 162
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1891,
@@ -1081,7 +1189,8 @@
     "SCULPTURE": 758,
     "GRAVURE": 520,
     "ARCHITECTURE": 230
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1892,
@@ -1090,7 +1199,8 @@
    "sections": {
     "PEINTURE": 1706,
     "SCULPTURE": 994
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1893,
@@ -1101,7 +1211,8 @@
     "GRAVURE": 616,
     "SCULPTURE": 992,
     "ARCHITECTURE": 176
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1895,
@@ -1112,7 +1223,8 @@
     "PEINTURE": 2912,
     "SCULPTURE": 791,
     "ARCHITECTURE": 250
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1896,
@@ -1121,7 +1233,8 @@
    "sections": {
     "PEINTURE": 1831,
     "SCULPTURE": 667
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1897,
@@ -1133,7 +1246,8 @@
     "SCULPTURE": 869,
     "ARCHITECTURE": 155,
     "MONUMENTS PUBLICS": 1
-   }
+   },
+   "name": "Société des Artistes Français · Palais des Champs-Élysées"
   },
   {
    "year": 1898,
@@ -1142,7 +1256,8 @@
    "sections": {
     "PEINTURE": 1824,
     "SCULPTURE": 763
-   }
+   },
+   "name": "Société des Artistes Français · Galerie des Machines"
   },
   {
    "year": 1899,
@@ -1151,7 +1266,8 @@
    "sections": {
     "PEINTURE": 1758,
     "SCULPTURE": 744
-   }
+   },
+   "name": "Société des Artistes Français · Galerie des Machines"
   }
  ],
  "totalWorks": 206502,
