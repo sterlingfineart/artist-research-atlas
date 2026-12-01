@@ -273,7 +273,7 @@
       if (!byYear.has(year)) byYear.set(year, []);
       byYear.get(year).push(item);
     };
-    for (const y of (salon && salon.years) || []) add(y.year, { label: `Paris Salon ${y.year}`, href: `#/salon/${y.year}`, meta: `${y.works.toLocaleString()} works` });
+    for (const y of (salon && salon.years) || []) add(y.year, { label: `Paris Salon ${y.year}${y.name ? ` — ${y.name}` : ''}`, href: `#/salon/${y.year}`, meta: `${y.works.toLocaleString()} works` });
     for (const y of (ra && ra.years) || []) add(y.year, { label: `Royal Academy ${y.year}`, href: `#/ra/${y.year}`, meta: `${y.works.toLocaleString()} works` });
     for (const e of exh || []) add(e.year, { label: e.label, href: `#/exhibitions/${e.id}`, meta: `${e.works.toLocaleString()} works · ${e.venue}` });
     const years = [...byYear.keys()].sort((a, b) => b - a);
@@ -684,7 +684,7 @@
     if (!el || !data) return;
     const counts = salonOrderedSections(data.sections).map((s) => `${salonSectionLabel(s)} ${entry.sections[s].toLocaleString()}`).join(' · ');
     const tabs = [{ id: 'all', label: 'All sections', n: entry.works }, ...salonOrderedSections(data.sections).map((s) => ({ id: s, label: salonSectionLabel(s), n: entry.sections[s] }))];
-    el.innerHTML = `<div class="results-head"><div><h2>${year} — ${esc(data.salon)}</h2><div class="meta">${plural(entry.works, 'work')} by ${plural(entry.artists, 'artist')} · ${counts}</div></div></div>
+    el.innerHTML = `<div class="results-head"><div><h2>${year} — ${esc(entry.name || data.salon)}</h2><div class="meta">${plural(entry.works, 'work')} by ${plural(entry.artists, 'artist')} · ${counts}</div></div></div>
       <div class="filters">${tabs.map((t) => `<button class="chip ${salonState.section === t.id ? 'active' : ''}" data-sec="${esc(t.id)}">${esc(t.label)} (${t.n.toLocaleString()})</button>`).join('')}</div>
       <div class="salon-search"><input id="salon-q" type="search" placeholder="Filter this year by artist or title…" value="${esc(salonState.query)}" aria-label="Filter works by artist or title"></div>
       <div id="salon-table-wrap"></div>
@@ -707,7 +707,7 @@
     const prev = i > 0 ? years[i - 1] : null;
     const next = i >= 0 && i < years.length - 1 ? years[i + 1] : null;
     const inList = i >= 0;
-    const opt = (y) => `<option value="${y.year}"${y.year === year ? ' selected' : ''}>${y.year} — ${y.works.toLocaleString()} works</option>`;
+    const opt = (y) => `<option value="${y.year}"${y.year === year ? ' selected' : ''}>${y.year}${y.name ? ` — ${esc(y.name)}` : ''} — ${y.works.toLocaleString()} works</option>`;
     el.innerHTML = `<form id="salon-form" class="browse-form">
         <button class="btn" type="button" id="salon-prev-year" ${prev == null ? 'disabled' : ''}>← ${prev ?? ''}</button>
         <label>Year <select id="salon-year-select" aria-label="Salon year">${inList ? '' : '<option value="" selected>Choose a year…</option>'}${idx.years.map(opt).join('')}</select></label>
