@@ -16,6 +16,8 @@
  *   data/sales/apc-all.json             [records]  (Art Prices Current)
  *   data/sales/mireur-all.json          [records]  (Mireur)
  *   data/sales/seguier-1870.json        [records]  (Seguier 1870)
+ *   data/sales/roberts-all.json         [records]  (Roberts, Memorials
+ *                                        of Christie's, 1897)
  *
  * Output (SHARDED — every file ≤ 19 MB so the store can be deployed
  * through the GitHub web-upload route, which rejects files >100 MB
@@ -34,7 +36,8 @@
  *        hay[i] its lowercase search haystack. A record's global
  *        reference is (part, offset, length).
  *   data/sales/index.json         the manifest (extended with APC,
- *                                 Mireur and Seguier), counts verified;
+ *                                 Mireur, Seguier and Roberts),
+ *                                 counts verified;
  *                                 each source entry names its
  *                                 artistsFile and its parts in order
  *
@@ -74,7 +77,7 @@ const STORE = path.join(DATA, 'store');
 const EXPECTED = {
   'graves-vol1': 14621, 'graves-vol2': 14607, 'graves-vol3': 13520,
   'redford-vol2': 23957, modern: 10, apc: 180071, mireur: 173134,
-  'seguier-1870': 9005,
+  'seguier-1870': 9005, 'roberts-memorials': 6396,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -86,8 +89,9 @@ const PART_CAP = 17000000;
 const HARD_LIMIT = 19000000;
 
 /* The manifest: the five original entries verbatim from the published
- * index.json, plus the three gated corpora. Counts and year spans are
- * verified against the data below before anything is written. */
+ * index.json, plus the gated corpora (APC, Mireur, Seguier, Roberts).
+ * Counts and year spans are verified against the data below before
+ * anything is written. */
 const MANIFEST = {
   sources: [
     { id: 'redford-vol2', file: 'redford-vol2.json', label: 'Redford, Art Sales, Vol. II (1888)', short: 'Redford II', count: 23957, years: [1505, 1889], blurb: 'George Redford, “Art Sales” (1888), Vol. II — sales records as printed, parsed from the published volume.', kind: 'historic', wire: true },
@@ -97,6 +101,7 @@ const MANIFEST = {
     { id: 'apc', file: 'apc-all.json', label: 'Art Prices Current (1907–1929)', short: 'APC', count: 180071, years: [1907, 1929], blurb: 'Art Prices Current — the London saleroom record published season by season: Vols I–IX (1907–1916) and New Series II–VIII (1922–1929). New Series Vol. I (1921–22) has not been traced.', kind: 'historic', wire: false },
     { id: 'mireur', file: 'mireur-all.json', label: 'Mireur, Dictionnaire des ventes d\'art (1901–1912)', short: 'Mireur', count: 173134, years: null, blurb: 'Hippolyte Mireur, “Dictionnaire des ventes d\'art faites en France et à l\'étranger” — sales with the seller named and prices in francs, as printed.', kind: 'historic', wire: false },
     { id: 'seguier-1870', file: 'seguier-1870.json', label: 'Seguier, A Critical and Commercial Dictionary of the Works of Painters (1870)', short: 'Seguier', count: 9005, years: [1760, 1869], blurb: 'Frederick Peter Seguier (1870) — works with their sale year, the seller or collection dispersed, and the price, as printed. Seller-side provenance witnesses for sales of 1760–1869.', kind: 'historic', wire: false },
+    { id: 'roberts-memorials', file: 'roberts-all.json', label: 'Roberts, Memorials of Christie\'s (1897)', short: 'Roberts', count: 6396, years: [1693, 1896], blurb: 'William Roberts, “Memorials of Christie\'s” (1897) — a record of art sales from 1766 to 1896, as printed: the works Roberts names, with the seller or collection, the buyer where he prints one, and the price, mostly in guineas. The earliest records reach back to 1693.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 10, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
@@ -178,6 +183,39 @@ function normSeguier(recs) {
   });
 }
 
+/* Roberts mapping follows ~/workspace/historic-sales/data/roberts/
+ * BUILD-NOTE.md: artist_printed→artist, work_title→subject,
+ * seller_or_collection→owner, £sd split from price_decimal_gbp (the
+ * parse's own decimals: guineas × 1.05, £sd converted; verified in
+ * the parse audit by recomputation from the printed form). The
+ * auctioneer slot is "Christie's" — the book is a record of that
+ * house — except where the parse flags another auctioneer in the
+ * notes (the pre-Christie's sales by Cock, Langford and others that
+ * Roberts quotes), in which case the flagged name is used. The
+ * plate_images/plate_labels fields are deliberately NOT carried into
+ * the store: the sales tab renders no record images, and the bare
+ * filenames are not live paths. The canonical data keeps them; the
+ * plates themselves stay in the local archive with plates.json. */
+function normRoberts(recs) {
+  return recs.map((r) => {
+    const [p, s, d] = lsdFromDecimal(r.price_decimal_gbp);
+    const auc = /AUCTIONEER:\s*([^;]+)/.exec(r.notes || '');
+    return [
+      S(r.artist_printed), '', S(r.work_title), null, S(r.sale_date),
+      Number.isInteger(r.sale_year) ? r.sale_year : null,
+      auc ? auc[1].trim() : "Christie's", S(r.seller_or_collection), S(r.buyer),
+      p, s, d, S(r.price_printed), 'GBP', null,
+      r.page_printed == null ? null : r.page_printed,
+      S(r.notes), 0,
+      null,
+      {
+        volume: r.volume, page_pdf: r.page_pdf == null ? null : r.page_pdf,
+        kind: r.kind || 'sale', sale_name: r.sale_name || '',
+      },
+    ];
+  });
+}
+
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
   if (id === 'modern') {
@@ -188,6 +226,10 @@ function haystack(id, w) {
     return [w[0], w[2], x.description, w[6], w[8], x.sale_heading].map(S).join(' ').toLowerCase();
   }
   if (id === 'mireur') return [w[0], w[2], w[7]].map(S).join(' ').toLowerCase();
+  if (id === 'roberts-memorials') {
+    const x = w[19] || {};
+    return [w[0], w[2], w[6], w[7], w[8], x.sale_name].map(S).join(' ').toLowerCase();
+  }
   return [w[0], w[2], w[6], w[7], w[8]].map(S).join(' ').toLowerCase();
 }
 const yearOf = (id, w) => (id === 'modern'
@@ -210,6 +252,7 @@ function main() {
     ['apc', () => normAPC(load('apc-all.json'))],
     ['mireur', () => normMireur(load('mireur-all.json'))],
     ['seguier-1870', () => normSeguier(load('seguier-1870.json'))],
+    ['roberts-memorials', () => normRoberts(load('roberts-all.json'))],
     ['modern', () => load('modern.json').records],
   ];
   let total = 0;
