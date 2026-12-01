@@ -200,6 +200,28 @@
    ]
   },
   {
+   "id": "roberts-memorials",
+   "file": "roberts-all.json",
+   "label": "Roberts, Memorials of Christie's (1897)",
+   "short": "Roberts",
+   "count": 6396,
+   "years": [
+    1693,
+    1896
+   ],
+   "blurb": "William Roberts, “Memorials of Christie's” (1897) — a record of art sales from 1766 to 1896, as printed: the works Roberts names, with the seller or collection, the buyer where he prints one, and the price, mostly in guineas. The earliest records reach back to 1693.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "roberts-memorials.artists.json",
+   "parts": [
+    {
+     "jsonl": "roberts-memorials.part-000.jsonl",
+     "idx": "roberts-memorials.part-000.idx.json",
+     "count": 6396
+    }
+   ]
+  },
+  {
    "id": "modern",
    "file": "modern.json",
    "label": "Modern landmark sales",
@@ -223,5 +245,5 @@
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 428925
+ "totalRecords": 435321
 }
