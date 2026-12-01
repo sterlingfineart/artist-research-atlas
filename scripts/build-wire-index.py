@@ -334,14 +334,23 @@ def build_ra(idx):
             idx.stats['ra'] += 1
 
 def build_salon(idx):
-    years = [int(f[:-5]) for f in os.listdir(os.path.join(PUB, 'salon'))
-             if f[:-5].isdigit()]
-    for year in sorted(years):
-        d = json.load(open(os.path.join(PUB, 'salon', f'{year}.json')))
-        gk = f'salon:{year}'
+    # Year files are <year>.json, plus keyed files for a second exhibition
+    # in a year already present (e.g. 1899-snba.json, the Société Nationale
+    # des Beaux-Arts Salon of 1899). The stem is the group/address key.
+    stems = []
+    for f in os.listdir(os.path.join(PUB, 'salon')):
+        stem = f[:-5] if f.endswith('.json') else ''
+        head = stem.split('-')[0]
+        if stem.isdigit() or (stem and head.isdigit() and '-' in stem):
+            stems.append(stem)
+    for stem in sorted(stems, key=lambda s: (int(s.split('-')[0]), s)):
+        year = int(stem.split('-')[0])
+        d = json.load(open(os.path.join(PUB, 'salon', f'{stem}.json')))
+        gk = f'salon:{stem}'
         idx.groups[gk] = {
             'title': d.get('salon') or 'Paris Salon', 'venue': 'Paris',
-            'dates': str(year), 'year': year, 'url': '#/salon',
+            'dates': str(year), 'year': year,
+            'url': '#/salon' if stem == str(year) else f'#/salon/{stem}',
             'source': 'salon', 'sourceLabel': 'Paris Salon database',
         }
         sections = d.get('sections') or []
