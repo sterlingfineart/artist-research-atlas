@@ -18,6 +18,9 @@
  *   data/sales/seguier-1870.json        [records]  (Seguier 1870)
  *   data/sales/roberts-all.json         [records]  (Roberts, Memorials
  *                                        of Christie's, 1897)
+ *   data/sales/millington-all.json      {meta, sales[]} with lots
+ *                                        nested per sale (Millington-era
+ *                                        picture sales, 1675–1692)
  *
  * Output (SHARDED — every file ≤ 19 MB so the store can be deployed
  * through the GitHub web-upload route, which rejects files >100 MB
@@ -36,8 +39,8 @@
  *        hay[i] its lowercase search haystack. A record's global
  *        reference is (part, offset, length).
  *   data/sales/index.json         the manifest (extended with APC,
- *                                 Mireur, Seguier and Roberts),
- *                                 counts verified;
+ *                                 Mireur, Seguier, Roberts and
+ *                                 Millington), counts verified;
  *                                 each source entry names its
  *                                 artistsFile and its parts in order
  *
@@ -77,7 +80,7 @@ const STORE = path.join(DATA, 'store');
 const EXPECTED = {
   'graves-vol1': 14621, 'graves-vol2': 14607, 'graves-vol3': 13520,
   'redford-vol2': 23957, modern: 10, apc: 180071, mireur: 173134,
-  'seguier-1870': 9005, 'roberts-memorials': 6396,
+  'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -89,7 +92,8 @@ const PART_CAP = 17000000;
 const HARD_LIMIT = 19000000;
 
 /* The manifest: the five original entries verbatim from the published
- * index.json, plus the gated corpora (APC, Mireur, Seguier, Roberts).
+ * index.json, plus the gated corpora (APC, Mireur, Seguier, Roberts,
+ * Millington).
  * Counts and year spans are verified against the data below before
  * anything is written. */
 const MANIFEST = {
@@ -102,6 +106,7 @@ const MANIFEST = {
     { id: 'mireur', file: 'mireur-all.json', label: 'Mireur, Dictionnaire des ventes d\'art (1901–1912)', short: 'Mireur', count: 173134, years: null, blurb: 'Hippolyte Mireur, “Dictionnaire des ventes d\'art faites en France et à l\'étranger” — sales with the seller named and prices in francs, as printed.', kind: 'historic', wire: false },
     { id: 'seguier-1870', file: 'seguier-1870.json', label: 'Seguier, A Critical and Commercial Dictionary of the Works of Painters (1870)', short: 'Seguier', count: 9005, years: [1760, 1869], blurb: 'Frederick Peter Seguier (1870) — works with their sale year, the seller or collection dispersed, and the price, as printed. Seller-side provenance witnesses for sales of 1760–1869.', kind: 'historic', wire: false },
     { id: 'roberts-memorials', file: 'roberts-all.json', label: 'Roberts, Memorials of Christie\'s (1897)', short: 'Roberts', count: 6396, years: [1693, 1896], blurb: 'William Roberts, “Memorials of Christie\'s” (1897) — a record of art sales from 1766 to 1896, as printed: the works Roberts names, with the seller or collection, the buyer where he prints one, and the price, mostly in guineas. The earliest records reach back to 1693.', kind: 'historic', wire: false },
+    { id: 'millington', file: 'millington-all.json', label: 'Millington-era sales catalogues (1675–1692)', short: 'Millington', count: 34735, years: [1675, 1692], blurb: 'The earliest English picture-auction catalogues, as printed — Edward Millington, John Bullord, Ferdinando Verryck and their contemporaries selling pictures in London\'s coffee houses in 1686–1692, with John Overton\'s trade catalogue of 1675. These are pre-sale catalogues and print no prices; lot texts and artists\' names stand exactly as printed, in the printers\' own spellings.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 10, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
@@ -216,6 +221,59 @@ function normRoberts(recs) {
   });
 }
 
+/* Millington mapping follows ~/workspace/historic-sales/data/
+ * millington/BUILD-NOTE.md. The canonical file nests lots under their
+ * sales; the normaliser flattens them in sale order, carrying the sale
+ * context on every record. artist_as_printed→artist (the name stands
+ * as printed, always); description→subject, verbatim; lot_no→lot, as
+ * printed; printed_date→saleDate with the year taken from date_iso;
+ * auctioneer as printed ('' where the title page names none — 76 of
+ * 123 sales); consignor→owner; buyer is null throughout, and these
+ * pre-sale catalogues print no prices, so the price slots are null
+ * and price_status rides in x to say why. There is no printed page:
+ * the film page (page_pdf) rides in x and slot 15 stays null. The
+ * sale's full title, venue, ISO date, date precision and date_note
+ * (the Old Style caveats live there) ride in x; the sale's prose
+ * notes stay in the canonical data only, as Roberts' plate fields
+ * did. The 8 SPEC §8 name corrections ride in x under their parse
+ * names (artist_reading_raw, artist_reading_corrected,
+ * correction_basis, confidence_band) — the record's artist stays the
+ * printed reading, and how (or whether) the tab displays a correction
+ * is a separate UI decision, not made here. reading_uncertain rides
+ * in x as a boolean; flags stays 0 (bit 1 is the braced-price badge,
+ * which this is not). */
+function normMillington(doc) {
+  const out = [];
+  for (const sale of doc.sales || []) {
+    const year = /^\d{4}/.test(String(sale.date_iso || '')) ? +String(sale.date_iso).slice(0, 4) : null;
+    for (const lot of sale.lots || []) {
+      const x = {
+        sale_id: sale.sale_id, sale_title: S(sale.title), venue: S(sale.venue),
+        sale_type: sale.sale_type || '', date_iso: S(sale.date_iso),
+        date_precision: sale.date_precision || '', date_note: S(sale.date_note),
+        section: S(lot.section), page_pdf: lot.page_pdf == null ? null : lot.page_pdf,
+        price_status: S(lot.price_status), reading_uncertain: !!lot.reading_uncertain,
+        ia_identifier: S(sale.ia_identifier),
+      };
+      if (lot.artist_reading_corrected != null) {
+        x.artist_reading_raw = lot.artist_reading_raw;
+        x.artist_reading_corrected = lot.artist_reading_corrected;
+        x.correction_basis = lot.correction_basis;
+        x.confidence_band = lot.confidence_band;
+      }
+      out.push([
+        S(lot.artist_as_printed), '', S(lot.description),
+        lot.lot_no == null ? null : String(lot.lot_no),
+        S(sale.printed_date), year,
+        S(sale.auctioneer), S(sale.consignor), '',
+        null, null, null, '', 'GBP', null,
+        null, '', 0, null, x,
+      ]);
+    }
+  }
+  return out;
+}
+
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
   if (id === 'modern') {
@@ -229,6 +287,13 @@ function haystack(id, w) {
   if (id === 'roberts-memorials') {
     const x = w[19] || {};
     return [w[0], w[2], w[6], w[7], w[8], x.sale_name].map(S).join(' ').toLowerCase();
+  }
+  if (id === 'millington') {
+    /* The venue is half the identity of a coffee-house sale, and the
+     * corrected reading of a corrected name should find its lot even
+     * though the record's artist stands as printed. */
+    const x = w[19] || {};
+    return [w[0], x.artist_reading_corrected, w[2], w[6], w[7], x.venue].map(S).join(' ').toLowerCase();
   }
   return [w[0], w[2], w[6], w[7], w[8]].map(S).join(' ').toLowerCase();
 }
@@ -253,6 +318,7 @@ function main() {
     ['mireur', () => normMireur(load('mireur-all.json'))],
     ['seguier-1870', () => normSeguier(load('seguier-1870.json'))],
     ['roberts-memorials', () => normRoberts(load('roberts-all.json'))],
+    ['millington', () => normMillington(load('millington-all.json'))],
     ['modern', () => load('modern.json').records],
   ];
   let total = 0;
