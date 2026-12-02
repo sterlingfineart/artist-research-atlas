@@ -222,6 +222,38 @@
    ]
   },
   {
+   "id": "millington",
+   "file": "millington-all.json",
+   "label": "Millington-era sales catalogues (1675–1692)",
+   "short": "Millington",
+   "count": 34735,
+   "years": [
+    1675,
+    1692
+   ],
+   "blurb": "The earliest English picture-auction catalogues, as printed — Edward Millington, John Bullord, Ferdinando Verryck and their contemporaries selling pictures in London's coffee houses in 1686–1692, with John Overton's trade catalogue of 1675. These are pre-sale catalogues and print no prices; lot texts and artists' names stand exactly as printed, in the printers' own spellings.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "millington.artists.json",
+   "parts": [
+    {
+     "jsonl": "millington.part-000.jsonl",
+     "idx": "millington.part-000.idx.json",
+     "count": 17003
+    },
+    {
+     "jsonl": "millington.part-001.jsonl",
+     "idx": "millington.part-001.idx.json",
+     "count": 15015
+    },
+    {
+     "jsonl": "millington.part-002.jsonl",
+     "idx": "millington.part-002.idx.json",
+     "count": 2717
+    }
+   ]
+  },
+  {
    "id": "modern",
    "file": "modern.json",
    "label": "Modern landmark sales",
@@ -245,5 +277,5 @@
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 435321
+ "totalRecords": 470056
 }
