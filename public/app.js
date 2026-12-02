@@ -2339,6 +2339,21 @@
     const short = n.length > 160 ? n.slice(0, 160) + '…' : n;
     return '<div class="meta" title="' + esc(n) + '">' + esc(short) + '</div>';
   }
+  /* Confidence-band display (approved by John, Dec 2, 2026): the bands
+     live in the data permanently, but in public a correction surfaces
+     only on the record it describes, as one quiet line with its basis
+     attached — never a badge or a colour system, and never on a record
+     that stands as printed. A record whose reading is uncertain (and
+     carries no correction) says so in the same quiet form. */
+  function salesBandHtml(w) {
+    const x = w[19] || {};
+    if (x.artist_reading_corrected) {
+      const basis = x.correction_basis || '';
+      return '<div class="meta">Indexed under “' + esc(x.artist_reading_corrected) + '” — the catalogue reads “' + esc(x.artist_reading_raw || w[0] || '') + '”; correction ' + esc(x.confidence_band || '') + ': ' + esc(basis) + (/[.!?]$/.test(basis) ? '' : '.') + '</div>';
+    }
+    if (x.reading_uncertain) return '<div class="meta">Reading uncertain in the source.</div>';
+    return '';
+  }
   const SALES_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   /* "Sold on this day": the highest-priced Graves sale whose full date
      matches today's month and day; if none matches, the nearest day
@@ -2560,7 +2575,7 @@
          prints only a partial date or none (Mireur, Seguier), the year
          stands with it so the cell is never blank. */
       const when = w[4] ? (w[5] != null && !String(w[4]).includes(String(w[5])) ? w[4] + ' · ' + w[5] : w[4]) : (w[5] != null ? String(w[5]) : '');
-      return '<tr><td>' + (w[0] ? '<a href="#/search?q=' + enc(w[0]) + '">' + esc(w[0]) + '</a>' : '<span class="muted">—</span>') + (w[1] ? '<div class="meta">' + esc(w[1]) + '</div>' : '') + '</td>'
+      return '<tr><td>' + (w[0] ? '<a href="#/search?q=' + enc(w[0]) + '">' + esc(w[0]) + '</a>' : '<span class="muted">—</span>') + (w[1] ? '<div class="meta">' + esc(w[1]) + '</div>' : '') + salesBandHtml(w) + '</td>'
         + '<td>' + esc(w[2]) + salesNoteHtml(w) + '</td>'
         + '<td>' + esc(when) + '<div class="meta">' + esc(w[6]) + '</div></td>'
         + '<td class="salon-num">' + esc(w[3] || '—') + '</td>'
@@ -2635,7 +2650,7 @@
     salesState.counts = null;
     salesState.page = 1;
     app.innerHTML = '<h1 style="font-size:38px">Historic Art Sales</h1>'
-      + '<p class="lede" style="text-align:left;margin:0 0 20px;max-width:900px">What pictures actually made, sale by sale, as the great sale historians printed it — Redford’s “Art Sales” (1888) and Graves’s “Art Sales” (1918–1921), every Graves record checked against the page — joined by Seguier’s dictionary of 1870, Mireur’s “Dictionnaire des ventes d’art”, Art Prices Current’s season-by-season saleroom record (1907–1929), and Roberts’s “Memorials of Christie’s” (1897), together with a small strand of modern landmark sales, each verified and cited. Hammer and price-with-premium are kept separate throughout, and no figure here comes from a paywalled price database. The archive is served a page at a time from the Atlas’s own store.</p>'
+      + '<p class="lede" style="text-align:left;margin:0 0 20px;max-width:900px">What pictures actually made, sale by sale, as the great sale historians printed it — Redford’s “Art Sales” (1888) and Graves’s “Art Sales” (1918–1921), every Graves record checked against the page — joined by Seguier’s dictionary of 1870, Mireur’s “Dictionnaire des ventes d’art”, Art Prices Current’s season-by-season saleroom record (1907–1929), and Roberts’s “Memorials of Christie’s” (1897), together with the earliest English picture-sale catalogues of the Millington era (1675–1692) and a small strand of modern landmark sales, each verified and cited. Hammer and price-with-premium are kept separate throughout, and no figure here comes from a paywalled price database. The archive is served a page at a time from the Atlas’s own store.</p>'
       + '<div id="sales-today">' + spinner('Loading the sales archive…') + '</div>'
       + '<div id="sales-game"></div>'
       + '<div class="sales-switch"><span class="meta" style="font-weight:600">Today’s-money equivalents:</span>'
@@ -2678,7 +2693,7 @@
     renderSalesChips();
     renderSalesModern();
     const countsLine = salesManifest.sources.map((s) => esc(s.short) + ' ' + s.count.toLocaleString()).join(' · ');
-    $('#sales-about').innerHTML = '<div class="notice">About these records — ' + countsLine + ' · ' + salesManifest.totalRecords.toLocaleString() + ' sales in all. The historic records stand exactly as their sources printed them, including their spelling and their errors; Graves set out to correct Redford, and where Redford gives only the year, Graves usually gives the full date and lot number. One caveat travels with the Graves set: for some early sales whose catalogues printed no prices, Graves supplied the figures “to the best of my ability”, unmarked — those figures are his estimates, not catalogue records. The sources complement rather than repeat each other, and records from different sources are never merged or de-duplicated: Seguier names the seller or collection dispersed, often decades before Graves’s earliest record of the same picture; Mireur names the seller and prices in francs; Art Prices Current names the buyer against most lots but no seller. Roberts tells the Christie’s sales of 1766–1896 sale by sale as a narrative — the seller or collection named, the buyer where he prints one, prices mostly in guineas — and reaches back to sales of the 1690s. Prices are in pounds, shillings and pence as printed; franc-priced sales stand in francs. A “braced” price is one printed figure covering two lots together, and it stands on both records.</div>'
+    $('#sales-about').innerHTML = '<div class="notice">About these records — ' + countsLine + ' · ' + salesManifest.totalRecords.toLocaleString() + ' sales in all. The historic records stand exactly as their sources printed them, including their spelling and their errors; Graves set out to correct Redford, and where Redford gives only the year, Graves usually gives the full date and lot number. One caveat travels with the Graves set: for some early sales whose catalogues printed no prices, Graves supplied the figures “to the best of my ability”, unmarked — those figures are his estimates, not catalogue records. The sources complement rather than repeat each other, and records from different sources are never merged or de-duplicated: Seguier names the seller or collection dispersed, often decades before Graves’s earliest record of the same picture; Mireur names the seller and prices in francs; Art Prices Current names the buyer against most lots but no seller. Roberts tells the Christie’s sales of 1766–1896 sale by sale as a narrative — the seller or collection named, the buyer where he prints one, prices mostly in guineas — and reaches back to sales of the 1690s. The Millington-era catalogues reach further back still: London coffee-house picture sales of 1675–1692, printed before the sales they announce, so they carry no prices at all — their lot texts and artists’ names stand in the printers’ own spellings, exactly as printed. Prices are in pounds, shillings and pence as printed; franc-priced sales stand in francs. A “braced” price is one printed figure covering two lots together, and it stands on both records.</div>'
       + '<details class="more"><summary>About the today’s-money conversions</summary><div class="notice">Equivalents are expressed in ' + salesConv.baseYear + ' pounds, and are built from two published sources. The Bank of England’s “A millennium of macroeconomic data for the UK” (version 3.1, Thomas &amp; Dimsdale), sheet A1. Headline series, runs to 2016: its consumer price index (2015 = 100) is used for “By prices” and its average weekly earnings for “By earnings”. From 2017 to ' + salesConv.baseYear + ' both series are extended with Office for National Statistics figures compounded onto the 2016 values — the CPI annual rate (series D7G7) for “By prices” and Average Weekly Earnings growth (series KAB9, whole economy total pay) for “By earnings”. Sources accessed November 2026. The multiplier for a sale year is the ' + salesConv.baseYear + ' index value divided by that year’s. Results are rounded to three significant figures and marked “≈”; the printed historic figure is always the primary number. Sterling records only: franc-priced sales show no equivalent, and the modern landmark sales are given as reported.</div></details>';
     if (salesState.query) await fetchSalesPage(1).catch(() => {});
   }
