@@ -21,6 +21,9 @@
  *   data/sales/millington-all.json      {meta, sales[]} with lots
  *                                        nested per sale (Millington-era
  *                                        picture sales, 1675–1692)
+ *   data/sales/knoedler.csv             the Getty Provenance Index CSV
+ *                                        release of the M. Knoedler & Co.
+ *                                        stock books (CC0 1.0)
  *
  * Output (SHARDED — every file ≤ 19 MB so the store can be deployed
  * through the GitHub web-upload route, which rejects files >100 MB
@@ -81,6 +84,7 @@ const EXPECTED = {
   'graves-vol1': 14621, 'graves-vol2': 14607, 'graves-vol3': 13520,
   'redford-vol2': 23957, modern: 10, apc: 180071, mireur: 173134,
   'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
+  knoedler: 40253,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -93,7 +97,7 @@ const HARD_LIMIT = 19000000;
 
 /* The manifest: the five original entries verbatim from the published
  * index.json, plus the gated corpora (APC, Mireur, Seguier, Roberts,
- * Millington).
+ * Millington, Knoedler).
  * Counts and year spans are verified against the data below before
  * anything is written. */
 const MANIFEST = {
@@ -107,6 +111,7 @@ const MANIFEST = {
     { id: 'seguier-1870', file: 'seguier-1870.json', label: 'Seguier, A Critical and Commercial Dictionary of the Works of Painters (1870)', short: 'Seguier', count: 9005, years: [1760, 1869], blurb: 'Frederick Peter Seguier (1870) — works with their sale year, the seller or collection dispersed, and the price, as printed. Seller-side provenance witnesses for sales of 1760–1869.', kind: 'historic', wire: false },
     { id: 'roberts-memorials', file: 'roberts-all.json', label: 'Roberts, Memorials of Christie\'s (1897)', short: 'Roberts', count: 6396, years: [1693, 1896], blurb: 'William Roberts, “Memorials of Christie\'s” (1897) — a record of art sales from 1766 to 1896, as printed: the works Roberts names, with the seller or collection, the buyer where he prints one, and the price, mostly in guineas. The earliest records reach back to 1693.', kind: 'historic', wire: false },
     { id: 'millington', file: 'millington-all.json', label: 'Millington-era sales catalogues (1675–1692)', short: 'Millington', count: 34735, years: [1675, 1692], blurb: 'The earliest English picture-auction catalogues, as printed — Edward Millington, John Bullord, Ferdinando Verryck and their contemporaries selling pictures in London\'s coffee houses in 1686–1692, with John Overton\'s trade catalogue of 1675. These are pre-sale catalogues and print no prices; lot texts and artists\' names stand exactly as printed, in the printers\' own spellings.', kind: 'historic', wire: false },
+    { id: 'knoedler', file: 'knoedler.csv', label: 'Knoedler stock books (1871–1970)', short: 'Knoedler', count: 40253, years: [1871, 1985], blurb: 'The stock books of M. Knoedler & Co., New York, transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from and the price paid for it, the buyer and the sale price where it sold, joint owners and their shares, and where the work is now, where that is recorded. About a third of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 10, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
@@ -274,6 +279,193 @@ function normMillington(doc) {
   return out;
 }
 
+/* Minimal RFC-4180 CSV reader (quoted fields, "" escapes, CRLF) —
+ * zero dependencies, like the rest of this script. */
+function parseCSV(text) {
+  const src = String(text).replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = []; let field = ''; let inQ = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (inQ) {
+      if (c === '"') { if (src[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
+      else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); field = ''; rows.push(row); row = []; }
+    else if (c !== '\r') field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+const KMONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
+/* Partial dates as the source gives them: a missing (or zero) month or
+ * day simply drops out of the text — "6 November 1928", "November
+ * 1928", "1928". Nothing is inferred. */
+function kDateText(y, m, d) {
+  if (y == null) return '';
+  const parts = [];
+  if (d) parts.push(String(d));
+  if (m) parts.push(KMONTHS[m - 1]);
+  parts.push(String(y));
+  return parts.join(' ');
+}
+function kIsoDate(y, m, d) {
+  if (y == null) return '';
+  let s = String(y);
+  if (m) s += '-' + String(m).padStart(2, '0');
+  if (m && d) s += '-' + String(d).padStart(2, '0');
+  return s;
+}
+const kNum = (v) => (/^-?\d+(\.\d+)?$/.test(v || '') ? Number(v) : null);
+
+/* Knoedler mapping follows ~/workspace/knoedler/INVENTORY.md. The
+ * canonical source is the Getty Provenance Index CSV release of the
+ * M. Knoedler & Co. stock books (CC0 1.0), held build-time only at
+ * data/sales/knoedler.csv. One row is one work's PASSAGE through
+ * stock, not an auction lot: the stock (Knoedler) number takes the
+ * lot slot, the stock-book page the page slot, and the house is
+ * Knoedler itself. The artist (Artist Name 1) stands verbatim as
+ * transcribed — the Getty text is already a transcription, and no
+ * normalisation is applied here; the PSCP authority form rides in x
+ * (variant spellings ride there too) and feeds the artist-report
+ * supplement in lib/sales.js. The sale date takes the date slots;
+ * where a passage never sold, the entry date stands in their place —
+ * both dates ride in x in full, so the data itself is never
+ * ambiguous. Prices: the SALE price fills the price slots where the
+ * tab's shape carries it faithfully — sterling split into £sd by the
+ * same total-pence rounding as APC/Seguier/Roberts, francs into the
+ * franc amount — with the currency carried as its code (GBP/FRF/USD).
+ * A dollar figure in the sterling slots would print as pounds, so
+ * dollars and every other currency leave the amount slots null and
+ * ride in x in full, as written; the raw amount-and-currency pair
+ * also stands in the priceAsPrinted slot. The purchase price,
+ * Knoedler's own share of both prices, joint owners and their
+ * shares, the outcome (Transaction), consignor, second and third
+ * sellers, second buyer, previous owners, post owner, present
+ * location, the entry's prose (Description, Verbatim Notes) and the
+ * Rosetta Handle link to the stock-book page image all ride in x
+ * under source-faithful names. Re-entries of the same work (same
+ * Knoedler number, several passages) stay separate records, linked
+ * only by the number in x. Nothing is corrected and nothing merged. */
+function normKnoedler(recs) {
+  const CUR = { dollars: 'USD', pounds: 'GBP', francs: 'FRF' };
+  return recs.map((r) => {
+    const g = (k) => (r[k] == null ? '' : String(r[k]).trim());
+    const gi = (k) => { const v = parseInt(g(k), 10); return Number.isInteger(v) && v > 0 ? v : null; };
+    const entryY = gi('Entry Date-Year'); const entryM = gi('Entry Date-Month'); const entryD = gi('Entry Date-Day');
+    const saleY = gi('Sale Date-Year'); const saleM = gi('Sale Date-Month'); const saleD = gi('Sale Date-Day');
+    const saleAmt = kNum(g('Price Amount'));
+    const saleCurWord = g('Price Currency');
+    const saleCode = CUR[saleCurWord] || '';
+    let pounds = null; let shillings = null; let pence = null; let francAmount = null;
+    if (saleAmt != null && saleCode === 'GBP') [pounds, shillings, pence] = lsdFromDecimal(saleAmt);
+    if (saleAmt != null && saleCode === 'FRF') francAmount = saleAmt;
+    const priceAsPrinted = [g('Price Amount'), saleCurWord].filter(Boolean).join(' ');
+    const party = (name, auth, loc) => {
+      const p = {};
+      if (name) p.name = name;
+      if (auth) p.authority = auth;
+      if (loc) p.loc = loc;
+      return Object.keys(p).length ? p : null;
+    };
+    const money = (amt, cur, note) => {
+      if (!amt && !cur && !note) return null;
+      const m = {};
+      const n = kNum(amt);
+      if (amt) { if (n != null) m.amount = n; else m.amount_raw = amt; }
+      if (cur) m.currency = cur;
+      if (note) m.note = note;
+      return m;
+    };
+    const x = {
+      pi_record_no: g('PI Record No.'),
+      transaction: g('Transaction'),
+      rosetta_handle: g('Rosetta Handle'),
+    };
+    const put = (k, v) => { if (v !== '' && v != null && !(Array.isArray(v) && !v.length)) x[k] = v; };
+    put('knoedler_number', g('Knoedler Number'));
+    put('stock_book_no', g('Stock Book No.'));
+    put('stock_book_page', g('Page Number'));
+    put('stock_book_row', g('Row Number'));
+    put('artist_authority', g('Art. Authority 1'));
+    put('artist_nationality', g('Nationality 1'));
+    put('attrib_mod', g('Attrib Mod 1'));
+    put('attrib_mod_auth', g('Attrib Mod Auth1'));
+    const a2 = party(g('Artist Name 2'), g('Art. Authority 2'), '');
+    if (a2) {
+      if (g('Attrib Mod 2')) a2.attrib_mod = g('Attrib Mod 2');
+      if (g('Nationality 2')) a2.nationality = g('Nationality 2');
+      x.artist_2 = a2;
+    }
+    put('object_type', g('Object Type'));
+    put('materials', g('Materials'));
+    put('subject', g('Subject'));
+    put('genre', g('Genre'));
+    put('entry_date', kIsoDate(entryY, entryM, entryD));
+    put('sale_date', kIsoDate(saleY, saleM, saleD));
+    put('purchase_price', money(g('Purch. Amount'), g('Purch. Currency'), g('Purch. Note')));
+    put('knoedler_purchase', money(g('KnoedPurch Amt.'), g('KnoedPurch Curr.'), g('KnoedPurch Note')));
+    put('sale_price', money(g('Price Amount'), g('Price Currency'), g('Price Note')));
+    put('knoedler_sale', money(g('KnoedSale Amt.'), g('KnoedSale Curr.'), g('KnoedSale Note')));
+    put('seller_authority', g('Sell Auth Name 1'));
+    put('seller_loc', g('Seller Loc 1'));
+    put('seller_auth_loc', g('Sell Auth Loc 1'));
+    put('seller_mod', g('Sell Auth Mod 1'));
+    const sellersX = [2, 3].map((n) => party(g(`Seller Name ${n}`), g(`Sell Auth Name ${n}`), g(`Seller Loc ${n}`))).filter(Boolean);
+    if (sellersX.length) x.sellers_additional = sellersX;
+    put('buyer_authority', g('Buy Auth Name 1'));
+    put('buyer_loc', g('Buyer Loc 1'));
+    put('buyer_addr', g('Buy Auth Addr 1'));
+    put('buyer_mod', g('Buy Auth Mod 1'));
+    const buyersX = [2].map((n) => party(g(`Buyer Name ${n}`), g(`Buy Auth Name ${n}`), g(`Buyer Loc ${n}`))).filter(Boolean);
+    if (buyersX.length) x.buyers_additional = buyersX;
+    const cons = party(g('Consign. Name'), g('Consign. Auth'), g('Consign. Loc.'));
+    if (cons) {
+      if (g('Consign. No.')) cons.consignment_no = g('Consign. No.');
+      x.consignor = cons;
+    } else put('consignment_no', g('Consign. No.'));
+    const joint = [];
+    for (let n = 1; n <= 3; n++) {
+      const p = party(g(`Joint Own ${n}`), g(`Joint Own Auth ${n}`), '');
+      if (p) { const sh = g(`Joint Own Sh ${n}`); if (sh) p.share = sh; joint.push(p); }
+    }
+    if (joint.length) x.joint_owners = joint;
+    const prev = [];
+    for (let n = 1; n <= 9; n++) {
+      const p = party(g(`prev own ${n}`), g(`prev own auth${n}`), g(`prev own loc${n}`));
+      if (p) prev.push(p);
+    }
+    if (prev.length) x.previous_owners = prev;
+    const post = party(g('post owner'), g('post own auth'), '');
+    if (post) x.post_owner = post;
+    const pl = {};
+    if (g('Present Loc Geog')) pl.geog = g('Present Loc Geog');
+    if (g('Present Loc Inst')) pl.inst = g('Present Loc Inst');
+    if (g('Present Loc Acc')) pl.acc = g('Present Loc Acc');
+    if (g('Present Loc Note')) pl.note = g('Present Loc Note');
+    if (Object.keys(pl).length) x.present_location = pl;
+    put('folio', g('Folio'));
+    put('description', g('Description'));
+    put('verbatim_notes', g('Verbatim Notes'));
+    put('main_heading', g('Main Heading'));
+    put('subheading', g('Subheading'));
+    return [
+      g('Artist Name 1'), '', g('Title'),
+      g('Knoedler Number') || null,
+      saleY != null ? kDateText(saleY, saleM, saleD) : kDateText(entryY, entryM, entryD),
+      saleY != null ? saleY : entryY,
+      'M. Knoedler & Co.', g('Seller Name 1'), g('Buyer Name 1'),
+      pounds, shillings, pence, priceAsPrinted, saleCode, francAmount,
+      gi('Page Number'), '', 0,
+      g('Dimensions') || null,
+      x,
+    ];
+  });
+}
+
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
   if (id === 'modern') {
@@ -287,6 +479,14 @@ function haystack(id, w) {
   if (id === 'roberts-memorials') {
     const x = w[19] || {};
     return [w[0], w[2], w[6], w[7], w[8], x.sale_name].map(S).join(' ').toLowerCase();
+  }
+  if (id === 'knoedler') {
+    /* The authority forms of the artist's and buyer's names, and the
+     * stock and PI numbers, are findable text alongside the verbatim
+     * fields — "Mellon" finds the buyer as written, "A409" the stock
+     * number, "K-27454" the Getty record number. */
+    const x = w[19] || {};
+    return [w[0], x.artist_authority, w[2], w[6], w[7], w[8], x.buyer_authority, x.knoedler_number, x.pi_record_no].map(S).join(' ').toLowerCase();
   }
   if (id === 'millington') {
     /* The venue is half the identity of a coffee-house sale, and the
@@ -309,6 +509,17 @@ function main() {
    * leave stale (e.g. unsharded) files behind. */
   for (const f of fs.readdirSync(STORE)) fs.rmSync(path.join(STORE, f), { recursive: true, force: true });
   const load = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
+  const loadCSV = (f) => {
+    const rows = parseCSV(fs.readFileSync(path.join(DATA, f), 'utf8'));
+    const head = rows[0];
+    return rows.slice(1)
+      .filter((r) => r.length > 1 || (r[0] || '') !== '')
+      .map((r) => {
+        const o = {};
+        head.forEach((h, i) => { o[h] = r[i] == null ? '' : r[i]; });
+        return o;
+      });
+  };
   const jobs = [
     ['redford-vol2', () => normLegacy(load('redford-vol2.json').records)],
     ['graves-vol1', () => normLegacy(load('graves-vol1.json').records)],
@@ -319,6 +530,7 @@ function main() {
     ['seguier-1870', () => normSeguier(load('seguier-1870.json'))],
     ['roberts-memorials', () => normRoberts(load('roberts-all.json'))],
     ['millington', () => normMillington(load('millington-all.json'))],
+    ['knoedler', () => normKnoedler(loadCSV('knoedler.csv'))],
     ['modern', () => load('modern.json').records],
   ];
   let total = 0;
