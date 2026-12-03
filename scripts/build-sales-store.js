@@ -24,6 +24,10 @@
  *   data/sales/knoedler.csv             the Getty Provenance Index CSV
  *                                        release of the M. Knoedler & Co.
  *                                        stock books (CC0 1.0)
+ *   data/sales/goupil.csv               the Getty Provenance Index CSV
+ *                                        release of the Goupil & Cie /
+ *                                        Boussod, Valadon & Cie stock
+ *                                        books (CC0 1.0)
  *
  * Output (SHARDED — every file ≤ 19 MB so the store can be deployed
  * through the GitHub web-upload route, which rejects files >100 MB
@@ -42,8 +46,9 @@
  *        hay[i] its lowercase search haystack. A record's global
  *        reference is (part, offset, length).
  *   data/sales/index.json         the manifest (extended with APC,
- *                                 Mireur, Seguier, Roberts and
- *                                 Millington), counts verified;
+ *                                 Mireur, Seguier, Roberts,
+ *                                 Millington, Knoedler and Goupil),
+ *                                 counts verified;
  *                                 each source entry names its
  *                                 artistsFile and its parts in order
  *
@@ -84,7 +89,7 @@ const EXPECTED = {
   'graves-vol1': 14621, 'graves-vol2': 14607, 'graves-vol3': 13520,
   'redford-vol2': 23957, modern: 10, apc: 180071, mireur: 173134,
   'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
-  knoedler: 40253,
+  knoedler: 40253, goupil: 43755,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -97,7 +102,7 @@ const HARD_LIMIT = 19000000;
 
 /* The manifest: the five original entries verbatim from the published
  * index.json, plus the gated corpora (APC, Mireur, Seguier, Roberts,
- * Millington, Knoedler).
+ * Millington, Knoedler, Goupil).
  * Counts and year spans are verified against the data below before
  * anything is written. */
 const MANIFEST = {
@@ -112,6 +117,7 @@ const MANIFEST = {
     { id: 'roberts-memorials', file: 'roberts-all.json', label: 'Roberts, Memorials of Christie\'s (1897)', short: 'Roberts', count: 6396, years: [1693, 1896], blurb: 'William Roberts, “Memorials of Christie\'s” (1897) — a record of art sales from 1766 to 1896, as printed: the works Roberts names, with the seller or collection, the buyer where he prints one, and the price, mostly in guineas. The earliest records reach back to 1693.', kind: 'historic', wire: false },
     { id: 'millington', file: 'millington-all.json', label: 'Millington-era sales catalogues (1675–1692)', short: 'Millington', count: 34735, years: [1675, 1692], blurb: 'The earliest English picture-auction catalogues, as printed — Edward Millington, John Bullord, Ferdinando Verryck and their contemporaries selling pictures in London\'s coffee houses in 1686–1692, with John Overton\'s trade catalogue of 1675. These are pre-sale catalogues and print no prices; lot texts and artists\' names stand exactly as printed, in the printers\' own spellings.', kind: 'historic', wire: false },
     { id: 'knoedler', file: 'knoedler.csv', label: 'Knoedler stock books (1871–1970)', short: 'Knoedler', count: 40253, years: [1871, 1985], blurb: 'The stock books of M. Knoedler & Co., New York, transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from and the price paid for it, the buyer and the sale price where it sold, joint owners and their shares, and where the work is now, where that is recorded. About a third of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
+    { id: 'goupil', file: 'goupil.csv', label: 'Goupil stock books (1846–1919)', short: 'Goupil', count: 43755, years: [1846, 1921], blurb: 'The stock books of Goupil & Cie, Paris — later Boussod, Valadon & Cie — transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from, the price paid for it and the dealer\'s cost of preparing it, the buyer and the sale price where it sold, and joint owners and their shares where the picture was held in partnership. About a quarter of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 10, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
@@ -466,6 +472,189 @@ function normKnoedler(recs) {
   });
 }
 
+/* Goupil mapping follows ~/workspace/goupil/INVENTORY.md. The
+ * canonical source is the Getty Provenance Index CSV release of the
+ * Goupil & Cie / Boussod, Valadon & Cie stock books (CC0 1.0), held
+ * build-time only at data/sales/goupil.csv. One row is one EVENT in
+ * one work's passage through stock (the Getty's goupil_object_ID
+ * groups a work's events; goupil_event_ord orders them), not an
+ * auction lot: the Goupil stock number (stock_book_gno_1) takes the
+ * lot slot, the first citation's page the page slot, and the house
+ * is Goupil itself. The artist (Artist Name 1) stands verbatim as
+ * transcribed — no normalisation; the PSCP authority form and the
+ * ULAN ID ride in x and feed the artist-report supplement in
+ * lib/sales.js. The sale date takes the date slots; where an entry
+ * never sold, the entry date stands in their place — both dates
+ * ride in x in full, so the data is never ambiguous. A sale year
+ * recorded as 0 is no year (gi's > 0 rule, as elsewhere). Prices:
+ * the first sale price fills the price slots where the tab's shape
+ * carries it faithfully — sterling split into £sd by the same
+ * total-pence rounding as APC/Seguier/Roberts/Knoedler, francs into
+ * the franc amount — with the currency carried as its code
+ * (GBP/FRF/USD). Dollars, florins and every other currency leave
+ * the amount slots null and ride in x in full, as written; the raw
+ * amount-and-currency pair also stands in the priceAsPrinted slot.
+ * The money Goupil PAID (Purch. fields) and the dealer's cost of
+ * preparing the work (the Cost fields — Cost Translation is the
+ * translated amount of the coded Cost Code) ride in x as two
+ * further money objects, Knoedler-style. The second sale price, the
+ * price codes, all eight stock-book citations, joint owners and
+ * their shares, the outcome (Transaction, in the books' French:
+ * Vendu, Non vendu, Repris...), second artist/seller/buyer,
+ * previous and post owners and sales (prose fields in this source),
+ * the sale location, present location, the entry's prose
+ * (Description, Verbatim Notes, Editor's Notes, No Name Notes) and
+ * the Rosetta Handle link to the stock-book page image all ride in
+ * x under source-faithful names. Two of the source's own header
+ * spellings are preserved as read: the third joint-owner share is
+ * headed 'Joint Own Sh 33' and the second buyer's authority address
+ * 'Buy Auth Addr 12'. Events of the same work stay separate
+ * records, linked only by the object ID in x. Nothing is corrected
+ * and nothing merged. */
+function normGoupil(recs) {
+  const CUR = { dollars: 'USD', pounds: 'GBP', francs: 'FRF' };
+  return recs.map((r) => {
+    const g = (k) => (r[k] == null ? '' : String(r[k]).trim());
+    const gi = (k) => { const v = parseInt(g(k), 10); return Number.isInteger(v) && v > 0 ? v : null; };
+    const entryY = gi('Entry Date-Year'); const entryM = gi('Entry Date-Month'); const entryD = gi('Entry Date-Day');
+    const saleY = gi('Sale Date-Year'); const saleM = gi('Sale Date-Month'); const saleD = gi('Sale Date-Day');
+    const saleAmt = kNum(g('Price Amount 1'));
+    const saleCurWord = g('Price Currency 1');
+    const saleCode = CUR[saleCurWord] || '';
+    let pounds = null; let shillings = null; let pence = null; let francAmount = null;
+    if (saleAmt != null && saleCode === 'GBP') [pounds, shillings, pence] = lsdFromDecimal(saleAmt);
+    if (saleAmt != null && saleCode === 'FRF') francAmount = saleAmt;
+    const priceAsPrinted = [g('Price Amount 1'), saleCurWord].filter(Boolean).join(' ');
+    const party = (name, auth, loc) => {
+      const p = {};
+      if (name) p.name = name;
+      if (auth) p.authority = auth;
+      if (loc) p.loc = loc;
+      return Object.keys(p).length ? p : null;
+    };
+    const money = (amt, cur, note) => {
+      if (!amt && !cur && !note) return null;
+      const m = {};
+      const n = kNum(amt);
+      if (amt) { if (n != null) m.amount = n; else m.amount_raw = amt; }
+      if (cur) m.currency = cur;
+      if (note) m.note = note;
+      return m;
+    };
+    const x = {
+      pi_record_no: g('PI Record No.'),
+      transaction: g('Transaction'),
+      rosetta_handle: g('Rosetta Handle'),
+    };
+    const put = (k, v) => { if (v !== '' && v != null && !(Array.isArray(v) && !v.length)) x[k] = v; };
+    put('goupil_number', g('stock_book_gno_1'));
+    const cites = [];
+    for (let n = 1; n <= 8; n++) {
+      const b = g(`stock_book_no_${n}`);
+      if (!b) continue;
+      const c = { book: b };
+      const gn = g(`stock_book_gno_${n}`); if (gn) c.number = gn;
+      const pg = g(`stock_book_pg_${n}`); if (pg) c.page = pg;
+      const rw = g(`stock_book_row_${n}`); if (rw) c.row = rw;
+      cites.push(c);
+    }
+    if (cites.length) {
+      x.stock_citations = cites;
+      x.stock_book_no = cites[0].book;
+      if (cites[0].page) x.stock_book_page = cites[0].page;
+      if (cites[0].row) x.stock_book_row = cites[0].row;
+    }
+    put('goupil_object_id', g('goupil_object_ID'));
+    put('goupil_event_ord', g('goupil_event_ord'));
+    put('artist_authority', g('Art. Authority 1'));
+    put('artist_ulan_id', g('Artist ULAN ID 1'));
+    put('star_rec_no', g('STAR Rec No 1'));
+    put('artist_nationality', g('Nationality 1'));
+    put('attrib_mod', g('Attrib Mod 1'));
+    put('attrib_mod_auth', g('Attrib Mod Auth 1'));
+    const a2 = party(g('Artist Name 2'), g('Art. Authority 2'), '');
+    if (a2) {
+      if (g('Attrib Mod 2')) a2.attrib_mod = g('Attrib Mod 2');
+      if (g('Nationality 2')) a2.nationality = g('Nationality 2');
+      if (g('Artist ULAN ID 2')) a2.ulan_id = g('Artist ULAN ID 2');
+      x.artist_2 = a2;
+    }
+    put('object_type', g('Object Type'));
+    put('materials', g('Materials'));
+    put('subject', g('Subject'));
+    put('genre', g('Genre'));
+    put('entry_date', kIsoDate(entryY, entryM, entryD));
+    put('sale_date', kIsoDate(saleY, saleM, saleD));
+    put('purchase_price', money(g('Purch. Amount'), g('Purch. Currency'), g('Purch. Note')));
+    put('purchase_code', g('Purch. Code'));
+    put('purchase_frame', g('Purch. Frame'));
+    put('purchase_ques', g('Purch. Ques'));
+    put('purchase_location', g('Purch. Location'));
+    put('purchase_loc_note', g('Purch. Loc. Note'));
+    put('dealer_cost', money(g('Cost Translation'), g('Cost Currency'), g('Cost Description')));
+    put('cost_code', g('Cost Code'));
+    put('cost_frame', g('Cost Frame'));
+    put('cost_number', g('Cost Number'));
+    put('sale_price', money(g('Price Amount 1'), g('Price Currency 1'), g('Price Note 1')));
+    put('sale_price_code', g('Price Code 1'));
+    put('sale_price_2', money(g('Price Amount 2'), g('Price Currency 2'), g('Price Note 2')));
+    put('sale_price_2_code', g('Price Code 2'));
+    put('seller_authority', g('Sell Auth Name 1'));
+    put('seller_loc', g('Seller Loc 1'));
+    put('seller_auth_loc', g('Sell Auth Loc 1'));
+    put('seller_mod', g('Sell Auth Mod 1'));
+    const s2 = {};
+    if (g('Seller Name 2')) s2.name = g('Seller Name 2');
+    if (g('Sell Auth Name 2')) s2.authority = g('Sell Auth Name 2');
+    if (g('Sell Auth Loc 2')) s2.authority_loc = g('Sell Auth Loc 2');
+    if (g('Sell Auth Mod 2')) s2.mod = g('Sell Auth Mod 2');
+    if (Object.keys(s2).length) x.sellers_additional = [s2];
+    put('buyer_authority', g('Buy Auth Name 1'));
+    put('buyer_loc', g('Buyer Loc 1'));
+    put('buyer_addr', g('Buy Auth Addr 1'));
+    put('buyer_mod', g('Buyer Mod 1'));
+    const b2 = {};
+    if (g('Buyer Name 2')) b2.name = g('Buyer Name 2');
+    if (g('Buy Auth Name 2')) b2.authority = g('Buy Auth Name 2');
+    if (g('Buy Auth Addr 12')) b2.authority_addr = g('Buy Auth Addr 12');
+    if (g('Buyer Mod 2')) b2.mod = g('Buyer Mod 2');
+    if (Object.keys(b2).length) x.buyers_additional = [b2];
+    const joint = [];
+    const shKeys = ['Joint Own Sh 1', 'Joint Own Sh 2', 'Joint Own Sh 33'];
+    for (let n = 1; n <= 3; n++) {
+      const p = party(g(`Joint Own ${n}`), '', '');
+      if (p) { const sh = g(shKeys[n - 1]); if (sh) p.share = sh; joint.push(p); }
+    }
+    if (joint.length) x.joint_owners = joint;
+    put('previous_owner', g('Previous Owner'));
+    put('previous_sales', g('Previous Sales'));
+    put('post_sales', g('Post Sales'));
+    put('post_owner', g('Post Owner'));
+    put('sale_location', g('Sale Location'));
+    const pl = {};
+    if (g('Present Loc Geog')) pl.geog = g('Present Loc Geog');
+    if (g('Present Loc Inst')) pl.inst = g('Present Loc Inst');
+    if (g('Present Loc Acc')) pl.acc = g('Present Loc Acc');
+    if (g('Present Loc Note')) pl.note = g('Present Loc Note');
+    if (Object.keys(pl).length) x.present_location = pl;
+    put('description', g('Description'));
+    put('verbatim_notes', g('Verbatim Notes'));
+    put('editors_notes', g("Editor's Notes"));
+    put('no_name_notes', g('No Name Notes'));
+    return [
+      g('Artist Name 1'), '', g('Title'),
+      g('stock_book_gno_1') || null,
+      saleY != null ? kDateText(saleY, saleM, saleD) : kDateText(entryY, entryM, entryD),
+      saleY != null ? saleY : entryY,
+      'Goupil & Cie', g('Seller Name 1'), g('Buyer Name 1'),
+      pounds, shillings, pence, priceAsPrinted, saleCode, francAmount,
+      gi('stock_book_pg_1'), '', 0,
+      g('Dimensions') || null,
+      x,
+    ];
+  });
+}
+
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
   if (id === 'modern') {
@@ -487,6 +676,13 @@ function haystack(id, w) {
      * number, "K-27454" the Getty record number. */
     const x = w[19] || {};
     return [w[0], x.artist_authority, w[2], w[6], w[7], w[8], x.buyer_authority, x.knoedler_number, x.pi_record_no].map(S).join(' ').toLowerCase();
+  }
+  if (id === 'goupil') {
+    /* As Knoedler: the authority forms of the artist's and buyer's
+     * names, and the stock and PI numbers, are findable text
+     * alongside the verbatim fields. */
+    const x = w[19] || {};
+    return [w[0], x.artist_authority, w[2], w[6], w[7], w[8], x.buyer_authority, x.goupil_number, x.pi_record_no].map(S).join(' ').toLowerCase();
   }
   if (id === 'millington') {
     /* The venue is half the identity of a coffee-house sale, and the
@@ -511,7 +707,17 @@ function main() {
   const load = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
   const loadCSV = (f) => {
     const rows = parseCSV(fs.readFileSync(path.join(DATA, f), 'utf8'));
-    const head = rows[0];
+    let head = rows[0];
+    /* The Goupil export is wide and ragged: after the named schema
+     * (through 'Rosetta Handle') it pads every row with ~875 unnamed
+     * overflow columns ('Column4', 'Column5', ...) that carry no data
+     * on any row (verified in ~/workspace/goupil/INVENTORY.md).
+     * Truncate header and rows at the first such column before
+     * objectifying — materialising 995 keys per row would exhaust
+     * the heap for no information. Knoedler's export has no such
+     * columns and is unaffected. */
+    const cut = head.findIndex((h) => /^Column\d+$/.test(h));
+    if (cut > 0) head = head.slice(0, cut);
     return rows.slice(1)
       .filter((r) => r.length > 1 || (r[0] || '') !== '')
       .map((r) => {
@@ -531,6 +737,7 @@ function main() {
     ['roberts-memorials', () => normRoberts(load('roberts-all.json'))],
     ['millington', () => normMillington(load('millington-all.json'))],
     ['knoedler', () => normKnoedler(loadCSV('knoedler.csv'))],
+    ['goupil', () => normGoupil(loadCSV('goupil.csv'))],
     ['modern', () => load('modern.json').records],
   ];
   let total = 0;
