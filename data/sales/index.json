@@ -286,6 +286,38 @@
    ]
   },
   {
+   "id": "goupil",
+   "file": "goupil.csv",
+   "label": "Goupil stock books (1846–1919)",
+   "short": "Goupil",
+   "count": 43755,
+   "years": [
+    1846,
+    1921
+   ],
+   "blurb": "The stock books of Goupil & Cie, Paris — later Boussod, Valadon & Cie — transcribed by the Getty Provenance Index and published under CC0: each work's passage through the gallery's stock — the seller it came from, the price paid for it and the dealer's cost of preparing it, the buyer and the sale price where it sold, and joint owners and their shares where the picture was held in partnership. About a quarter of the entries never sold; they are inventory history, not completed sales.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "goupil.artists.json",
+   "parts": [
+    {
+     "jsonl": "goupil.part-000.jsonl",
+     "idx": "goupil.part-000.idx.json",
+     "count": 19397
+    },
+    {
+     "jsonl": "goupil.part-001.jsonl",
+     "idx": "goupil.part-001.idx.json",
+     "count": 18553
+    },
+    {
+     "jsonl": "goupil.part-002.jsonl",
+     "idx": "goupil.part-002.idx.json",
+     "count": 5805
+    }
+   ]
+  },
+  {
    "id": "modern",
    "file": "modern.json",
    "label": "Modern landmark sales",
@@ -309,5 +341,5 @@
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 510309
+ "totalRecords": 554064
 }
