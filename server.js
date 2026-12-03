@@ -208,7 +208,7 @@ const server = http.createServer(async (req, res) => {
   // The removed bulk sales corpora must answer a plain 404, not the
   // SPA fallback page: only the reference files that stayed public
   // (conversions, picture matches) may be served from /data/sales/.
-  if (url.pathname.startsWith('/data/sales/') && url.pathname.endsWith('.json')
+  if (url.pathname.startsWith('/data/sales/') && (url.pathname.endsWith('.json') || url.pathname.endsWith('.csv'))
     && !['conversions.json', 'picture-matches.json'].includes(path.basename(url.pathname))) {
     return send(res, 404, { error: 'Not found' });
   }
