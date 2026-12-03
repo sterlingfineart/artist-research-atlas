@@ -72,6 +72,7 @@
     if (path === '/loan' || path.startsWith('/loan/')) return viewLoan(p, path);
     if (path === '/exhibitions' || path.startsWith('/exhibitions/')) return viewExhibitions(p, path);
     if (path === '/sales') return viewSales(p);
+    if (path === '/works') return viewWorks(p);
     if (path === '/game') return viewGame(p);
     if (path === '/feedback') return viewFeedback();
     if (path === '/restitution') return viewRestitution();
@@ -87,10 +88,27 @@
     const f = $('#search-form');
     $('#q').value = prefill;
     $('#q').focus();
+    /* Artists | Works toggle (search-by-work, phase 1): Artists is
+       the default front door; Works searches title words across the
+       exhibition record and the historic sales archive. */
+    let mode = 'artists';
+    const modeBtns = app.querySelectorAll('#home-mode [data-mode]');
+    const hint = $('#home-mode-hint');
+    const applyMode = () => {
+      modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      const worksMode = mode === 'works';
+      $('#q').placeholder = worksMode
+        ? 'e.g. Last of England, Val d’Aosta, Portrait of Mrs Rutherford…'
+        : 'e.g. Rembrandt, Käthe Kollwitz, Thomas Bewick, Rosa Bonheur…';
+      $('#search-submit').textContent = worksMode ? 'Search works' : 'Search artists';
+      if (hint) hint.hidden = !worksMode;
+    };
+    modeBtns.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; applyMode(); $('#q').focus(); }));
+    applyMode();
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = $('#q').value.trim();
-      if (q.length >= 2) location.hash = '#/search?q=' + enc(q);
+      if (q.length >= 2) location.hash = (mode === 'works' ? '#/works?q=' : '#/search?q=') + enc(q);
     });
   }
 
@@ -2650,6 +2668,7 @@
   }
   async function viewSales(p) {
     salesState.query = (p.q || '').trim();
+    if (p.source) salesState.source = p.source;
     salesState.results = null;
     salesState.counts = null;
     salesState.page = 1;
@@ -2690,6 +2709,9 @@
       $('#sales-today').innerHTML = '<div class="notice error">The sales archive could not be loaded: ' + esc(e.message) + '</div>';
       return;
     }
+    /* a deep link may name a source (the works search links here);
+       an unknown id falls back to all sources */
+    if (p.source && salesManifest && !salesManifest.sources.some((s) => s.id === p.source)) salesState.source = 'all';
     salesState.today = await fetchSalesToday().catch(() => null);
     renderSalesToday();
     salesState.game = await fetchSalesRound().catch(() => null);
@@ -2700,6 +2722,165 @@
     $('#sales-about').innerHTML = '<div class="notice">About these records — ' + countsLine + ' · ' + salesManifest.totalRecords.toLocaleString() + ' sales in all. The historic records stand exactly as their sources printed them, including their spelling and their errors; Graves set out to correct Redford, and where Redford gives only the year, Graves usually gives the full date and lot number. One caveat travels with the Graves set: for some early sales whose catalogues printed no prices, Graves supplied the figures “to the best of my ability”, unmarked — those figures are his estimates, not catalogue records. The sources complement rather than repeat each other, and records from different sources are never merged or de-duplicated: Seguier names the seller or collection dispersed, often decades before Graves’s earliest record of the same picture; Mireur names the seller and prices in francs; Art Prices Current names the buyer against most lots but no seller. Roberts tells the Christie’s sales of 1766–1896 sale by sale as a narrative — the seller or collection named, the buyer where he prints one, prices mostly in guineas — and reaches back to sales of the 1690s. The Millington-era catalogues reach further back still: London coffee-house picture sales of 1675–1692, printed before the sales they announce, so they carry no prices at all — their lot texts and artists’ names stand in the printers’ own spellings, exactly as printed. The Knoedler stock books are a dealer’s record, not an auctioneer’s: each entry is one work’s passage through the gallery’s stock — the seller it was bought or consigned from and the price paid for it, the buyer and the price realised where it sold, joint owners and their shares where the picture was held in partnership, and, for some thousand works, the collection that holds it now. About a third of the entries never sold, and those stand as inventory history; their prices are as written, in dollars, pounds, francs and the other currencies of the Paris and London buying years. Prices are in pounds, shillings and pence as printed; franc-priced sales stand in francs. A “braced” price is one printed figure covering two lots together, and it stands on both records.</div>'
       + '<details class="more"><summary>About the today’s-money conversions</summary><div class="notice">Equivalents are expressed in ' + salesConv.baseYear + ' pounds, and are built from two published sources. The Bank of England’s “A millennium of macroeconomic data for the UK” (version 3.1, Thomas &amp; Dimsdale), sheet A1. Headline series, runs to 2016: its consumer price index (2015 = 100) is used for “By prices” and its average weekly earnings for “By earnings”. From 2017 to ' + salesConv.baseYear + ' both series are extended with Office for National Statistics figures compounded onto the 2016 values — the CPI annual rate (series D7G7) for “By prices” and Average Weekly Earnings growth (series KAB9, whole economy total pay) for “By earnings”. Sources accessed November 2026. The multiplier for a sale year is the ' + salesConv.baseYear + ' index value divided by that year’s. Results are rounded to three significant figures and marked “≈”; the printed historic figure is always the primary number. Sterling records only: franc-priced sales show no equivalent, and the modern landmark sales are given as reported.</div></details>';
     if (salesState.query) await fetchSalesPage(1).catch(() => {});
+  }
+
+  /* =============================================== search-by-work */
+  /* Phase 1: one box over the exhibition record and the historic
+     sales archive. Results are WORKS; appearances sit beneath each.
+     Grouping bands follow the standing display rule — one quiet line
+     with its basis, on the group it describes, never a badge; a
+     singleton (a work seen once, or one the evidence does not join to
+     anything) carries no band line at all. */
+  const WORKS_KIND_LABEL = { exhibited: 'Exhibited', sold: 'Sold', stock: 'Stock-book passage' };
+  function worksBandLine(w) {
+    if (!w.band || !w.basis) return '';
+    return '<div class="meta">Grouped as one work — link ' + esc(w.band) + ': ' + esc(w.basis) + (/[.!?]$/.test(w.basis) ? '' : '.') + '</div>';
+  }
+  function worksAttachLine(w, a) {
+    if (!w.attach || !w.appearanceRefs) return '';
+    const idx = w.appearanceRefs.indexOf(a.ref);
+    const at = idx >= 0 ? w.attach[String(idx)] : null;
+    if (!at) return '';
+    return '<div class="meta">Link ' + esc(at.band) + ': ' + esc(at.basis) + (/[.!?]$/.test(at.basis) ? '' : '.') + '</div>';
+  }
+  function worksAppearanceHtml(w, a) {
+    const d = a.detail || {};
+    const bits = [];
+    if (a.kind === 'exhibited') {
+      if (d.groupTitle) bits.push(esc(d.groupTitle));
+      if (d.venue) bits.push(esc(d.venue));
+      if (d.dates) bits.push(esc(d.dates));
+      if (d.catNo) bits.push('No. ' + esc(d.catNo));
+      if (d.lender) bits.push('Lender: ' + esc(d.lender));
+      if (d.section) bits.push(esc(d.section));
+    } else {
+      if (d.date) bits.push(esc(d.date));
+      if (d.house) bits.push(esc(d.house));
+      if (d.lot) bits.push('Lot ' + esc(d.lot));
+      if (d.stockNo) bits.push('Stock no. ' + esc(d.stockNo));
+      if (d.owner) bits.push('Owner: ' + esc(d.owner));
+      if (d.buyer) bits.push('Buyer: ' + esc(d.buyer));
+      if (d.transaction && d.transaction !== 'Sold') bits.push(esc(d.transaction));
+    }
+    if (a.dims) bits.push('Size: ' + esc(a.dims));
+    if (a.medium) bits.push(esc(a.medium));
+    if (a.priceText) bits.push(esc(a.priceText));
+    if (a.sources && a.sources.includes('loan')) bits.push('also catalogued in the loan exhibition of the same show');
+    const titleHtml = a.href
+      ? '<a href="' + esc(a.href) + '">' + esc(niceTitle(a.title || '')) + '</a>'
+      : esc(niceTitle(a.title || ''));
+    const plate = a.plate && a.plate.img
+      ? '<img class="exh-thumb" src="' + esc(a.plate.img) + '" alt="Illustration of this work in the catalogue" loading="lazy" onerror="this.remove()">'
+        + (a.plate.pl ? '<div class="meta exh-plate">' + esc(a.plate.pl) + '</div>' : '')
+      : '';
+    return '<li style="margin-bottom:10px">'
+      + '<div><span class="meta" style="font-weight:600">' + esc(WORKS_KIND_LABEL[a.kind] || a.kind) + '</span>'
+      + (a.year ? ' · <span class="meta">' + esc(a.year) + '</span>' : '')
+      + ' · ' + titleHtml + '</div>'
+      + (a.artist ? '<div class="meta">Artist as printed: <a href="#/search?q=' + enc(a.artist) + '">' + esc(a.artist) + '</a></div>' : '')
+      + (bits.length ? '<div class="meta">' + bits.join(' · ') + '</div>' : '')
+      + (a.sourceLabel ? '<div class="meta">Source: ' + esc(a.sourceLabel) + '</div>' : '')
+      + worksAttachLine(w, a)
+      + plate
+      + '</li>';
+  }
+  function worksWorkHtml(w) {
+    const artistLine = w.identity
+      ? '<div class="meta">' + esc(w.identity.displayName || '') + '</div>'
+      : (w.appearances[0] && w.appearances[0].artist ? '<div class="meta">' + esc(w.appearances[0].artist) + '</div>' : '');
+    const more = w.appearancesTotal > w.appearances.length
+      ? '<button class="chip" data-works-group="' + esc(w.id) + '">Show all ' + w.appearancesTotal + ' appearances</button>'
+      : '';
+    return '<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">' + esc(niceTitle(w.title || '')) + '</h3>'
+      + artistLine
+      + worksBandLine(w)
+      + '<ul class="items" style="list-style:none;padding-left:0">'
+      + w.appearances.map((a) => worksAppearanceHtml(w, a)).join('')
+      + '</ul>' + more + '</div>';
+  }
+  async function viewWorks(p) {
+    const q = (p.q || '').trim();
+    const state = {
+      q, page: Math.max(1, parseInt(p.page, 10) || 1),
+      from: p.from || '', to: p.to || '', dim: p.dim || '',
+      type: p.type || '', minband: p.minband || '',
+    };
+    const hashFor = (over) => {
+      const s = { ...state, ...over };
+      const parts = ['q=' + enc(s.q)];
+      if (s.page > 1) parts.push('page=' + s.page);
+      if (s.from) parts.push('from=' + enc(s.from));
+      if (s.to) parts.push('to=' + enc(s.to));
+      if (s.dim) parts.push('dim=' + enc(s.dim));
+      if (s.type) parts.push('type=' + enc(s.type));
+      if (s.minband) parts.push('minband=' + enc(s.minband));
+      return '#/works?' + parts.join('&');
+    };
+    app.innerHTML = '<h1 style="font-size:38px">Search by work</h1>'
+      + '<p class="lede" style="text-align:left;margin:0 0 20px;max-width:900px">One box for the work itself: the artist’s name and title words in any order — or title words alone, as they might be inscribed on the back of a picture or a frame plaque. Every appearance of the work in the exhibition record and the historic sales archive is listed beneath it. Appearances are grouped as one work only where the evidence supports the link, and the basis is stated; where it does not, they stand separately.</p>'
+      + '<form id="works-form" class="salon-search" style="max-width:640px;display:flex;gap:8px"><input id="works-q" type="search" placeholder="Artist and title words, or title words alone — e.g. brown england, val daosta" value="' + esc(q) + '" aria-label="Search works"><button class="btn btn-primary" type="submit">Search works</button></form>'
+      + '<form id="works-filters" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0">'
+      + '<label class="meta">From year<br><input id="wf-from" type="number" style="width:90px" value="' + esc(state.from) + '"></label>'
+      + '<label class="meta">To year<br><input id="wf-to" type="number" style="width:90px" value="' + esc(state.to) + '"></label>'
+      + '<label class="meta">Dimensions (in., e.g. 36x28)<br><input id="wf-dim" type="text" style="width:120px" value="' + esc(state.dim) + '"></label>'
+      + '<label class="meta">Appearances<br><select id="wf-type"><option value="">All</option><option value="exhibitions"' + (state.type === 'exhibitions' ? ' selected' : '') + '>Exhibitions</option><option value="sales"' + (state.type === 'sales' ? ' selected' : '') + '>Sales &amp; stock books</option></select></label>'
+      + '<label class="meta">Grouping<br><select id="wf-minband"><option value="">Any</option><option value="possible"' + (state.minband === 'possible' ? ' selected' : '') + '>Grouped (any band)</option><option value="probable"' + (state.minband === 'probable' ? ' selected' : '') + '>Probable or better</option><option value="confirmed"' + (state.minband === 'confirmed' ? ' selected' : '') + '>Confirmed only</option></select></label>'
+      + '<button class="btn" type="submit">Apply</button></form>'
+      + '<div id="works-results">' + (q ? spinner('Searching the exhibition record and the sales archive…') : '<div class="notice">Enter a work’s title words — with the artist’s name if you have it, or without.</div>') + '</div>';
+    $('#works-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = $('#works-q').value.trim();
+      if (v.length >= 2) location.hash = '#/works?q=' + enc(v);
+    });
+    $('#works-filters').addEventListener('submit', (e) => {
+      e.preventDefault();
+      location.hash = hashFor({
+        page: 1,
+        from: $('#wf-from').value.trim(), to: $('#wf-to').value.trim(),
+        dim: $('#wf-dim').value.trim(), type: $('#wf-type').value,
+        minband: $('#wf-minband').value,
+      });
+    });
+    if (!q) return;
+    let data;
+    try {
+      data = await api('/api/works/search', {
+        q, page: state.page, from: state.from || null, to: state.to || null,
+        dim: state.dim || null, type: state.type || null, minband: state.minband || null,
+      });
+    } catch (e) {
+      $('#works-results').innerHTML = '<div class="notice error">Work search failed: ' + esc(e.message) + '</div>';
+      return;
+    }
+    const out = $('#works-results');
+    if (data.notice) { out.innerHTML = '<div class="notice">' + esc(data.notice) + '</div>'; return; }
+    if (!data.totalWorks) {
+      out.innerHTML = '<div class="notice">No works matching “' + esc(q) + '” were found in the exhibition record or the historic sales archive. Try fewer words, a different spelling, or the artist’s surname with one distinctive title word.</div>';
+      return;
+    }
+    const pages = Math.ceil(data.totalWorks / data.pageSize);
+    out.innerHTML = '<div class="results-head"><div><h2>' + plural(data.totalWorks, 'work') + '</h2>'
+      + '<div class="meta">' + data.appearancesMatched.toLocaleString() + ' appearances shown'
+      + (data.appendedTitleMatches ? ' · title-word matches are included after the artist’s works — a portrait can be found by its sitter’s name' : '')
+      + (data.interpretation === 'title-fallback' ? ' · no artist of that name was found, so the words were searched as title words' : '')
+      + '</div></div></div>'
+      + data.works.map(worksWorkHtml).join('')
+      + (pages > 1 ? '<div class="filters" style="margin-top:16px">'
+        + (state.page > 1 ? '<a class="chip" href="' + hashFor({ page: state.page - 1 }) + '">← Previous</a>' : '')
+        + '<span class="meta">Page ' + state.page + ' of ' + pages + '</span>'
+        + (state.page < pages ? '<a class="chip" href="' + hashFor({ page: state.page + 1 }) + '">Next →</a>' : '')
+        + '</div>' : '');
+    out.querySelectorAll('[data-works-group]').forEach((b) => b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        const g = await api('/api/works/group', { id: b.dataset.worksGroup });
+        const w = { band: g.band, basis: g.basis, identity: g.identity, attach: g.attach, appearanceRefs: g.appearances.map((a) => a.ref) };
+        b.outerHTML = '<ul class="items" style="list-style:none;padding-left:0">' + g.appearances.map((a) => worksAppearanceHtml(w, a)).join('') + '</ul>';
+      } catch (e) {
+        b.disabled = false;
+        toast('Could not load the full group');
+      }
+    }));
   }
 
   /* ================================================ who painted it? */
