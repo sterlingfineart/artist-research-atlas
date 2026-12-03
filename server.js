@@ -10,6 +10,7 @@ const report = require('./lib/report');
 const ai = require('./lib/ai');
 const mail = require('./lib/mail');
 const sales = require('./lib/sales');
+const works = require('./lib/works');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const PUBLIC = path.join(__dirname, 'public');
@@ -63,6 +64,18 @@ function salesLimited(ip) {
   return h.length > SALES_MAX;
 }
 
+/* The works search reads the same protected sales layer (through
+ * lib/works.js -> lib/sales.js fetchByRef), so it carries the same
+ * per-IP budget as the sales API: page-by-page use, never bulk. */
+const worksHits = new Map();
+function worksLimited(ip) {
+  const now = Date.now();
+  const h = (worksHits.get(ip) || []).filter((t) => now - t < SALES_WINDOW);
+  h.push(now);
+  worksHits.set(ip, h);
+  return h.length > SALES_MAX;
+}
+
 const routes = {
   '/api/health': async () => ({ ok: true }),
   '/api/config': async () => ({ ai: ai.enabled(), aiModel: ai.enabled() ? ai.model : null }),
@@ -105,6 +118,21 @@ const routes = {
     pic: u.searchParams.get('pic') === '1',
     avoid: u.searchParams.get('avoid') || null,
   }),
+  /* Search-by-work (phase 1) — lib/works.js. One work-level search
+   * over the wire's exhibition records and the sales layer; results
+   * are works with appearances beneath. The index lives server-side
+   * in data/works/ and bodies resolve only through lib/wire.js and
+   * lib/sales.js, so nothing here is bulk-downloadable. */
+  '/api/works/search': async (u) => works.search({
+    q: u.searchParams.get('q') || '',
+    page: u.searchParams.get('page'),
+    from: u.searchParams.get('from'),
+    to: u.searchParams.get('to'),
+    dim: u.searchParams.get('dim'),
+    type: u.searchParams.get('type'),
+    minband: u.searchParams.get('minband'),
+  }),
+  '/api/works/group': async (u) => works.groupDetail(u.searchParams.get('id')),
 };
 function need(p) {
   if (!p.name) throw Object.assign(new Error('Missing name'), { status: 400 });
@@ -188,6 +216,9 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/sales/') && salesLimited(ip)) {
       return send(res, 429, { error: 'Too many sales requests — please wait a minute.' });
     }
+    if (url.pathname.startsWith('/api/works/') && worksLimited(ip)) {
+      return send(res, 429, { error: 'Too many works requests — please wait a minute.' });
+    }
     if (url.pathname === '/api/feedback') {
       if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
       return handleFeedback(req, res, ip);
@@ -210,6 +241,11 @@ const server = http.createServer(async (req, res) => {
   // (conversions, picture matches) may be served from /data/sales/.
   if (url.pathname.startsWith('/data/sales/') && (url.pathname.endsWith('.json') || url.pathname.endsWith('.csv'))
     && !['conversions.json', 'picture-matches.json'].includes(path.basename(url.pathname))) {
+    return send(res, 404, { error: 'Not found' });
+  }
+  // The works index is server-side only, on the same terms: a plain
+  // 404, never the SPA fallback and never the file.
+  if (url.pathname.startsWith('/data/works/')) {
     return send(res, 404, { error: 'Not found' });
   }
   // static files
@@ -238,4 +274,7 @@ server.listen(PORT, '0.0.0.0', () => {
   // Load the sales serving store (indexes only; record bodies stay on
   // disk). Sales routes answer 503 until this finishes — a few seconds.
   sales.init().catch((e) => console.error('sales store failed to load:', e));
+  // Load the works index (manifest + artist dictionary; the token,
+  // group and person shards load lazily and stay cached).
+  try { works.init(); } catch (e) { console.error('works index failed to load:', e); }
 });
