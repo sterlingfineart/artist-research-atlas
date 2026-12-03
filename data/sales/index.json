@@ -254,6 +254,38 @@
    ]
   },
   {
+   "id": "knoedler",
+   "file": "knoedler.csv",
+   "label": "Knoedler stock books (1871–1970)",
+   "short": "Knoedler",
+   "count": 40253,
+   "years": [
+    1871,
+    1985
+   ],
+   "blurb": "The stock books of M. Knoedler & Co., New York, transcribed by the Getty Provenance Index and published under CC0: each work's passage through the gallery's stock — the seller it came from and the price paid for it, the buyer and the sale price where it sold, joint owners and their shares, and where the work is now, where that is recorded. About a third of the entries never sold; they are inventory history, not completed sales.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "knoedler.artists.json",
+   "parts": [
+    {
+     "jsonl": "knoedler.part-000.jsonl",
+     "idx": "knoedler.part-000.idx.json",
+     "count": 20225
+    },
+    {
+     "jsonl": "knoedler.part-001.jsonl",
+     "idx": "knoedler.part-001.idx.json",
+     "count": 19248
+    },
+    {
+     "jsonl": "knoedler.part-002.jsonl",
+     "idx": "knoedler.part-002.idx.json",
+     "count": 780
+    }
+   ]
+  },
+  {
    "id": "modern",
    "file": "modern.json",
    "label": "Modern landmark sales",
@@ -277,5 +309,5 @@
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 470056
+ "totalRecords": 510309
 }
