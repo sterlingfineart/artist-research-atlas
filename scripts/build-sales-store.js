@@ -28,6 +28,15 @@
  *                                        release of the Goupil & Cie /
  *                                        Boussod, Valadon & Cie stock
  *                                        books (CC0 1.0)
+ *   data/sales/german-sales.csv         the German Sales 1930–1945
+ *                                        segment of the Getty
+ *                                        Provenance Index Sales
+ *                                        Catalogs CSV release (CC0
+ *                                        1.0): the subset extraction
+ *                                        (contents rows joined with
+ *                                        their catalogue descriptions)
+ *                                        built by
+ *                                        ~/workspace/getty-german-sales/build/extract_subset.py
  *
  * Output (SHARDED — every file ≤ 19 MB so the store can be deployed
  * through the GitHub web-upload route, which rejects files >100 MB
@@ -89,7 +98,7 @@ const EXPECTED = {
   'graves-vol1': 14621, 'graves-vol2': 14607, 'graves-vol3': 13520,
   'redford-vol2': 23957, modern: 10, apc: 180071, mireur: 173134,
   'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
-  knoedler: 40253, goupil: 43755,
+  knoedler: 40253, goupil: 43755, 'german-sales': 264864,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -118,6 +127,7 @@ const MANIFEST = {
     { id: 'millington', file: 'millington-all.json', label: 'Millington-era sales catalogues (1675–1692)', short: 'Millington', count: 34735, years: [1675, 1692], blurb: 'The earliest English picture-auction catalogues, as printed — Edward Millington, John Bullord, Ferdinando Verryck and their contemporaries selling pictures in London\'s coffee houses in 1686–1692, with John Overton\'s trade catalogue of 1675. These are pre-sale catalogues and print no prices; lot texts and artists\' names stand exactly as printed, in the printers\' own spellings.', kind: 'historic', wire: false },
     { id: 'knoedler', file: 'knoedler.csv', label: 'Knoedler stock books (1871–1970)', short: 'Knoedler', count: 40253, years: [1871, 1985], blurb: 'The stock books of M. Knoedler & Co., New York, transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from and the price paid for it, the buyer and the sale price where it sold, joint owners and their shares, and where the work is now, where that is recorded. About a third of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
     { id: 'goupil', file: 'goupil.csv', label: 'Goupil stock books (1846–1919)', short: 'Goupil', count: 43755, years: [1846, 1921], blurb: 'The stock books of Goupil & Cie, Paris — later Boussod, Valadon & Cie — transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from, the price paid for it and the dealer\'s cost of preparing it, the buyer and the sale price where it sold, and joint owners and their shares where the picture was held in partnership. About a quarter of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
+    { id: 'german-sales', file: 'german-sales.csv', label: 'German Sales 1930–1945 (Getty Provenance Index)', short: 'German Sales', count: 264864, years: [1930, 1945], blurb: 'The German, Austrian and Swiss auction sales of 1930–1945 recorded by the Getty Provenance Index (Getty Research Institute®, “CSV exports of the Getty Provenance Index®”, 1 June 2022; published under CC0): 264,864 lots from 1,770 catalogues — the Dorotheum, Helbing, Lempertz, Lepke and their contemporaries — every lot dated to the day, with the consignor as printed and the price evidence the published results lists preserved: the hammer price where one was reported, and the catalogue’s estimate and start price beside it, each labelled as what it is. Buyers are almost never named in this source. The Getty’s export describes a further 1,320 catalogues of these years for which it publishes no lot contents; those sales are not in this store. Each record carries its catalogue’s scan link at Heidelberg University Library — the scans are Heidelberg’s and are linked, never reproduced.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 10, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
@@ -655,6 +665,300 @@ function normGoupil(recs) {
   });
 }
 
+/* German Sales mapping follows ~/workspace/getty-german-sales/
+ * INVENTORY.md and FIELD-MAP.md. The canonical source is the German
+ * Sales 1930–1945 segment of the Getty Provenance Index Sales
+ * Catalogs CSV release (v3, 1 June 2022; CC0 1.0): the 264,864 lot
+ * rows of the 3,090 'D-' catalogues whose description record begins
+ * in 1930–1945 (1,770 of them carry lots; the 1,320 content-less
+ * catalogues are omitted from the store by the owner's decision of
+ * Dec 3, 2026 and named in the manifest blurb), extracted from the
+ * 13 contents files with their sales_descriptions fields joined on
+ * catalog_number (the joined fields ride under a desc_ prefix in
+ * the canonical CSV, build-time only at data/sales/german-sales.csv).
+ * One row is one auction lot. The artist (artist_name_1) stands
+ * verbatim as printed, anonymous placeholders and all; the PSCP
+ * authority heading and the ULAN ID ride in x and feed the
+ * artist-report supplement in lib/sales.js. Every lot is dated to
+ * the day, so the sale date takes the date slots outright. Prices
+ * are the segment's three channels, none of them sterling or
+ * francs: the hammer (price_amount_1, on 17.4% of lots, largely
+ * harvested from published results lists — its source and citation
+ * ride in the money object) fills priceAsPrinted and rides in x as
+ * sale_price; the estimate (est_price, 36.0%) and the start price
+ * (start_price, 31.8%) ride in x as their own money objects and are
+ * DISPLAYED beside the hammer, labelled as what they are (owner's
+ * decision, Dec 3, 2026). Amounts that are not plain numbers —
+ * ranges ('3000-4000'), the German '40.-' form, bracketed
+ * alternatives, 'Preis fehlt', illegibility marks — ride as
+ * amount_raw, never coerced. (The segment's fourth channel,
+ * ask_price, is empty on every row.) The consignor stands as
+ * printed — the dominant value is the formula 'aus Privatbesitz',
+ * and it stands too. Buyers are effectively absent (0.6%). The
+ * export's own header spellings are read as printed, including
+ * 'sell auth_mod_2' (with a space, the second seller's authority
+ * modifier) and 'buy_auth_nameQ_1' (capital Q). Records are keyed
+ * by position: 220 (catalogue, lot) pairs are duplicated in the
+ * export with different works, so the lot number is a display
+ * field, never an identifier. The joined sale block (city, house
+ * authority forms, experts, Lugt numbers, the Heidelberg scan
+ * link — linked, never republished) rides in x under source-
+ * faithful names. Nothing is corrected and nothing merged. */
+function normGermanSales(recs) {
+  return recs.map((r) => {
+    const g = (k) => (r[k] == null ? '' : String(r[k]).trim());
+    const gi = (k) => { const v = parseInt(g(k), 10); return Number.isInteger(v) && v > 0 ? v : null; };
+    const saleY = gi('lot_sale_year'); const saleM = gi('lot_sale_month'); const saleD = gi('lot_sale_day');
+    const priceAsPrinted = [g('price_amount_1'), g('price_currency_1')].filter(Boolean).join(' ');
+    const money = (amt, cur, note, source, citation) => {
+      if (!amt && !cur && !note && !source && !citation) return null;
+      const m = {};
+      const n = kNum(amt);
+      if (amt) { if (n != null) m.amount = n; else m.amount_raw = amt; }
+      if (cur) m.currency = cur;
+      if (note) m.note = note;
+      if (source) m.source = source;
+      if (citation) m.citation = citation;
+      return m;
+    };
+    const party = (fields) => {
+      const p = {};
+      for (const [k, v] of Object.entries(fields)) if (v) p[k] = v;
+      return Object.keys(p).length ? p : null;
+    };
+    const x = {
+      catalog_number: g('catalog_number'),
+      transaction: g('transaction'),
+    };
+    const put = (k, v) => { if (v !== '' && v != null && !(Array.isArray(v) && !v.length)) x[k] = v; };
+    put('sale_code', g('sale_code'));
+    put('sale_date', kIsoDate(saleY, saleM, saleD));
+    put('lot_sale_mod', g('lot_sale_mod'));
+    put('pg', g('pg'));
+    put('ppg', g('ppg'));
+    put('artist_authority', g('art_authority_1'));
+    put('artist_ulan_id', g('artist_ulan_1'));
+    put('artist_nationality', g('nationality_1'));
+    put('attrib_mod', g('attrib_mod_1'));
+    put('attrib_mod_auth', g('attrib_mod_auth_1'));
+    put('artist_info', g('artist_info_1'));
+    for (let n = 2; n <= 5; n++) {
+      const a = party({
+        name: g(`artist_name_${n}`), authority: g(`art_authority_${n}`),
+        ulan_id: g(`artist_ulan_${n}`), nationality: g(`nationality_${n}`),
+        attrib_mod: g(`attrib_mod_${n}`), attrib_mod_auth: g(`attrib_mod_auth_${n}`),
+        info: g(`artist_info_${n}`),
+      });
+      if (a) x[`artist_${n}`] = a;
+    }
+    put('object_type', g('object_type'));
+    put('materials', g('materials'));
+    put('genre', g('genre'));
+    put('subject', g('subject'));
+    put('title_modifier', g('title_modifier'));
+    put('format', g('format'));
+    put('inscription', g('inscription'));
+    put('formatted_dimens', g('formatted_dimens'));
+    const handNotes = [];
+    for (let n = 1; n <= 7; n++) {
+      const hn = party({ note: g(`hand_note_${n}`), source: g(`hand_note_so_${n}`) });
+      if (hn) handNotes.push(hn);
+    }
+    if (handNotes.length) x.hand_notes = handNotes;
+    const experts = [];
+    for (let n = 1; n <= 4; n++) {
+      const e = party({ authority: g(`expert_auth_${n}`), ulan_id: g(`expert_ulan_${n}`) });
+      if (e) experts.push(e);
+    }
+    if (experts.length) x.experts = experts;
+    const commissaires = [];
+    for (let n = 1; n <= 4; n++) {
+      const c = party({ name: g(`commissaire_pr_${n}`), ulan_id: g(`comm_ulan_${n}`) });
+      if (c) commissaires.push(c);
+    }
+    if (commissaires.length) x.commissaires = commissaires;
+    const housesX = [];
+    for (let n = 2; n <= 4; n++) {
+      const h = party({ name: g(`auction_house_${n}`), ulan_id: g(`house_ulan_${n}`) });
+      if (h) housesX.push(h);
+    }
+    if (housesX.length) x.auction_houses_additional = housesX;
+    put('sale_price', money(g('price_amount_1'), g('price_currency_1'), g('price_note_1'), g('price_source_1'), g('price_citation_1')));
+    put('sale_price_2', money(g('price_amount_2'), g('price_currency_2'), g('price_note_2'), g('price_source_2'), g('price_citation_2')));
+    put('sale_price_3', money(g('price_amount_3'), g('price_currency_3'), g('price_note_3'), g('price_source_3'), g('price_citation_3')));
+    put('estimate', money(g('est_price'), g('est_price_curr'), g('est_price_desc'), g('est_price_so'), ''));
+    put('start_price', money(g('start_price'), g('start_price_curr'), g('start_price_desc'), g('start_price_so'), ''));
+    put('ask_price', money(g('ask_price'), g('ask_price_curr'), g('ask_price_desc'), g('ask_price_so'), ''));
+    put('transaction_source', g('transaction_so'));
+    put('transaction_citation', g('transaction_cite'));
+    put('seller_authority', g('sell_auth_name_1'));
+    put('seller_auth_nameq', g('sell_auth_nameq_1'));
+    put('seller_mod', g('sell_mod_1'));
+    put('seller_auth_mod', g('sell_auth_mod_1'));
+    put('seller_auth_mod_a', g('sell_auth_mod_a_1'));
+    put('seller_ulan_id', g('sell_ulan_1'));
+    put('seller_name_source', g('sell_name_so_1'));
+    put('seller_name_ques', g('sell_name_ques_1'));
+    const sellersX = [];
+    for (let n = 2; n <= 7; n++) {
+      const s = party({
+        name: g(`sell_name_${n}`), authority: g(`sell_auth_name_${n}`),
+        authority_nameq: g(`sell_auth_nameq_${n}`),
+        /* The export heads the second seller's authority modifier
+         * 'sell auth_mod_2' — with a space; read as printed. */
+        auth_mod: g(n === 2 ? 'sell auth_mod_2' : `sell_auth_mod_${n}`),
+        auth_mod_a: g(`sell_auth_mod_a_${n}`), ulan_id: g(`sell_ulan_${n}`),
+        name_source: g(`sell_name_so_${n}`), mod: g(`sell_mod_${n}`),
+        name_ques: g(`sell_name_ques_${n}`),
+      });
+      if (s) sellersX.push(s);
+    }
+    if (sellersX.length) x.sellers_additional = sellersX;
+    put('buyer_authority', g('buy_auth_name_1'));
+    /* The buyer authority fields are headed with a capital Q in the
+     * export ('buy_auth_nameQ_1') where the seller's use a lowercase
+     * q; read as printed. */
+    put('buyer_auth_nameq', g('buy_auth_nameQ_1'));
+    put('buyer_mod', g('buy_mod_1'));
+    put('buyer_auth_mod', g('buy_auth_mod_1'));
+    put('buyer_auth_mod_a', g('buy_auth_mod_a_1'));
+    put('buyer_ulan_id', g('buy_ulan_1'));
+    put('buyer_name_source', g('buy_name_so_1'));
+    put('buyer_name_ques', g('buy_name_ques_1'));
+    put('buyer_name_cite', g('buy_name_cite_1'));
+    const buyersX = [];
+    for (let n = 2; n <= 4; n++) {
+      const b = party({
+        name: g(`buy_name_${n}`), authority: g(`buy_auth_name_${n}`),
+        authority_nameq: g(`buy_auth_nameQ_${n}`),
+        auth_mod: g(`buy_auth_mod_${n}`), auth_mod_a: g(`buy_auth_mod_a_${n}`),
+        ulan_id: g(`buy_ulan_${n}`), name_source: g(`buy_name_so_${n}`),
+        mod: g(`buy_mod_${n}`), name_ques: g(`buy_name_ques_${n}`),
+        name_cite: g(`buy_name_cite_${n}`),
+      });
+      if (b) buyersX.push(b);
+    }
+    if (buyersX.length) x.buyers_additional = buyersX;
+    const prevOwners = [];
+    for (let n = 1; n <= 9; n++) {
+      const p = party({
+        name: g(`prev_owner_${n}`), ques: g(`prev_own_ques_${n}`), source: g(`prev_own_so_${n}`),
+        authority: g(`prev_own_auth_${n}`), auth_d: g(`prev_own_auth_D_${n}`),
+        auth_e: g(`prev_own_auth_E_${n}`), auth_p: g(`prev_own_auth_P_${n}`),
+        auth_l: g(`prev_own_auth_L_${n}`), auth_q: g(`prev_own_auth_Q_${n}`),
+        ulan_id: g(`prev_own_ulan_${n}`),
+      });
+      if (p) prevOwners.push(p);
+    }
+    if (prevOwners.length) x.previous_owners = prevOwners;
+    const prevSales = [];
+    for (let n = 1; n <= 7; n++) {
+      const s = party({
+        year: g(`prev_sale_year_${n}`), month: g(`prev_sale_mo_${n}`), day: g(`prev_sale_day_${n}`),
+        loc: g(`prev_sale_loc_${n}`), lot: g(`prev_sale_lot_${n}`),
+        ques: g(`prev_sale_ques_${n}`), cat: g(`prev_sale_cat_${n}`),
+      });
+      if (s) prevSales.push(s);
+    }
+    if (prevSales.length) x.previous_sales = prevSales;
+    const postSales = [];
+    for (let n = 1; n <= 9; n++) {
+      const s = party({
+        year: g(`post_sale_year_${n}`), month: g(`post_sale_mo_${n}`), day: g(`post_sale_day_${n}`),
+        loc: g(`post_sale_loc_${n}`), lot: g(`post_sale_lot_${n}`),
+        ques: g(`post_sale_q_${n}`), cat: g(`post_sale_cat_${n}`),
+      });
+      if (s) postSales.push(s);
+    }
+    if (postSales.length) x.post_sales = postSales;
+    const postOwners = [];
+    for (let n = 1; n <= 6; n++) {
+      const p = party({
+        name: g(`post_own_${n}`), ques: g(`post_own_q_${n}`), source: g(`post_own_so_${n}`),
+        authority: g(`post_own_auth_${n}`), auth_d: g(`post_own_auth_D_${n}`),
+        auth_e: g(`post_own_auth_E_${n}`), auth_p: g(`post_own_auth_P_${n}`),
+        auth_l: g(`post_own_auth_L_${n}`), auth_q: g(`post_own_auth_Q_${n}`),
+        ulan_id: g(`post_own_ulan_${n}`),
+      });
+      if (p) postOwners.push(p);
+    }
+    if (postOwners.length) x.post_owners = postOwners;
+    for (let n = 1; n <= 2; n++) {
+      const pl = party({
+        geog: g(`pres_loc_geog_${n}`), inst: g(`pres_loc_inst_${n}`),
+        insq: g(`pres_loc_insq_${n}`), insi: g(`pres_loc_insi_${n}`),
+        acc: g(`pres_loc_acc_${n}`), accq: g(`pres_loc_accq_${n}`),
+        note: g(`pres_loc_note_${n}`),
+      });
+      if (pl) x[n === 1 ? 'present_location' : 'present_location_2'] = pl;
+    }
+    /* The joined sale block, from sales_descriptions on
+     * catalog_number (desc_ columns in the canonical CSV). */
+    put('house_authority', g('desc_auc_house_auth_1'));
+    put('house_ulan_id', g('desc_auc_house_ulan_1'));
+    put('heidelberg_link', g('desc_heidelberg_link'));
+    const sale = {};
+    const sput = (k, v) => { if (v !== '' && v != null) sale[k] = v; };
+    sput('city', g('desc_city_of_sale'));
+    sput('location', g('desc_sale_location'));
+    sput('country', g('desc_country_auth'));
+    sput('specific_loc', g('desc_specific_loc'));
+    sput('begin', kIsoDate(gi('desc_sale_begin_year'), gi('desc_sale_begin_month'), gi('desc_sale_begin_day')));
+    sput('end', kIsoDate(gi('desc_sale_end_year'), gi('desc_sale_end_month'), gi('desc_sale_end_day')));
+    sput('end_mod', g('desc_sale_end_mod'));
+    const sHouses = [];
+    for (let n = 1; n <= 4; n++) {
+      const h = party({ name: g(`desc_auc_house_name_${n}`), authority: g(`desc_auc_house_auth_${n}`), ulan_id: g(`desc_auc_house_ulan_${n}`) });
+      if (h) sHouses.push(h);
+    }
+    if (sHouses.length) sale.houses = sHouses;
+    const sExperts = [];
+    for (let n = 1; n <= 4; n++) {
+      const e = party({ name: g(`desc_expert_${n}`), authority: g(`desc_expert_auth_${n}`), ulan_id: g(`desc_expert_ulan_${n}`) });
+      if (e) sExperts.push(e);
+    }
+    if (sExperts.length) sale.experts = sExperts;
+    const sComm = [];
+    for (let n = 1; n <= 4; n++) {
+      const c = party({ name: g(`desc_comm_pr_${n}`), authority: g(`desc_comm_pr_auth_${n}`), ulan_id: g(`desc_comm_pr_ulan_${n}`) });
+      if (c) sComm.push(c);
+    }
+    if (sComm.length) sale.commissaires = sComm;
+    const tpSellers = [];
+    for (let n = 1; n <= 2; n++) if (g(`desc_title_pg_sell_${n}`)) tpSellers.push(g(`desc_title_pg_sell_${n}`));
+    for (let n = 1; n <= 4; n++) if (g(`desc_auc_copy_seller_${n}`)) tpSellers.push(g(`desc_auc_copy_seller_${n}`));
+    for (let n = 1; n <= 3; n++) if (g(`desc_other_seller_${n}`)) tpSellers.push(g(`desc_other_seller_${n}`));
+    if (tpSellers.length) sale.title_page_sellers = tpSellers;
+    const sSellAuth = [];
+    for (let n = 1; n <= 5; n++) {
+      const s = party({ authority: g(`desc_sell_auth_name_${n}`), q: g(`desc_sell_auth_q_${n}`) });
+      if (s) sSellAuth.push(s);
+    }
+    if (sSellAuth.length) sale.seller_authorities = sSellAuth;
+    const lugt = [1, 2, 3].map((n) => g(`desc_lugt_number_${n}`)).filter(Boolean);
+    if (lugt.length) sale.lugt_numbers = lugt;
+    sput('no_of_ptgs_lots', g('desc_no_of_ptgs_lots'));
+    sput('page', g('desc_page'));
+    sput('notes', g('desc_notes'));
+    sput('photocopies', g('desc_photocopies'));
+    sput('art_sales_cats_online', g('desc_art_sales_cats_online'));
+    sput('art_world_in_britain', g('desc_art_world_in_britain'));
+    sput('hoet_link', g('desc_hoet_link'));
+    if (Object.keys(sale).length) x.sale = sale;
+    return [
+      g('artist_name_1'), '', g('title'),
+      g('lot_number') || null,
+      kDateText(saleY, saleM, saleD),
+      saleY,
+      g('auction_house_1'), g('sell_name_1'), g('buy_name_1'),
+      null, null, null, priceAsPrinted, '', null,
+      gi('pg'), g('lot_notes'), 0,
+      g('dimensions') || null,
+      x,
+    ];
+  });
+}
+
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
   if (id === 'modern') {
@@ -683,6 +987,14 @@ function haystack(id, w) {
      * alongside the verbatim fields. */
     const x = w[19] || {};
     return [w[0], x.artist_authority, w[2], w[6], w[7], w[8], x.buyer_authority, x.goupil_number, x.pi_record_no].map(S).join(' ').toLowerCase();
+  }
+  if (id === 'german-sales') {
+    /* As Knoedler: the authority form of the artist's name and the
+     * catalogue number are findable text alongside the verbatim
+     * fields — "liebermann" finds the heading's records, "d-689"
+     * the catalogue's. */
+    const x = w[19] || {};
+    return [w[0], x.artist_authority, w[2], w[6], w[7], w[8], x.buyer_authority, x.catalog_number].map(S).join(' ').toLowerCase();
   }
   if (id === 'millington') {
     /* The venue is half the identity of a coffee-house sale, and the
@@ -726,6 +1038,41 @@ function main() {
         return o;
       });
   };
+  /* German Sales loads differently from every other source. The
+   * canonical CSV (264,864 rows × 592 columns, 405 MB) cannot be
+   * materialised whole by parseCSV inside this machine's heap —
+   * parse-then-objectify peaks past the limit. The extraction
+   * pipeline therefore also writes a sparse JSONL twin
+   * (~/workspace/getty-german-sales/build/csv_to_rows_jsonl.py):
+   * one JSON object per row carrying only the non-empty cells —
+   * the normalizer's accessors treat a missing key exactly as an
+   * empty string. This loader streams that file in chunks and
+   * normalizes row by row, so peak memory is the normalized
+   * records alone. */
+  const loadGerman = () => {
+    const { StringDecoder } = require('node:string_decoder');
+    const dec = new StringDecoder('utf8');
+    const fd = fs.openSync(path.join(DATA, 'german-sales.rows.jsonl'), 'r');
+    const CH = 1 << 26;
+    const buf = Buffer.alloc(CH);
+    const out = [];
+    let tail = '';
+    let pos = 0;
+    for (;;) {
+      const n = fs.readSync(fd, buf, 0, CH, pos);
+      if (!n) break;
+      pos += n;
+      const lines = (tail + dec.write(buf.subarray(0, n))).split('\n');
+      tail = lines.pop();
+      for (const line of lines) {
+        if (line) out.push(normGermanSales([JSON.parse(line)])[0]);
+      }
+    }
+    fs.closeSync(fd);
+    tail += dec.end();
+    if (tail.trim()) out.push(normGermanSales([JSON.parse(tail)])[0]);
+    return out;
+  };
   const jobs = [
     ['redford-vol2', () => normLegacy(load('redford-vol2.json').records)],
     ['graves-vol1', () => normLegacy(load('graves-vol1.json').records)],
@@ -738,6 +1085,7 @@ function main() {
     ['millington', () => normMillington(load('millington-all.json'))],
     ['knoedler', () => normKnoedler(loadCSV('knoedler.csv'))],
     ['goupil', () => normGoupil(loadCSV('goupil.csv'))],
+    ['german-sales', () => loadGerman()],
     ['modern', () => load('modern.json').records],
   ];
   let total = 0;
