@@ -318,6 +318,138 @@
    ]
   },
   {
+   "id": "german-sales",
+   "file": "german-sales.csv",
+   "label": "German Sales 1930–1945 (Getty Provenance Index)",
+   "short": "German Sales",
+   "count": 264864,
+   "years": [
+    1930,
+    1945
+   ],
+   "blurb": "The German, Austrian and Swiss auction sales of 1930–1945 recorded by the Getty Provenance Index (Getty Research Institute®, “CSV exports of the Getty Provenance Index®”, 1 June 2022; published under CC0): 264,864 lots from 1,770 catalogues — the Dorotheum, Helbing, Lempertz, Lepke and their contemporaries — every lot dated to the day, with the consignor as printed and the price evidence the published results lists preserved: the hammer price where one was reported, and the catalogue’s estimate and start price beside it, each labelled as what it is. Buyers are almost never named in this source. The Getty’s export describes a further 1,320 catalogues of these years for which it publishes no lot contents; those sales are not in this store. Each record carries its catalogue’s scan link at Heidelberg University Library — the scans are Heidelberg’s and are linked, never reproduced.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "german-sales.artists.json",
+   "parts": [
+    {
+     "jsonl": "german-sales.part-000.jsonl",
+     "idx": "german-sales.part-000.idx.json",
+     "count": 12417
+    },
+    {
+     "jsonl": "german-sales.part-001.jsonl",
+     "idx": "german-sales.part-001.idx.json",
+     "count": 11549
+    },
+    {
+     "jsonl": "german-sales.part-002.jsonl",
+     "idx": "german-sales.part-002.idx.json",
+     "count": 11494
+    },
+    {
+     "jsonl": "german-sales.part-003.jsonl",
+     "idx": "german-sales.part-003.idx.json",
+     "count": 11526
+    },
+    {
+     "jsonl": "german-sales.part-004.jsonl",
+     "idx": "german-sales.part-004.idx.json",
+     "count": 11498
+    },
+    {
+     "jsonl": "german-sales.part-005.jsonl",
+     "idx": "german-sales.part-005.idx.json",
+     "count": 11162
+    },
+    {
+     "jsonl": "german-sales.part-006.jsonl",
+     "idx": "german-sales.part-006.idx.json",
+     "count": 11003
+    },
+    {
+     "jsonl": "german-sales.part-007.jsonl",
+     "idx": "german-sales.part-007.idx.json",
+     "count": 11327
+    },
+    {
+     "jsonl": "german-sales.part-008.jsonl",
+     "idx": "german-sales.part-008.idx.json",
+     "count": 12042
+    },
+    {
+     "jsonl": "german-sales.part-009.jsonl",
+     "idx": "german-sales.part-009.idx.json",
+     "count": 12074
+    },
+    {
+     "jsonl": "german-sales.part-010.jsonl",
+     "idx": "german-sales.part-010.idx.json",
+     "count": 11486
+    },
+    {
+     "jsonl": "german-sales.part-011.jsonl",
+     "idx": "german-sales.part-011.idx.json",
+     "count": 9787
+    },
+    {
+     "jsonl": "german-sales.part-012.jsonl",
+     "idx": "german-sales.part-012.idx.json",
+     "count": 11147
+    },
+    {
+     "jsonl": "german-sales.part-013.jsonl",
+     "idx": "german-sales.part-013.idx.json",
+     "count": 11725
+    },
+    {
+     "jsonl": "german-sales.part-014.jsonl",
+     "idx": "german-sales.part-014.idx.json",
+     "count": 12249
+    },
+    {
+     "jsonl": "german-sales.part-015.jsonl",
+     "idx": "german-sales.part-015.idx.json",
+     "count": 12084
+    },
+    {
+     "jsonl": "german-sales.part-016.jsonl",
+     "idx": "german-sales.part-016.idx.json",
+     "count": 11525
+    },
+    {
+     "jsonl": "german-sales.part-017.jsonl",
+     "idx": "german-sales.part-017.idx.json",
+     "count": 11961
+    },
+    {
+     "jsonl": "german-sales.part-018.jsonl",
+     "idx": "german-sales.part-018.idx.json",
+     "count": 12073
+    },
+    {
+     "jsonl": "german-sales.part-019.jsonl",
+     "idx": "german-sales.part-019.idx.json",
+     "count": 11538
+    },
+    {
+     "jsonl": "german-sales.part-020.jsonl",
+     "idx": "german-sales.part-020.idx.json",
+     "count": 11732
+    },
+    {
+     "jsonl": "german-sales.part-021.jsonl",
+     "idx": "german-sales.part-021.idx.json",
+     "count": 12835
+    },
+    {
+     "jsonl": "german-sales.part-022.jsonl",
+     "idx": "german-sales.part-022.idx.json",
+     "count": 8630
+    }
+   ]
+  },
+  {
    "id": "modern",
    "file": "modern.json",
    "label": "Modern landmark sales",
@@ -341,5 +473,5 @@
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 554064
+ "totalRecords": 818928
 }
