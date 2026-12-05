@@ -6,7 +6,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const enc = encodeURIComponent;
   const link = (url, text) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text ?? url)}</a>` : esc(text));
-  const spinner = (t = 'Researching…') => `<div class="loading"><div class="spinner"></div><span>${esc(t)}</span></div>`;
+  const spinner = (t = 'Researching… wait for it 🙂') => `<div class="loading"><div class="spinner"></div><span>${esc(t)}</span></div>`;
   const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
   /** Correct ordinal typos in source-supplied headings, e.g. Wikiquote's "21th century" -> "21st century". */
   const fixOrdinals = (s) =>
