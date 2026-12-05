@@ -181,8 +181,8 @@
         </div>
         <div class="cand-actions">
           <button class="btn btn-primary" data-pick="${i}">Select this artist →</button>
-          ${c.wikidata ? link(`https://www.wikidata.org/wiki/${c.wikidata}`, `Wikidata ${c.wikidata}`) : ''}
-          ${c.ulan ? link(`https://vocab.getty.edu/page/ulan/${c.ulan}`, `ULAN ${c.ulan}`) : ''}
+          ${c.wikidata ? `<span class="sub">Wikidata ${esc(c.wikidata)}</span>` : ''}
+          ${c.ulan ? `<span class="sub">ULAN ${esc(c.ulan)}</span>` : ''}
         </div></article>`;
     };
     render();
@@ -247,8 +247,8 @@
       </div>
       <div class="cand-actions">
         <button class="btn btn-primary" data-pick="${i}">Select this artist →</button>
-        ${a.id ? link(`https://www.wikidata.org/wiki/${a.id}`, `Wikidata ${a.id}`) : ''}
-        ${a.ulan ? link(`https://vocab.getty.edu/page/ulan/${a.ulan}`, `ULAN ${a.ulan}`) : ''}
+        ${a.id ? `<span class="sub">Wikidata ${esc(a.id)}</span>` : ''}
+        ${a.ulan ? `<span class="sub">ULAN ${esc(a.ulan)}</span>` : ''}
       </div></article>`;
   }
   /* The Atlas's own collections, with counts taken from each
@@ -3329,7 +3329,7 @@
           <div><b>Died</b>${esc((pr.deaths || []).join(' / ') || (pr.living ? 'living' : 'not recorded'))}${pr.deathPlace ? `, ${esc(pr.deathPlace)}` : ''}</div>
           ${roles.length ? `<div><b>Roles</b>${esc(roles.slice(0, 8).join(', '))}</div>` : ''}
           ${pr.facts?.P135 ? `<div><b>Movement / school</b>${esc(pr.facts.P135.values.map((x) => x.label).join(', '))}</div>` : ''}
-          ${pr.ids ? `<div><b>Identifiers</b>${pr.ids.wikidata ? link('https://www.wikidata.org/wiki/' + pr.ids.wikidata, 'Wikidata ' + pr.ids.wikidata) : ''}${pr.ids.ulan ? ' · ' + link('https://vocab.getty.edu/page/ulan/' + pr.ids.ulan, 'ULAN ' + pr.ids.ulan) : ''}</div>` : ''}
+          ${pr.ids ? `<div><b>Identifiers</b>${pr.ids.wikidata ? 'Wikidata ' + esc(pr.ids.wikidata) : ''}${pr.ids.ulan ? ' · ULAN ' + esc(pr.ids.ulan) : ''}</div>` : ''}
         </div>
         ${pr.signature ? `<img src="${esc(pr.signature)}?width=240" alt="Signature" style="max-height:48px;margin-top:10px;opacity:.85">` : ''}
       </div>`;
@@ -3522,7 +3522,7 @@
     $('#body-biography').innerHTML = `
       ${pr.ulan?.notes?.length ? `<h3>Biographical note — Getty ULAN</h3><blockquote>${pr.ulan.notes.map(esc).join('<br><br>')}<span class="attr">${link(pr.ulan.url, 'Getty Union List of Artist Names')} ${citeBtn(pr.ulan.cite)}</span></blockquote>` : ''}
       ${pr.wikipedia ? `<h3>Life and career</h3>${wikiSource(pr.wikipedia)}${wikiSections(pr.wikipedia, 'biography')}` : '<p class="muted">No encyclopaedic biography is available in the open sources consulted. See the biographical references below.</p>'}
-      ${lifeRows.length ? `<h3>Documented life facts</h3><p class="source-line">Structured statements from ${link('https://www.wikidata.org/wiki/' + pr.ids.wikidata, 'Wikidata')}${citeBtn(pr.wikidataCite)}</p><table class="table">${lifeRows.map((k) => `<tr><th style="width:220px">${esc(F[k].label)}</th><td>${F[k].values.map((x) => (x.id ? link('https://www.wikidata.org/wiki/' + x.id, x.label) : esc(x.label)) + (x.when ? ` <span class="muted">(${esc(x.when)})</span>` : '')).join('; ')}</td></tr>`).join('')}</table>` : ''}
+      ${lifeRows.length ? `<h3>Documented life facts</h3><p class="source-line">Structured statements from ${link('https://www.wikidata.org/wiki/' + pr.ids.wikidata, 'Wikidata')}${citeBtn(pr.wikidataCite)}</p><table class="table">${lifeRows.map((k) => `<tr><th style="width:220px">${esc(F[k].label)}</th><td>${F[k].values.map((x) => esc(x.label) + (x.when ? ` <span class="muted">(${esc(x.when)})</span>` : '')).join('; ')}</td></tr>`).join('')}</table>` : ''}
       ${rels.length ? `<h3>Teachers, pupils, family & associates — Getty ULAN</h3><table class="table">${Object.entries(relGroups).map(([k, arr]) => `<tr><th style="width:220px">${esc(k)}</th><td>${arr.map((r) => link('https://vocab.getty.edu/page/ulan/' + r.ulan, r.name)).join('; ')}</td></tr>`).join('')}</table>` : ''}`;
   }
 
@@ -3769,8 +3769,8 @@
     $('#body-market').innerHTML = `
       <div class="notice">${esc(d.note)}</div>${errs(d.errors)}
       ${atlasSalesBlock}
-      ${priced.length ? `<h3>Documented prices</h3><table class="table"><tr><th>Year</th><th>Work</th><th>Price</th><th>Context</th></tr>${priced.map((r) => `<tr><td>${esc(r.year || 'n.d.')}</td><td>${link(r.workUrl, r.work)}${r.wikidataUrl && r.wikidataUrl !== r.workUrl ? ` <span class="sub">[${link(r.wikidataUrl, 'Wikidata')}]</span>` : ''}</td><td><b>${esc(r.amount.toLocaleString())} ${esc(r.unit)}</b></td><td>${esc([r.event, r.buyer && 'buyer: ' + r.buyer, r.seller && 'seller: ' + r.seller].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table>` : ''}
-      ${d.recorded.filter((r) => !r.amount).length ? `<h3>Sales, acquisitions & ownership events</h3>${list(d.recorded.filter((r) => !r.amount), (r) => `<li><span class="yr">${esc(r.year || 'n.d.')}</span> ${link(r.workUrl, r.work)}${r.wikidataUrl && r.wikidataUrl !== r.workUrl ? ` <span class="sub">[${link(r.wikidataUrl, 'Wikidata')}]</span>` : ''} — ${esc(r.event)}${r.buyer ? ` · to ${esc(r.buyer)}` : ''}${r.seller ? ` · from ${esc(r.seller)}` : ''}${r.year && pr.birthYear && r.year >= pr.birthYear && r.year <= (pr.deathYear || 9999) ? '<span class="tag-life">LIFETIME</span>' : ''}</li>`, 15)}` : ''}
+      ${priced.length ? `<h3>Documented prices</h3><table class="table"><tr><th>Year</th><th>Work</th><th>Price</th><th>Context</th></tr>${priced.map((r) => `<tr><td>${esc(r.year || 'n.d.')}</td><td>${link(r.workUrl, r.work)}</td><td><b>${esc(r.amount.toLocaleString())} ${esc(r.unit)}</b></td><td>${esc([r.event, r.buyer && 'buyer: ' + r.buyer, r.seller && 'seller: ' + r.seller].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table>` : ''}
+      ${d.recorded.filter((r) => !r.amount).length ? `<h3>Sales, acquisitions & ownership events</h3>${list(d.recorded.filter((r) => !r.amount), (r) => `<li><span class="yr">${esc(r.year || 'n.d.')}</span> ${link(r.workUrl, r.work)} — ${esc(r.event)}${r.buyer ? ` · to ${esc(r.buyer)}` : ''}${r.seller ? ` · from ${esc(r.seller)}` : ''}${r.year && pr.birthYear && r.year >= pr.birthYear && r.year <= (pr.deathYear || 9999) ? '<span class="tag-life">LIFETIME</span>' : ''}</li>`, 15)}` : ''}
       ${d.wikipediaMentions.length ? `<h3>Sales and prices reported in the literature</h3>${d.wikipediaCite ? `<p class="source-line">Sentences from the encyclopaedic article that mention sales, auctions, commissions or prices. ${citeBtn(d.wikipediaCite)}</p>` : ''}${list(d.wikipediaMentions, (s) => `<li>${esc(s.text)} <span class="sub">— §${esc(s.section)}</span></li>`, 10)}` : ''}
       ${wpMkt ? `<h3>Art market</h3>${wpMkt}` : ''}
       ${d.provenance.length ? `<h3>Provenance histories (museum records)</h3><p class="source-line">Chains of ownership, sales and auctions for individual works, as published by the holding museums.</p>${d.provenance.map((p) => `<details><summary>${esc(p.object)} — ${esc(p.museum)}</summary><ol class="refs">${p.entries.map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p class="source-line">${link(p.url, 'Museum object record')}${p.credit ? ' · ' + esc(p.credit) : ''}</p></details>`).join('')}` : ''}
@@ -3785,11 +3785,11 @@
     const pr = state.prof;
     const inColl = pr.facts?.P6379?.values || [];
     $('#sm-collections').textContent = `${d.totalWorks.toLocaleString()} catalogued works · ${d.holdings.length} collections`;
-    // The work's title links to the holding institution's verified page; the
-    // Wikidata link, where it differs, follows small and secondary — never
-    // first, never styled as the authority. A work with no institutional
-    // page links plainly to Wikidata.
-    const fig = (o) => `<figure>${o.image ? `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"></a>` : ''}<figcaption>${link(o.url, o.title)}${o.wikidataUrl && o.wikidataUrl !== o.url ? ` <span class="sub">[${link(o.wikidataUrl, 'Wikidata')}]</span>` : ''}<br><span class="muted">${esc([o.date || o.year, o.museum || o.institution || (o.collections || []).join(', ')].filter(Boolean).join(' · '))}</span></figcaption></figure>`;
+    // The work's title links to the holding institution's verified page.
+    // Wikidata is a citation, never a destination: no Wikidata links in
+    // captions (John, Dec 5, 2026). A work with no institutional page
+    // links plainly to Wikidata.
+    const fig = (o) => `<figure>${o.image ? `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"></a>` : ''}<figcaption>${link(o.url, o.title)}<br><span class="muted">${esc([o.date || o.year, o.museum || o.institution || (o.collections || []).join(', ')].filter(Boolean).join(' · '))}</span></figcaption></figure>`;
     $('#body-collections').innerHTML = `
       ${errs(d.errors)}
       ${d.holdings.length ? `<h3>Holdings by collection</h3><p class="source-line">${d.totalWorks.toLocaleString()} works by the artist are catalogued in Wikidata, ${d.works.filter((w) => w.collections.length).length ? '' : ''}distributed as follows (top 25 shown).</p>${list(d.holdings, (h) => `<li>${esc(h.collection)} <span class="sub">— ${plural(h.count, 'work')}</span></li>`, 25)}` : ''}
