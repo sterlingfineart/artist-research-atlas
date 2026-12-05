@@ -22,7 +22,7 @@ h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.2; margin: 0 0 .5em; 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* header / footer */
-.site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 20; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 28px; background: var(--card); }
 .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); }
 .brand-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--accent); color: var(--paper); display: grid; place-items: center; font: 600 24px var(--serif); }
 .brand-mark, .brand-title { text-decoration: none; }
@@ -32,9 +32,11 @@ h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.2; margin: 0 0 .5em; 
 .site-footer .contact { font-size: 12.5px; color: var(--ink); margin-bottom: 10px; }
 .site-footer .contact a { color: var(--accent); }
 .brand-title { display: block; font: 700 21px var(--serif); letter-spacing: .2px; }
-.brand-sub { display: block; font-size: 11.5px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
-.header-nav a { margin-left: 20px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14px; }
+.brand-sub { font-size: 11.5px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.header-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 28px 12px; position: sticky; top: 0; background: var(--card); z-index: 20; }
+.header-nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14px; white-space: nowrap; }
 .header-nav a:hover { color: var(--accent); }
+@media (max-width: 900px) { .brand-sub { display: none; } .header-nav { justify-content: flex-start; } }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; padding: 18px 28px 30px; text-align: center; }
 main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; min-height: 70vh; }
 
