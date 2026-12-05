@@ -39,6 +39,7 @@ h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.2; margin: 0 0 .5em; 
 .header-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .header-nav .nav-fun { display: flex; gap: 18px; border-left: 1px solid var(--line); padding-left: 18px; }
 .header-nav .nav-fun a { font-family: var(--serif); font-style: italic; }
+.fig-noimg { display: flex; align-items: center; justify-content: center; min-height: 120px; aspect-ratio: 4 / 3; background: #f1ebdf; color: var(--muted); font-size: .82rem; line-height: 1.45; text-align: center; padding: 12px; border-radius: 6px; }
 .sale-thumb { width: 76px; height: 56px; object-fit: cover; border-radius: 4px; display: block; background: #ece6da; }
 .sale-thumb-sm { width: 48px; height: 36px; object-fit: cover; border-radius: 3px; vertical-align: middle; margin-right: 8px; background: #ece6da; }
 @media (max-width: 900px) { .brand-sub { display: none; } .header-nav { justify-content: flex-start; } }

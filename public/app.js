@@ -3789,7 +3789,7 @@
     // Wikidata is a citation, never a destination: no Wikidata links in
     // captions (John, Dec 5, 2026). A work with no institutional page
     // links plainly to Wikidata.
-    const fig = (o) => `<figure>${o.image ? `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"></a>` : ''}<figcaption>${link(o.url, o.title)}<br><span class="muted">${esc([o.date || o.year, o.museum || o.institution || (o.collections || []).join(', ')].filter(Boolean).join(' · '))}</span></figcaption></figure>`;
+    const fig = (o) => `<figure>${o.image ? `<a href="${esc(o.url)}" target="_blank" rel="noopener"><img class="workimg" src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"></a>` : '<div class="fig-noimg">No picture is served with the source&rsquo;s open record for this work.</div>'}<figcaption>${link(o.url, o.title)}<br><span class="muted">${esc([o.date || o.year, o.museum || o.institution || (o.collections || []).join(', ')].filter(Boolean).join(' · '))}</span></figcaption></figure>`;
     $('#body-collections').innerHTML = `
       ${errs(d.errors)}
       ${d.holdings.length ? `<h3>Holdings by collection</h3><p class="source-line">${d.totalWorks.toLocaleString()} works by the artist are catalogued in Wikidata, ${d.works.filter((w) => w.collections.length).length ? '' : ''}distributed as follows (top 25 shown).</p>${list(d.holdings, (h) => `<li>${esc(h.collection)} <span class="sub">— ${plural(h.count, 'work')}</span></li>`, 25)}` : ''}
@@ -4109,5 +4109,9 @@
     });
   }
 
+  // A work picture the source lists but its server will not serve: say so
+  // on the page, in place of the picture, rather than leaving a silent gap
+  // that looks like our omission (John, Dec 5, 2026).
+  document.addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList && t.classList.contains('workimg')) { const d = document.createElement('div'); d.className = 'fig-noimg'; d.textContent = 'The source lists a picture for this work, but it is not coming through from their server.'; t.replaceWith(d); } }, true);
   fetch('/api/config').then((r) => r.json()).then((c) => (config = c)).catch(() => {}).finally(route);
 })();
