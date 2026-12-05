@@ -100,7 +100,7 @@
       $('#q').placeholder = worksMode
         ? 'e.g. Last of England, Val d’Aosta, Portrait of Mrs Rutherford…'
         : 'e.g. Rembrandt, Käthe Kollwitz, Thomas Bewick, Rosa Bonheur…';
-      $('#search-submit').textContent = worksMode ? 'Search works' : 'Search artists';
+      $('#search-submit').textContent = 'Search';
       if (hint) hint.hidden = !worksMode;
     };
     modeBtns.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; applyMode(); $('#q').focus(); }));
@@ -121,7 +121,7 @@
     ['engraver', 'Engravers & printmakers', /engrav|etch|print|mezzotint|woodcut|lithograph/i],
   ];
   async function viewSearch(q) {
-    app.innerHTML = `<form class="search-form" id="search-form" role="search" style="margin-bottom:22px"><input id="q" type="search" value="${esc(q)}" minlength="2" required aria-label="Artist name"><button class="btn btn-primary">Search artists</button></form><div id="results">${spinner('Searching artist authority records (Wikidata and Getty ULAN)…')}</div>`;
+    app.innerHTML = `<form class="search-form" id="search-form" role="search" style="margin-bottom:22px"><input id="q" type="search" value="${esc(q)}" minlength="2" required aria-label="Artist name"><button class="btn btn-primary">Search</button></form><div id="results">${spinner('Searching artist authority records (Wikidata and Getty ULAN)…')}</div>`;
     $('#search-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const v = $('#q').value.trim();
