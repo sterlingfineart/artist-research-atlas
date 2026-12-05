@@ -4065,6 +4065,16 @@
         ${dirItem('MoMA — Provenance Research Project', 'https://www.moma.org/collection/provenance/', 'The Museum of Modern Art\'s research into works created before 1946 and acquired after 1932 that were or could have been in continental Europe during the Nazi era — some 800 paintings — with the provenances published as research proceeds.')}
         ${dirItem('National Gallery, London — Whereabouts of paintings 1933–45', 'https://www.nationalgallery.org.uk/about-us/history/collection-history/whereabouts-of-paintings-1933-1945', 'The Gallery\'s published list of its own paintings whose 1933–45 provenance is incomplete, with the specific open question stated for each work — a model of how a museum publishes gaps rather than conclusions.')}
       </ul>
+
+      <h3>Art recovery specialists</h3>
+      <p>Police forces and INTERPOL register a stolen work and wait for it to surface. The specialists below are private operators whom owners and insurers engage to pursue a work actively — through the trade, through informants, and by negotiation. Listing here is not an endorsement; engagement is a private matter between the owner and the specialist.</p>
+      <ul class="items">
+        ${dirItem('Christopher A. Marinello — Art Recovery International', 'https://www.artrecovery.com/news/2018/1/21/the-art-world-calls-this-man-when-masterpieces-go-missing', 'A private practice, founded in 2013, recovering stolen and looted art and negotiating title disputes for collectors, insurers, family offices and families claiming Nazi-looted works; its recoveries include the Matisse returned to the Rosenberg heirs from the Gurlitt trove.')}
+        ${dirItem('Robert K. Wittman — Robert Wittman Inc.', 'https://en.wikipedia.org/wiki/Robert_King_Wittman', 'Wittman founded the FBI\'s Art Crime Team and recovered more than $300 million in stolen art and cultural property during his Bureau career; since retiring in 2008 his firm has acted privately on theft, fraud and recovery.')}
+        ${dirItem('Richard "Dick" Ellis — Art Management Group, London', 'https://www.smu.edu/news/archives/2013/art-crime-seminar-19july2013', 'Ellis founded and ran Scotland Yard\'s Art and Antiques Squad for over a decade; in private practice he is retained by collectors and insurers to trace and retrieve stolen works, and was involved in the recovery of Munch\'s The Scream.')}
+        ${dirItem('Virginia Curry — Virginia M. Curry and Associates, Texas', 'https://artdaily.cc/news/63853/FBI-and-Scotland-Yard-Veterans-to-present--The-World-of-Art-and-the-Fine-Art-of-Crime--seminar-at-SMU-', 'A retired FBI Art Crime Team agent and undercover investigator — her cases include the Getty antiquities investigation and the Southwest Museum embezzlement — now a Texas-licensed private investigator acting on art theft and fraud.')}
+        ${dirItem('James Ratcliffe — Art Loss Register, London', 'https://monocle.com/culture/art-heist-investigators-searching-for-nazi-loot/', 'The Register\'s Director of Recoveries and General Counsel: the ALR holds the world\'s largest private database of lost and stolen art, and its recoveries team represents owners in recovering a registered work when it surfaces in the market.')}
+      </ul>
     </section>`;
     const box = $('#rest-news');
     salonFetchJSON('/data/restitution-news.json').then((d) => {
