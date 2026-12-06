@@ -353,6 +353,12 @@ def build_salon(idx):
             'url': '#/salon' if stem == str(year) else f'#/salon/{stem}',
             'source': 'salon', 'sourceLabel': 'Paris Salon database',
         }
+        # A retrospective livret (the 1926 Trente ans d'art indépendant
+        # volume) is a retrospective exhibition, not a contemporary
+        # annual: mark the group so the report's lifetime gate treats
+        # it like a loan exhibition (deliberately not gated).
+        if 'retrospective' in stem:
+            idx.groups[gk]['retrospective'] = True
         sections = d.get('sections') or []
         for w in d['works']:
             sec_i, no, surname, given = w[0], w[1], w[2], w[3]
