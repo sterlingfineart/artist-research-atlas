@@ -1281,12 +1281,533 @@
    },
    "name": "Société Nationale des Beaux-Arts · Champ-de-Mars",
    "key": "1899-snba"
+  },
+  {
+   "year": 1884,
+   "works": 785,
+   "artists": 379,
+   "sections": {
+    "CATALOGUE": 785
+   },
+   "name": "Société des Artistes Indépendants · Baraquement B, cour des Tuileries",
+   "key": "1884-independants"
+  },
+  {
+   "year": 1890,
+   "works": 485,
+   "artists": 111,
+   "sections": {
+    "CATALOGUE": 485
+   },
+   "name": "Société des Artistes Indépendants · Pavillon de la Ville de Paris",
+   "key": "1890-independants"
+  },
+  {
+   "year": 1892,
+   "works": 658,
+   "artists": 144,
+   "sections": {
+    "CATALOGUE": 576,
+    "AQUARELLE": 24,
+    "DESSINS": 23,
+    "PEINTURE": 35
+   },
+   "name": "Société des Artistes Indépendants · Pavillon de la Ville de Paris, Champs-Élysées",
+   "key": "1892-independants"
+  },
+  {
+   "year": 1901,
+   "works": 837,
+   "artists": 143,
+   "sections": {
+    "CATALOGUE": 837
+   },
+   "name": "Société des Artistes Indépendants · Grandes Serres, Cours-la-Reine",
+   "key": "1901-independants"
+  },
+  {
+   "year": 1903,
+   "works": 1121,
+   "artists": 212,
+   "sections": {
+    "CATALOGUE": 1121
+   },
+   "name": "Société des Artistes Indépendants · Grandes Serres, Cours-la-Reine",
+   "key": "1903-independants"
+  },
+  {
+   "year": 1904,
+   "works": 1311,
+   "artists": 272,
+   "sections": {
+    "CATALOGUE": 1311
+   },
+   "name": "Société des Artistes Indépendants · Grandes Serres, Cours-la-Reine",
+   "key": "1904-independants"
+  },
+  {
+   "year": 1905,
+   "works": 2124,
+   "artists": 389,
+   "sections": {
+    "CATALOGUE": 2124
+   },
+   "name": "Société des Artistes Indépendants · Grandes Serres, Cours-la-Reine",
+   "key": "1905-independants"
+  },
+  {
+   "year": 1906,
+   "works": 5482,
+   "artists": 816,
+   "sections": {
+    "CATALOGUE": 2467,
+    "PEINTURE": 1794,
+    "AQUARELLE": 1221
+   },
+   "name": "Société des Artistes Indépendants · Grandes Serres, Cours-la-Reine",
+   "key": "1906-independants"
+  },
+  {
+   "year": 1908,
+   "works": 6663,
+   "artists": 1269,
+   "sections": {
+    "CATALOGUE": 3706,
+    "AQUARELLE": 1927,
+    "DESSIN": 1030
+   },
+   "name": "Société des Artistes Indépendants · Serres de l'Orangerie, Tuileries",
+   "key": "1908-independants"
+  },
+  {
+   "year": 1909,
+   "works": 1705,
+   "artists": 847,
+   "sections": {
+    "CATALOGUE": 1705
+   },
+   "name": "Société des Artistes Indépendants · Serres de l'Orangerie, Tuileries",
+   "key": "1909-independants"
+  },
+  {
+   "year": 1910,
+   "works": 3273,
+   "artists": 1016,
+   "sections": {
+    "CATALOGUE": 2276,
+    "AQUARELLE": 997
+   },
+   "name": "Société des Artistes Indépendants · Cours-la-Reine",
+   "key": "1910-independants"
+  },
+  {
+   "year": 1911,
+   "works": 6426,
+   "artists": 1310,
+   "sections": {
+    "CATALOGUE": 2304,
+    "AQUARELLE": 3575,
+    "AQUARELLES": 15,
+    "DESSINS": 532
+   },
+   "name": "Société des Artistes Indépendants · Quai d'Orsay, Pont de l'Alma",
+   "key": "1911-independants"
+  },
+  {
+   "year": 1912,
+   "works": 3477,
+   "artists": 895,
+   "sections": {
+    "CATALOGUE": 292,
+    "SCULPTURE": 347,
+    "AQUARELLE": 1279,
+    "AQUARELLES": 25,
+    "DESSIN": 1513,
+    "PEINTURE": 21
+   },
+   "name": "Société des Artistes Indépendants · Quai d'Orsay, Pont de l'Alma",
+   "key": "1912-independants"
+  },
+  {
+   "year": 1913,
+   "works": 1420,
+   "artists": 690,
+   "sections": {
+    "CATALOGUE": 1420
+   },
+   "name": "Société des Artistes Indépendants · Quai d'Orsay, Pont de l'Alma",
+   "key": "1913-independants"
+  },
+  {
+   "year": 1920,
+   "works": 2573,
+   "artists": 706,
+   "sections": {
+    "CATALOGUE": 2573
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1920-independants"
+  },
+  {
+   "year": 1921,
+   "works": 2435,
+   "artists": 832,
+   "sections": {
+    "CATALOGUE": 129,
+    "AQUARELLE": 2306
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1921-independants"
+  },
+  {
+   "year": 1922,
+   "works": 2280,
+   "artists": 958,
+   "sections": {
+    "CATALOGUE": 2280
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1922-independants"
+  },
+  {
+   "year": 1923,
+   "works": 2788,
+   "artists": 1005,
+   "sections": {
+    "CATALOGUE": 2788
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1923-independants"
+  },
+  {
+   "year": 1924,
+   "works": 2069,
+   "artists": 1039,
+   "sections": {
+    "CATALOGUE": 2069
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1924-independants"
+  },
+  {
+   "year": 1925,
+   "works": 2421,
+   "artists": 1247,
+   "sections": {
+    "CATALOGUE": 2421
+   },
+   "name": "Société des Artistes Indépendants · Palais de Bois, Porte Maillot",
+   "key": "1925-independants"
+  },
+  {
+   "year": 1926,
+   "works": 4237,
+   "artists": 1952,
+   "sections": {
+    "CATALOGUE": 4023,
+    "AQUARELLES": 214
+   },
+   "name": "Société des Artistes Indépendants · Palais de Bois, Porte Maillot",
+   "key": "1926-independants"
+  },
+  {
+   "year": 1926,
+   "works": 1874,
+   "artists": 461,
+   "sections": {
+    "CATALOGUE": 1874
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais (rétrospective)",
+   "key": "1926-independants-retrospective"
+  },
+  {
+   "year": 1927,
+   "works": 2482,
+   "artists": 1149,
+   "sections": {
+    "CATALOGUE": 2482
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1927-independants"
+  },
+  {
+   "year": 1928,
+   "works": 3319,
+   "artists": 1711,
+   "sections": {
+    "CATALOGUE": 514,
+    "ŒUVRES EXPOSÉES": 2805
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1928-independants"
+  },
+  {
+   "year": 1929,
+   "works": 3403,
+   "artists": 1600,
+   "sections": {
+    "CATALOGUE": 3403
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1929-independants"
+  },
+  {
+   "year": 1930,
+   "works": 3373,
+   "artists": 1741,
+   "sections": {
+    "CATALOGUE": 1619,
+    "ŒUVRES EXPOSÉES": 1754
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1930-independants"
+  },
+  {
+   "year": 1931,
+   "works": 2673,
+   "artists": 1099,
+   "sections": {
+    "CATALOGUE": 2673
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1931-independants"
+  },
+  {
+   "year": 1932,
+   "works": 4582,
+   "artists": 1839,
+   "sections": {
+    "CATALOGUE": 168,
+    "ŒUVRES EXPOSÉES": 4414
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1932-independants"
+  },
+  {
+   "year": 1934,
+   "works": 4358,
+   "artists": 1992,
+   "sections": {
+    "CATALOGUE": 4341,
+    "SCULPTURE": 4,
+    "AQUARELLE": 13
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1934-independants"
+  },
+  {
+   "year": 1935,
+   "works": 4145,
+   "artists": 1640,
+   "sections": {
+    "CATALOGUE": 4145
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1935-independants"
+  },
+  {
+   "year": 1936,
+   "works": 3552,
+   "artists": 1483,
+   "sections": {
+    "CATALOGUE": 2701,
+    "PEINTURE": 97,
+    "DESSINS": 501,
+    "ART DÉCORATIF": 253
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1936-independants"
+  },
+  {
+   "year": 1937,
+   "works": 3379,
+   "artists": 1634,
+   "sections": {
+    "CATALOGUE": 283,
+    "PEINTURE": 3096
+   },
+   "name": "Société des Artistes Indépendants · Pavillon des Salons, Esplanade des Invalides",
+   "key": "1937-independants"
+  },
+  {
+   "year": 1938,
+   "works": 3176,
+   "artists": 1583,
+   "sections": {
+    "CATALOGUE": 118,
+    "AQUARELLES": 1139,
+    "PEINTURE": 1919
+   },
+   "name": "Société des Artistes Indépendants · Pavillon des Salons, Esplanade des Invalides",
+   "key": "1938-independants"
+  },
+  {
+   "year": 1939,
+   "works": 3628,
+   "artists": 1482,
+   "sections": {
+    "CATALOGUE": 108,
+    "SCULPTURE": 130,
+    "DÉCORATION": 3390
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1939-independants"
+  },
+  {
+   "year": 1940,
+   "works": 1590,
+   "artists": 627,
+   "sections": {
+    "CATALOGUE": 1,
+    "SCULPTURE": 1589
+   },
+   "name": "Société des Artistes Indépendants · Palais de Chaillot",
+   "key": "1940-independants"
+  },
+  {
+   "year": 1941,
+   "works": 2164,
+   "artists": 982,
+   "sections": {
+    "CATALOGUE": 1092,
+    "AQUARELLE": 1072
+   },
+   "name": "Société des Artistes Indépendants · Musée des Beaux-Arts de la Ville de Paris",
+   "key": "1941-independants"
+  },
+  {
+   "year": 1943,
+   "works": 3257,
+   "artists": 1161,
+   "sections": {
+    "CATALOGUE": 323,
+    "PEINTURE": 867,
+    "DESSIN": 2067
+   },
+   "name": "Société des Artistes Indépendants · Musée d'Art Moderne, avenue de Tokyo",
+   "key": "1943-independants"
+  },
+  {
+   "year": 1944,
+   "works": 3252,
+   "artists": 1179,
+   "sections": {
+    "CATALOGUE": 13,
+    "ŒUVRES EXPOSÉES": 2596,
+    "PEINTURE": 643
+   },
+   "name": "Société des Artistes Indépendants · Musée d'Art Moderne, avenue de Tokyo",
+   "key": "1944-independants"
+  },
+  {
+   "year": 1945,
+   "works": 3306,
+   "artists": 1377,
+   "sections": {
+    "CATALOGUE": 3306
+   },
+   "name": "Société des Artistes Indépendants · Musée d'Art Moderne, avenue de Tokyo",
+   "key": "1945-independants"
+  },
+  {
+   "year": 1947,
+   "works": 3195,
+   "artists": 1501,
+   "sections": {
+    "CATALOGUE": 5,
+    "ŒUVRES EXPOSÉES": 2201,
+    "PEINTURE": 989
+   },
+   "name": "Société des Artistes Indépendants · Musée d'Art Moderne, avenue de Tokyo",
+   "key": "1947-independants"
+  },
+  {
+   "year": 1948,
+   "works": 3182,
+   "artists": 1500,
+   "sections": {
+    "CATALOGUE": 1,
+    "PEINTURE": 5,
+    "ŒUVRES EXPOSÉES": 3176
+   },
+   "name": "Société des Artistes Indépendants · Musée des Beaux-Arts de la Ville de Paris",
+   "key": "1948-independants"
+  },
+  {
+   "year": 1949,
+   "works": 2532,
+   "artists": 1256,
+   "sections": {
+    "CATALOGUE": 2532
+   },
+   "name": "Société des Artistes Indépendants · Musée des Beaux-Arts de la Ville de Paris",
+   "key": "1949-independants"
+  },
+  {
+   "year": 1950,
+   "works": 2113,
+   "artists": 983,
+   "sections": {
+    "CATALOGUE": 2113
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1950-independants"
+  },
+  {
+   "year": 1951,
+   "works": 2080,
+   "artists": 990,
+   "sections": {
+    "CATALOGUE": 2080
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1951-independants"
+  },
+  {
+   "year": 1952,
+   "works": 2563,
+   "artists": 1214,
+   "sections": {
+    "CATALOGUE": 2563
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1952-independants"
+  },
+  {
+   "year": 1953,
+   "works": 2239,
+   "artists": 1055,
+   "sections": {
+    "CATALOGUE": 2239
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1953-independants"
+  },
+  {
+   "year": 1954,
+   "works": 2402,
+   "artists": 1061,
+   "sections": {
+    "CATALOGUE": 2402
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1954-independants"
+  },
+  {
+   "year": 1955,
+   "works": 3410,
+   "artists": 1657,
+   "sections": {
+    "CATALOGUE": 3410
+   },
+   "name": "Société des Artistes Indépendants · Grand Palais",
+   "key": "1955-independants"
   }
  ],
- "totalWorks": 209188,
- "totalYears": 116,
+ "totalWorks": 344987,
+ "totalYears": 160,
  "range": [
   1673,
-  1899
+  1955
  ]
 }
