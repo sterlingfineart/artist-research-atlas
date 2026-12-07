@@ -108,6 +108,10 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; min-height: 7
 .badge.exact { background: #e3f0e7; color: var(--ok); font-weight: 600; }
 .badge.variant { background: #fbf0dc; color: var(--warn); }
 .badge.src { background: transparent; border: 1px solid var(--line); }
+/* Attested artists: a search card set apart by a dashed border (never a
+   colour system), and the one quiet qualification line on the report. */
+.cand.attested { border-style: dashed; }
+.attested-line { font-style: italic; margin: .55em 0 0; }
 .variants { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .variants b { color: var(--ink); font-weight: 500; }
 .cand-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
