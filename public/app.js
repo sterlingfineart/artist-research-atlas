@@ -2051,6 +2051,18 @@
     guildhall: 'The Corporation of London’s loan exhibitions at the Guildhall Art Gallery.',
     rose: 'Joséphin Péladan’s six Salons de la Rose+Croix — the Gestes esthétiques.',
     detroit: 'The Institute’s annual exhibition for Michigan artists and its loan exhibitions of the 1940s, catalogued by W. R. Valentiner and E. P. Richardson.',
+    'Salmagundi Club — Black and White Exhibitions · New York': 'The club’s founding exhibition — black-and-white work in all its forms, from the Sketch Club years to the Drawings & Prints shows that succeeded it.',
+    'Salmagundi Club — Water Colour and Sculpture Exhibitions · New York': 'The club’s annual exhibition of water colours, joined in most years by sculpture, and in some years by pastels.',
+    'Salmagundi Club — Oil Paintings Exhibitions · New York': 'The club’s annual exhibition of oil paintings.',
+    'Salmagundi Club — Thumb Box Exhibitions · New York': 'The club’s annual exhibition of small “thumb-box” works.',
+    'Salmagundi Club — Auction Exhibitions · New York': 'The club’s spring and fall auction exhibitions — members’ works catalogued ahead of the sale.',
+    'Salmagundi Club — Summer Exhibitions · New York': 'The club’s summer exhibitions — mixed shows of paintings, graphics and sculpture.',
+    "Salmagundi Club — Non-Members' Exhibitions · New York": 'The club’s open juried exhibitions for non-members, including its photography and sculpture shows.',
+    'Salmagundi Club — Graphics and Sculpture Exhibitions · New York': 'The club’s annual exhibition of graphics and sculpture.',
+    'Salmagundi Club — Scholarship Exhibitions · New York': 'Exhibitions of work by the club’s scholarship and junior members.',
+    "Salmagundi Club — Annual Members' Exhibitions · New York": 'The club’s combined annual members’ exhibitions — oil, watercolor, pastel and sculpture in a single catalogue.',
+    'Salmagundi Club — Pastel Exhibitions · New York': 'The club’s pastel exhibitions.',
+    'Salmagundi Club — Special Exhibitions · New York': 'One-off and special exhibitions at the club — memorial, anniversary and guest shows.',
   };
   function renderExhList(idx) {
     const el = $('#exh-list');
@@ -2065,7 +2077,7 @@
       <div class="meta">${plural(idx.length, 'exhibition')} recorded so far — the collection grows catalogue by catalogue as scans surface. The exhibitions are grouped by series, chronological within each series.</div></div></div>`;
     for (const g of groups) {
       const works = g.entries.reduce((n, e) => n + e.works, 0);
-      const blurb = EXH_SERIES_BLURBS[g.entries[0].id.split('-')[0]];
+      const blurb = EXH_SERIES_BLURBS[g.series] || EXH_SERIES_BLURBS[g.entries[0].id.split('-')[0]];
       html += `<div class="results-head" style="margin-top:36px"><div><h2>${esc(g.series)}</h2>
       <div class="meta">${plural(g.entries.length, 'exhibition')} · ${g.entries[0].year}–${g.entries[g.entries.length - 1].year} · ${plural(works, 'work')}${blurb ? ` — ${esc(blurb)}` : ''}</div></div></div>`;
       html += g.entries.map((e) => `<div class="results-head"><div><h2 style="font-size:24px"><a href="#/exhibitions/${esc(e.id)}">${esc(e.title)}</a></h2>
