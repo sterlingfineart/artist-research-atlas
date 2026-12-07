@@ -268,6 +268,103 @@ class Index:
                 span[1] = max(span[1], y)
 
 # ------------------------------------------------------------- sources
+# ------------------------------------------------- annual classification
+# The report's lifetime gate (lib/wire.js) withholds a Record record
+# dated outside the artist's lifetime only when its exhibition is a
+# contemporary annual exhibition (FIELD-STANDARD rule 4: loan
+# exhibitions are retrospective and deliberately NOT gated). The gate
+# must decide on what the exhibition IS, not on how its title happens
+# to be phrased: the old query-time title regex /annual exhibition/i
+# missed every annual whose title puts words between "Annual" and
+# "Exhibition" ("Annual Thumb Box Exhibition", "9th Annual Art
+# Exhibition for Non-Members", …) — 67 Salmagundi editions / 11,633
+# records escaped the gate (acceptance, Dec 7, 2026). The
+# classification is therefore made HERE, once, at build time, from
+# the exhibition index entry, and stored on the group metadata as
+# 'annual': True (absent = not an annual), mirroring the 'retrospective'
+# flag build_salon sets. Evidence, in order:
+#   1. a curated per-entry decision (CURATED_ANNUAL_IDS) for annual
+#      exhibitions whose series string and printed title both stay
+#      silent about the annual character;
+#   2. the entry's SERIES string, which is the index's own declaration
+#      of the run the exhibition belongs to: a series declaring a loan
+#      run is never annual; a series declaring an annual run makes
+#      every member an annual (this alone catches the Chicago and
+#      Herron annuals whose catalogue titles never say "annual"); a
+#      series declaring "Annual and Loan" is mixed and falls through;
+#   3. the printed TITLE, for mixed or undeclared series: an explicit
+#      "annual exhibition" declaration wins (even where the catalogue
+#      is an exhibition-and-auction-sale, e.g. Salmagundi's "Annual
+#      Exhibition and Auction Sale of Pictures" — an annual exhibition
+#      whose works were also sold); an auction-, loan-, retrospective-,
+#      memorial- or centenary-titled exhibition is not an annual (so
+#      "Annual Auction Sale and Exhibition" stays ungated: a sale is
+#      not an exhibition for this purpose); any other title carrying
+#      the word "annual"/"annuel" is an annual.
+# Periodic-but-not-annual exhibitions (the Brussels and Ghent
+# triennals, the Antwerp national exhibitions) are deliberately NOT
+# classified annual: the doctrine names annual exhibitions, and
+# extending the gate to triennals is a separate decision.
+CURATED_ANNUAL_IDS = {
+    # Salons de la Rose+Croix, Paris 1892–1897: six annual salons of
+    # contemporary work (the yearly "Gestes esthétiques"); neither the
+    # series string nor the titles ("Premier Salon…", "Deuxième
+    # Salon…") say "annual".
+    'rose-croix-1892', 'rose-croix-1893', 'rose-croix-1894',
+    'rose-croix-1895', 'rose-croix-1896', 'rose-croix-1897',
+    # Royal Manchester Institution 1832: the Institution's annual
+    # exhibition of modern artists, titled simply "The Exhibition of
+    # the Royal Manchester Institution … Modern Artists".
+    'manchester-royal-institution-modern-artists',
+    # Les XX, Brussels 1888: the fifth of the group's annual
+    # exhibitions (1884–1893), titled "Ve Exposition des XX".
+    'brussels-les-xx-1888',
+    # Société Nationale des Beaux-Arts, Paris 1892: the society's
+    # annual salon (Champ de Mars), titled "Paris-Salon (Champ de
+    # Mars) 1892". (The Salon store's SNBA 1899 is gated wholesale
+    # with the salon source; this Record entry is its sibling.)
+    'paris-1892-snba',
+    # Institute of Painters in Oil Colours, London 1894: the
+    # Institute's annual exhibition, titled by its ordinal alone
+    # ("A Catalogue of the 12th Exhibition").
+    'london-institute-painters-1894',
+    # Salon d'Automne, Paris 1909: the Italian section of the annual
+    # Salon d'Automne, titled by the section alone.
+    'paris-1909-salon-automne-italien',
+}
+_RX_ANNUAL_EXHIBITION = re.compile(r'annual exhibition', re.I)
+_RX_NOT_ANNUAL = re.compile(
+    r'auction|\bloan\b|retrospective|rétrospective|memorial|centenar', re.I)
+_RX_ANNUAL = re.compile(r'\bannual\b|\bannuel', re.I)
+
+
+def _series_kind(series):
+    s = (series or '').lower()
+    if 'annual and loan' in s:
+        return 'mixed'
+    if 'loan' in s:
+        return 'loan'
+    if 'annual' in s:
+        return 'annual'
+    return None
+
+
+def is_annual_exhibition(entry_id, title, series):
+    if entry_id in CURATED_ANNUAL_IDS:
+        return True
+    kind = _series_kind(series)
+    if kind == 'loan':
+        return False
+    if kind == 'annual':
+        return True
+    t = title or ''
+    if _RX_ANNUAL_EXHIBITION.search(t):
+        return True
+    if _RX_NOT_ANNUAL.search(t):
+        return False
+    return bool(_RX_ANNUAL.search(t))
+
+
 def build_record(idx):
     meta = {e['id']: e for e in json.load(open(os.path.join(PUB, 'exhibitions', 'index.json')))}
     for e in meta.values():
@@ -276,6 +373,10 @@ def build_record(idx):
             'year': e['year'], 'url': '#/exhibitions/' + e['id'],
             'source': 'record', 'sourceLabel': 'Record of Exhibitions',
         }
+        if is_annual_exhibition(e['id'], e['title'], e.get('series')):
+            idx.groups['record:' + e['id']]['annual'] = True
+            idx.stats['record_annual_groups'] += 1
+            idx.stats['record_annual_works'] += e.get('works') or 0
     data = json.load(open(os.path.join(PUB, 'exhibitions', 'all.json')))
     for w in data['works']:
         if not (w.get('artist') or '').strip():
