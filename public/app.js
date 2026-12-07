@@ -76,7 +76,7 @@
     if (path === '/game') return viewGame(p);
     if (path === '/feedback') return viewFeedback();
     if (path === '/restitution') return viewRestitution();
-    if (path === '/artist' && (p.wd || p.ulan)) return viewReport(p);
+    if (path === '/artist' && (p.wd || p.ulan || p.att)) return viewReport(p);
     if (path === '/about') return viewAbout();
     if (path === '/terms') return viewTerms();
     return viewHome();
@@ -135,8 +135,9 @@
       return;
     }
     const cands = data.candidates || [];
+    const attested = data.attested || [];
     const out = $('#results');
-    if (!cands.length) {
+    if (!cands.length && !attested.length) {
       out.innerHTML = `${errs(data.errors)}<div class="notice">No painters, sculptors, draftsmen or engravers matching “${esc(q)}” were found. Try another spelling, the surname alone, or an inverted form (e.g. “Gogh, Vincent van”).</div>`;
       return;
     }
@@ -145,12 +146,22 @@
     const render = () => {
       const rx = ROLE_FILTERS.find((f) => f[0] === filter)[2];
       const shown = cands.filter((c) => filter === 'all' || rx.test((c.roles || []).join(' ') + ' ' + (c.description || '')));
+      /* Attested artists (their own labelled group, after the authority
+       * candidates): no ULAN or Wikidata record — attested by primary
+       * sources in the Atlas's own databases, and labelled as exactly
+       * that, never dressed as an authority match. */
+      const attBlock = attested.length ? `
+        <div class="results-head" style="margin-top:26px">
+          <div><h2>Attested in Atlas records</h2><div class="meta">No ULAN or Wikidata record — ${plural(attested.length, 'artist')} attested by primary sources in the Atlas’s own databases. The record states exactly what stands behind the name.</div></div>
+        </div>
+        ${attested.map(attestedCardHtml).join('')}` : '';
       out.innerHTML = `
-        <div class="results-head">
+        ${cands.length ? `<div class="results-head">
           <div><h2>${plural(cands.length, 'matching artist')}</h2><div class="meta">${exact ? `${exact} exact name match${exact > 1 ? 'es' : ''} · ` : ''}Select the correct person to generate the research report.</div></div>
           <div class="filters">${ROLE_FILTERS.map(([k, l]) => `<button class="chip ${k === filter ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
         </div>${errs(data.errors)}
-        ${shown.map(cardHtml).join('') || '<div class="notice">No candidates in this category.</div>'}`;
+        ${shown.map(cardHtml).join('') || '<div class="notice">No candidates in this category.</div>'}` : errs(data.errors)}
+        ${attBlock}`;
       out.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => ((filter = b.dataset.f), render())));
       out.querySelectorAll('[data-pick]').forEach((b) =>
         b.addEventListener('click', () => {
@@ -159,6 +170,29 @@
           location.hash = `#/artist?${c.wikidata ? 'wd=' + c.wikidata : ''}${c.ulan ? (c.wikidata ? '&' : '') + 'ulan=' + c.ulan : ''}`;
         })
       );
+      out.querySelectorAll('[data-att-pick]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const c = attested[+b.dataset.attPick];
+          sessionStorage.setItem('cand:' + c.id, JSON.stringify({ name: c.name, attested: c }));
+          location.hash = `#/artist?att=${c.id}`;
+        })
+      );
+    };
+    const attestedCardHtml = (c) => {
+      const i = attested.indexOf(c);
+      return `<article class="cand attested">
+        <div class="thumb">${esc((c.name || '?')[0])}</div>
+        <div>
+          <h3>${esc(c.name)}</h3>
+          <div class="dates">Life dates not recorded</div>
+          <div class="meta">${esc(c.appearances.exhibitions)} exhibitions · ${esc(c.appearances.works)} works in the Atlas’s own databases (${esc(c.appearances.yearsLabel)})</div>
+          <div class="badges"><span class="badge src">Atlas records</span></div>
+          <div class="meta">${esc(c.qualification)}</div>
+        </div>
+        <div class="cand-actions">
+          <button class="btn btn-primary" data-att-pick="${i}">Open the record →</button>
+          <span class="sub">Atlas attested record ${esc(c.id)}</span>
+        </div></article>`;
     };
     const cardHtml = (c) => {
       const i = cands.indexOf(c);
@@ -3259,14 +3293,14 @@
   }
 
   async function viewReport(p) {
-    const cached = JSON.parse(sessionStorage.getItem('cand:' + (p.wd || p.ulan)) || 'null');
+    const cached = JSON.parse(sessionStorage.getItem('cand:' + (p.wd || p.ulan || p.att)) || 'null');
     const state = { p, refs: Object.fromEntries(REF_CATS.map(([k]) => [k, new Map()])), prof: null, data: {} };
     window.__report = state;
     const secs = SECTIONS.filter(([k]) => k !== 'synthesis' || config.ai);
     app.innerHTML = `<div class="report">
       <aside class="toc"><h4>Report contents</h4>${secs.map(([k, l], i) => `<a href="#sec-${k}" data-toc="${k}"><span>${k === 'synthesis' ? '★' : i + (config.ai ? 0 : 1)}. ${l}</span><span class="st loading-dot" id="st-${k}"></span></a>${k === 'references' ? REF_CATS.map(([rk, rl]) => `<a class="sub" href="#ref-${rk}"><span>${rl}</span><span class="st" id="rc-${rk}"></span></a>`).join('') : ''}`).join('')}</aside>
       <div>
-        <div class="rep-head" id="rep-head">${cached ? headHtml({ name: cached.name, births: [cached.birth].filter(Boolean), deaths: [cached.death].filter(Boolean), birthPlace: cached.birthPlace, deathPlace: cached.deathPlace, description: cached.description, image: cached.image?.replace('?width=160', '?width=400') }, true) : spinner('Loading artist record…')}</div>
+        <div class="rep-head" id="rep-head">${cached ? headHtml({ name: cached.name, births: [cached.birth].filter(Boolean), deaths: [cached.death].filter(Boolean), birthPlace: cached.birthPlace, deathPlace: cached.deathPlace, description: cached.description, image: cached.image?.replace('?width=160', '?width=400'), attested: cached.attested || null, ids: cached.attested ? { attested: p.att } : undefined }, true) : spinner('Loading artist record…')}</div>
         ${secs.map(([k, l], i) => `<section class="rs" id="sec-${k}"><h2><span><span class="num">${k === 'synthesis' ? '★' : i + (config.ai ? 0 : 1)}</span>${l}</span><small id="sm-${k}"></small></h2><div id="body-${k}">${k === 'synthesis' ? '' : spinner()}</div></section>`).join('')}
       </div></div>`;
     // smooth in-page anchors without breaking the hash router
@@ -3280,7 +3314,7 @@
 
     let prof;
     try {
-      prof = await api('/api/report/profile', { wd: p.wd, ulan: p.ulan });
+      prof = await api('/api/report/profile', { wd: p.wd, ulan: p.ulan, att: p.att });
     } catch (e) {
       $('#rep-head').innerHTML = `<div class="notice error">Could not load the artist record: ${esc(e.message)}</div>`;
       return;
@@ -3298,7 +3332,7 @@
     done('biography');
 
     const variants = prof.variants.filter((x) => ['en', 'mul', 'ULAN', 'fr', 'de', 'nl', 'it'].includes(x.lang)).map((x) => x.name);
-    const common = { wd: prof.ids.wikidata, ulan: prof.ids.ulan, name: prof.name, by: prof.birthYear, dy: prof.deathYear };
+    const common = { wd: prof.ids.wikidata, ulan: prof.ids.ulan, att: prof.ids.attested || null, name: prof.name, by: prof.birthYear, dy: prof.deathYear };
     const jobs = {
       exhibitions: api('/api/report/exhibitions', common).then((d) => renderExhibitions(state, d)),
       academic: api('/api/report/academic', common).then((d) => renderAcademic(state, d)),
@@ -3330,7 +3364,7 @@
   }
 
   function headHtml(pr, preliminary = false) {
-    const life = `${(pr.births || []).join(' / ') || '?'} – ${(pr.deaths || []).join(' / ') || (pr.living ? 'living' : '?')}`;
+    const life = pr.attested ? 'Life dates not recorded' : `${(pr.births || []).join(' / ') || '?'} – ${(pr.deaths || []).join(' / ') || (pr.living ? 'living' : '?')}`;
     const roles = (pr.facts?.P106?.values.map((x) => x.label) || []).filter((r) => !/^(old master|visual artist|artist)$/i.test(r));
     return `${pr.image ? `<img class="portrait" src="${esc(pr.image.includes('?') ? pr.image : pr.image + '?width=400')}" alt="Portrait or image of ${esc(pr.name)}">` : '<div></div>'}
       <div>
@@ -3338,12 +3372,13 @@
         <h1>${esc(pr.name)}</h1>
         <div class="dates">${esc(life)}</div>
         <p class="meta" style="margin:.4em 0 0">${esc(pr.description || '')}${pr.ulanDescription && pr.ulanDescription !== pr.description ? ` · <i>ULAN:</i> ${esc(pr.ulanDescription)}` : ''}</p>
+        ${pr.attested ? `<p class="attested-line">${esc(pr.attested.qualification)}</p>` : ''}
         <div class="facts-grid">
           <div><b>Born</b>${esc((pr.births || []).join(' / ') || 'not recorded')}${pr.birthPlace ? `, ${esc(pr.birthPlace)}` : ''}</div>
           <div><b>Died</b>${esc((pr.deaths || []).join(' / ') || (pr.living ? 'living' : 'not recorded'))}${pr.deathPlace ? `, ${esc(pr.deathPlace)}` : ''}</div>
           ${roles.length ? `<div><b>Roles</b>${esc(roles.slice(0, 8).join(', '))}</div>` : ''}
           ${pr.facts?.P135 ? `<div><b>Movement / school</b>${esc(pr.facts.P135.values.map((x) => x.label).join(', '))}</div>` : ''}
-          ${pr.ids ? `<div><b>Identifiers</b>${pr.ids.wikidata ? 'Wikidata ' + esc(pr.ids.wikidata) : ''}${pr.ids.ulan ? ' · ULAN ' + esc(pr.ids.ulan) : ''}</div>` : ''}
+          ${pr.ids ? `<div><b>Identifiers</b>${pr.ids.wikidata ? 'Wikidata ' + esc(pr.ids.wikidata) : ''}${pr.ids.ulan ? ' · ULAN ' + esc(pr.ids.ulan) : ''}${pr.ids.attested ? 'Atlas attested record ' + esc(pr.ids.attested) : ''}</div>` : ''}
         </div>
         ${pr.signature ? `<img src="${esc(pr.signature)}?width=240" alt="Signature" style="max-height:48px;margin-top:10px;opacity:.85">` : ''}
       </div>`;
@@ -3506,6 +3541,9 @@
         ${pr.ulan?.nationalities?.length ? `<tr><th>Nationality (ULAN)</th><td>${esc(pr.ulan.nationalities.join(', '))}</td></tr>` : ''}
         ${['P27', 'P1412', 'P106', 'P101', 'P135', 'P136', 'P2348', 'P140'].map(row).join('')}
       </table>
+      ${pr.attested ? `<h3>Attestation</h3>
+      <p class="source-line">${esc(pr.attested.qualification)} The appearances below are the attestation itself — the printed catalogue entries on which this record rests, cited to the catalogue that prints them.</p>
+      <table class="table">${pr.attested.appearances.map((a) => `<tr><th style="width:220px">${esc(a.year)}</th><td>${esc(a.exhibition)} — ${esc(a.venue)}<div class="sub">Catalogue nos. ${a.catalogueNos.map(esc).join(', ')} · Record of Exhibitions: <a href="#/exhibitions/${esc(a.editionFile)}">${esc(a.editionFile)}</a></div></td></tr>`).join('')}</table>` : ''}
       <h3>Name variants <small class="muted" style="font:13px var(--sans)">(${pr.variants.length})</small></h3>
       <p class="source-line">Historical spellings, inverted forms, pseudonyms and names in other languages, as recorded by Wikidata and the Getty ULAN. Use these when searching archives and catalogues.</p>
       ${(() => {
