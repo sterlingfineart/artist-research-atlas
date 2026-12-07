@@ -1397,13 +1397,15 @@
   async function loadExhAll() {
     if (!exhAllWorks) {
       /* all.json outgrew GitHub's 25 MB web-upload limit at 82,987 works
-         (Dec 2026), so the combined works file ships in two parts,
-         all-1.json and all-2.json, concatenated here in order. */
+         (Dec 2026), so the combined works file ships in parts —
+         all-1.json, all-2.json and (from the Salmagundi release,
+         Dec 2026) all-3.json, concatenated here in order. */
       exhAllWorks = Promise.all([
         salonFetchJSON('/data/exhibitions/all-1.json'),
         salonFetchJSON('/data/exhibitions/all-2.json'),
+        salonFetchJSON('/data/exhibitions/all-3.json'),
       ])
-        .then(([a, b]) => a.works.concat(b.works))
+        .then(([a, b, c]) => a.works.concat(b.works, c.works))
         .catch((e) => { exhAllWorks = null; throw e; });
     }
     return exhAllWorks;
