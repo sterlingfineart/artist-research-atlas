@@ -7,6 +7,7 @@ const { search } = require('./lib/search');
 const { browse, warmCountryFacets, warmBrowseCache } = require('./lib/browse');
 const { degrees } = require('./lib/degrees');
 const report = require('./lib/report');
+const attested = require('./lib/attested');
 const ai = require('./lib/ai');
 const mail = require('./lib/mail');
 const sales = require('./lib/sales');
@@ -29,6 +30,7 @@ function params(url) {
   const out = {
     wd: QID.test(p.wd || '') ? p.wd : null,
     ulan: ULAN.test(p.ulan || '') ? p.ulan : null,
+    att: /^att-\d{4}$/.test(p.att || '') ? p.att : null,
     name: (p.name || '').slice(0, 150),
     by: p.by && /^-?\d{1,4}$/.test(p.by) ? p.by : null,
     dy: p.dy && /^-?\d{1,4}$/.test(p.dy) ? p.dy : null,
@@ -82,13 +84,20 @@ const routes = {
   '/api/search': async (u) => {
     const q = (u.searchParams.get('q') || '').trim();
     if (q.length < 2) return { query: q, candidates: [], errors: ['Please enter at least two characters.'] };
-    return search(q);
+    const r = await search(q);
+    /* Attested Artists (lib/attested.js): artists attested by primary
+     * sources in the Atlas's own databases but holding no authority
+     * record are returned in their OWN group, `attested`, labelled as
+     * such — the authority `candidates` are exactly as before. */
+    const att = attested.searchAttested(q);
+    if (att.length) r.attested = att;
+    return r;
   },
   '/api/browse': async (u) => browse({ facet: u.searchParams.get('facet') || null, value: u.searchParams.get('value') || null, century: u.searchParams.get('century') || null, country: u.searchParams.get('country') || null, movement: u.searchParams.get('movement') || null, role: u.searchParams.get('role') || null }),
   '/api/degrees': async (u) => degrees(u.searchParams.get('from'), u.searchParams.get('to')),
   '/api/report/profile': async (u) => {
     const p = params(u);
-    if (!p.wd && !p.ulan) throw Object.assign(new Error('Missing artist identifier'), { status: 400 });
+    if (!p.wd && !p.ulan && !p.att) throw Object.assign(new Error('Missing artist identifier'), { status: 400 });
     return report.profile(p);
   },
   '/api/report/exhibitions': async (u) => report.exhibitions(need(params(u))),
