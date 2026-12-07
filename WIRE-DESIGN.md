@@ -110,6 +110,26 @@ identities applies, in order:
    records dated after death +3 or before birth −2 are withheld, with the
    reason shown. Loan exhibitions are retrospective and deliberately not
    gated — a work of 1752 can hang in a loan show of 1906.
+   *Which Record exhibitions count as annuals is classified once, at
+   wire-build time* (Salmagundi release, Dec 2026 — the gate previously
+   tested group titles at query time for the contiguous words "Annual
+   Exhibition", which missed annuals titled otherwise, e.g. "Annual
+   Thumb Box Exhibition"). `is_annual_exhibition()` in
+   `scripts/build-wire-index.py` decides from, in order: (1) curated
+   per-entry decisions stored in the code, for annuals whose series and
+   title both stay silent; (2) the index entry's `series` string — a
+   loan-declaring series is never annual, an annual-declaring series
+   makes every member an annual, a mixed series falls through; (3) the
+   printed title as fallback — an explicit "annual exhibition"
+   declaration wins, auction/loan/retrospective/memorial/centenary
+   titles are excluded, any other title carrying "annual"/"annuel" is
+   an annual. The verdict is stored as `'annual': true` on the group
+   metadata in `data/wire/groups.json` (the same pattern as the Salon
+   `retrospective` flag), and `lib/wire.js` gates on that stored flag,
+   never on title text. Periodic-but-not-annual exhibitions (the
+   Brussels/Ghent/Antwerp triennals) are deliberately not classified
+   annual. The build reports `record_annual_groups` /
+   `record_annual_works` in `data/wire/meta.json`.
 5. **Ambiguity gate.** An identity whose printed heading does not fully
    discriminate it (initials only, no given name, or fewer given names than
    the artist's fullest name form) has each record tested against **rivals**:
@@ -181,9 +201,9 @@ Chickens" (George McCulloch, 36×28).
 - Any new source: give its records `s`, `g`, `y`, `no`, `t` and the fields
   it has (`d`, `l`, `m`, `sec`, `img`, `pl`); add its groups to
   `groups.json` via the build; decide whether it is an *annual* source for
-  the lifetime gate (its group titles containing "Annual Exhibition" are
-  detected automatically for the Record; other sources are gated by source
-  id in `lib/wire.js`).
+  the lifetime gate (Record annuals are classified by the build and carry
+  the stored `annual` flag on their group metadata — see rule 4; other
+  sources are gated by source id in `lib/wire.js`).
 
 ## Files
 
