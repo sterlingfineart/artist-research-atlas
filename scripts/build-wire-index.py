@@ -424,7 +424,7 @@ def build_ra(idx):
         idx.groups[gk] = {
             'title': f"Royal Academy {d.get('exhibition') or 'Summer Exhibition'}",
             'venue': 'Royal Academy of Arts, London', 'dates': str(year),
-            'year': year, 'url': '#/ra',
+            'year': year, 'url': f'#/ra/{year}',
             'source': 'ra', 'sourceLabel': 'Royal Academy database — Graves',
         }
         for w in d['works']:
@@ -451,7 +451,7 @@ def build_salon(idx):
         idx.groups[gk] = {
             'title': d.get('salon') or 'Paris Salon', 'venue': 'Paris',
             'dates': str(year), 'year': year,
-            'url': '#/salon' if stem == str(year) else f'#/salon/{stem}',
+            'url': f'#/salon/{stem}',
             'source': 'salon', 'sourceLabel': 'Paris Salon database',
         }
         # A retrospective livret (the 1926 Trente ans d'art indépendant
