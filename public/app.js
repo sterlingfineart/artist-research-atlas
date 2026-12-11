@@ -71,6 +71,7 @@
     if (path === '/ra' || path.startsWith('/ra/')) return viewRA(p, path);
     if (path === '/loan' || path.startsWith('/loan/')) return viewLoan(p, path);
     if (path === '/exhibitions' || path.startsWith('/exhibitions/')) return viewExhibitions(p, path);
+    if (path === '/sale-catalogues' || path.startsWith('/sale-catalogues/')) return viewSaleCatalogues(p, path);
     if (path === '/sales') return viewSales(p);
     if (path === '/works') return viewWorks(p);
     if (path === '/game') return viewGame(p);
@@ -311,6 +312,7 @@
     let html = `<h2>The collections</h2>
       <p class="source-line">The Atlas's own databases — exhibition catalogues and reference dictionaries digitised in full and verified against their sources. Everything below is counted from the collections themselves.</p>`;
     if (exh) html += card('#/exhibitions', 'Record of Exhibitions', `${exh.length} exhibitions · ${sumWorks(exh).toLocaleString()} works · ${yearSpan(exh)}`, 'Complete exhibition catalogues recorded work by work — the Guildhall exhibitions, the Salons de la Rose+Croix, the American Water Color Society annuals and more.');
+    html += card('#/sale-catalogues', 'Sale Catalogues', 'Historic auction catalogues, released daily', 'Original sale catalogues from the Internet Archive, parsed lot by lot and released one at a time — named collections and estates first, each with its title page and, where the collector can be identified, a short note on who they were.');
     if (salon) html += card('#/salon', 'Paris Salon', `${new Set(salon.years.map((y) => y.year)).size} Salon years · ${sumWorks(salon.years).toLocaleString()} works · ${yearSpan(salon.years)}`, 'The Paris Salon livrets, browsable year by year — every work in every catalogue.');
     if (ra) html += card('#/ra', 'Royal Academy', `${ra.years.length} exhibition years · ${sumWorks(ra.years).toLocaleString()} works · ${yearSpan(ra.years)}`, 'The Royal Academy Summer Exhibitions, from Graves’s Complete Dictionary of Contributors and Their Work.');
     if (loan) html += card('#/loan', 'Loan Exhibitions (UK)', `${(loan.totalWorks || 0).toLocaleString()} works · ${(loan.totalArtists || 0).toLocaleString()} artists`, 'British loan exhibitions, from Graves’s dictionary of the exhibitions and their contributors.');
@@ -2287,6 +2289,59 @@
     }
     renderExhMain();
     renderExhBrowse();
+  }
+
+  /* ============================================== IA sale catalogues */
+  /* The rolling daily release of Internet Archive sale catalogues
+     (adopted Dec 10, 2026): one catalogue at a time, named collections
+     first. Data: public/data/ia-sales/index.json + <id>.json in the
+     Record of Exhibitions records shape; every page carries the
+     catalogue's title page (thumbnail, click for full size) and, for
+     named collections, a visible collector note where the collector
+     can be identified from evidence — no note where they cannot. */
+  let iaSalesIndex = null;
+  async function loadIaSalesIndex() {
+    if (!iaSalesIndex) iaSalesIndex = await salonFetchJSON('/data/ia-sales/index.json');
+    return iaSalesIndex;
+  }
+  async function viewSaleCatalogues(p, path) {
+    const seg = (path.split('/')[2] || '').trim();
+    let idx;
+    try { idx = await loadIaSalesIndex(); } catch (e) {
+      app.innerHTML = `<div class="notice error">The sale catalogues could not be loaded: ${esc(e.message)}</div>`;
+      return;
+    }
+    if (!seg) {
+      const total = idx.reduce((n, e) => n + e.works, 0);
+      app.innerHTML = `<h1 style="font-size:38px">Sale Catalogues</h1>
+        <p class="lede" style="text-align:left;margin:0 0 20px;max-width:900px">Original auction sale catalogues digitised by the Internet Archive, parsed lot by lot and released one at a time — named private collections and estates first, then the oldest sales. What the catalogue printed is what is recorded here. ${idx.length} catalogues · ${total.toLocaleString()} lots so far, and more every day.</p>
+        ${idx.map((e) => `<div class="card" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:14px">
+          <a href="#/sale-catalogues/${esc(e.id)}"><img src="${esc(e.title_page_thumb)}" alt="Title page of the catalogue" style="width:110px;border:1px solid var(--hatch-widget-border, #ccc)" /></a>
+          <div><h3 style="margin:0 0 6px"><a href="#/sale-catalogues/${esc(e.id)}">${esc(e.title)}</a></h3>
+          <div class="meta">${esc(e.venue)} · ${esc(e.dates)} · sold by ${esc(e.organiser)} · ${plural(e.works, 'lot')}</div>
+          ${e.collector_note ? `<p style="margin:8px 0 0">${esc(e.collector_note)}</p>` : ''}</div></div>`).join('')}`;
+      return;
+    }
+    const entry = idx.find((e) => e.id === seg);
+    if (!entry) {
+      app.innerHTML = `<div class="notice">No sale catalogue with the address “${esc(seg)}” has been released yet. See <a href="#/sale-catalogues">Sale Catalogues</a> for the catalogues that have.</div>`;
+      return;
+    }
+    app.innerHTML = `<div id="ias-head">${spinner('Loading the catalogue…')}</div><div id="ias-main"></div>`;
+    let doc;
+    try { doc = await salonFetchJSON(`/data/ia-sales/${seg}.json`); } catch (e) {
+      $('#ias-head').innerHTML = `<div class="notice error">This catalogue's records could not be loaded: ${esc(e.message)}</div>`;
+      return;
+    }
+    $('#ias-head').innerHTML = `<p class="meta" style="margin-bottom:6px"><a href="#/sale-catalogues">← Sale Catalogues</a></p>
+      <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <a href="${esc(entry.title_page)}" title="The catalogue's title page, full size"><img src="${esc(entry.title_page_thumb)}" alt="Title page of the catalogue" style="width:130px;border:1px solid var(--hatch-widget-border, #ccc)" /></a>
+        <div style="flex:1;min-width:260px"><h1 style="font-size:32px;margin:0 0 8px">${esc(entry.title)}</h1>
+        <p class="lede" style="text-align:left;margin:0;max-width:900px">${esc(entry.subtitle)} · ${esc(entry.venue)} · ${esc(entry.dates)} · sold by ${esc(entry.organiser)} · ${plural(entry.works, 'lot')} in ${entry.sections.map((s) => `${esc(s.name)} ${s.works.toLocaleString()}`).join(' · ')}</p>
+        ${entry.collector_note ? `<p style="margin:10px 0 0;max-width:900px">${esc(entry.collector_note)}</p>` : ''}</div></div>`;
+    const rows = doc.records.map((r) => `<tr><td class="salon-num">${esc(r.no)}</td><td>${r.artist ? `<a href="#/search?q=${enc(r.artist)}">${esc(r.artist)}</a>` : ''}</td><td>${esc(r.title)}</td><td>${esc(r.section)}</td></tr>`).join('');
+    $('#ias-main').innerHTML = `<table class="table" style="margin-top:18px"><thead><tr><th>Lot</th><th>Artist, as printed</th><th>Title, as printed</th><th>Section</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="notice" style="margin-top:22px">About these records — the <i>${esc(entry.title)}</i> (${esc(entry.venue)}; ${esc(entry.dates)}; sold by ${esc(entry.organiser)}), parsed from the printed catalogue: ${esc(entry.source)}.${entry.notes ? ` ${esc(entry.notes)}` : ''} Artists and titles stand exactly as printed in the catalogue.</div>`;
   }
 
   /* ========================================================== report view */
