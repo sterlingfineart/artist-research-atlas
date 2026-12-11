@@ -1,5 +1,89 @@
 [
  {
+  "id": "1690-london-kings-arms-person-of-quality",
+  "title": "A Curious Collection of Original Paintings, and other fine Copies, formerly belonging to a Person of Quality",
+  "subtitle": "Sold by way of auction at the Kings Arms Tavern, over against St. Clement's Church in the Strand; the whole collection containing about 300 pieces",
+  "venue": "Kings Arms Tavern, over against St. Clement's Church in the Strand, London",
+  "dates": "Thursday, 16 October 1690",
+  "year": 1690,
+  "organiser": "an unnamed auctioneer",
+  "label": "Kings Arms Tavern — Person of Quality (unnamed) (1690)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 316,
+  "sections": [
+   {
+    "name": "Paintings",
+    "works": 316
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_early-english-books-1641-1700_at-the-kings-arms-tavern_1690-10-16) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue of paintings (316 lots). The catalogue also advertises a separate collection of about 2000 prints, drawings and draughts of tombs, the collection of Mr. Boarman, Sculptor, to be sold on the Saturday following; that sale stands in the catalogue and is not parsed in this art release. Dates as printed; England then used the Julian calendar (Old Style).",
+  "ia_identifier": "bim_early-english-books-1641-1700_at-the-kings-arms-tavern_1690-10-16",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1690-london-kings-arms-person-of-quality.jpg",
+  "title_page_thumb": "/images/ia-sales/1690-london-kings-arms-person-of-quality-thumb.jpg"
+ },
+ {
+  "id": "1707-london-exeter-change-person-of-quality",
+  "title": "A Collection of Paintings, Japan-work, and several other Rarities, lately belonging to a Person of Quality deceased",
+  "subtitle": "Sold by auction at the West End of Exeter Change above stairs",
+  "venue": "West End of Exeter Change, London",
+  "dates": "Thursday, 6 February 1707",
+  "year": 1707,
+  "organiser": "an unnamed auctioneer",
+  "label": "Exeter Change — Person of Quality deceased (unnamed) (1707)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 194,
+  "sections": [
+   {
+    "name": "Paintings",
+    "works": 166
+   },
+   {
+    "name": "Japan-work",
+    "works": 20
+   },
+   {
+    "name": "Frames",
+    "works": 8
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-collection-of-painting_1707) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue (194 lots: 166 paintings, 20 japan-work lots and 8 lots of frames). Dates as printed; England then used the Julian calendar (Old Style).",
+  "ia_identifier": "bim_eighteenth-century_a-collection-of-painting_1707",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1707-london-exeter-change-person-of-quality.jpg",
+  "title_page_thumb": "/images/ia-sales/1707-london-exeter-change-person-of-quality-thumb.jpg"
+ },
+ {
+  "id": "1742-london-cock-oxford",
+  "title": "A Catalogue of the Collection of the Right Honourable Edward Earl of Oxford deceas'd",
+  "subtitle": "Several capital pictures by the most eminent Italian, French, and Flemish masters; Greek and Roman antiquities; books of prints and drawings, collected by the late Mr. Talman; the King of France's Cabinet complete; the Heads of the most eminent Men in Europe in 30 volumes; divers other valuable curiosities out of the Arundel Collection",
+  "venue": "Mr. Cock's house in the Great Piazza, Covent Garden, London",
+  "dates": "Monday, 8 March 1741-2 (first day; sale continued five following days)",
+  "year": 1742,
+  "organiser": "Mr. Cock",
+  "label": "Cock — Edward Earl of Oxford (1742)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 49,
+  "sections": [
+   {
+    "name": "Heads of Eminent Men",
+    "works": 24
+   },
+   {
+    "name": "Pictures",
+    "works": 25
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item catalogueofcolle00cock, digitised 2011 with funding from the Getty Research Institute) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the first day's sale (49 lots: heads of eminent men and pictures). The first day also carries a separately numbered run of bronzes, urns and other curious antiquities (37 lots), and the sale continued for five further days; those stand in the catalogue and are not parsed in this art release.",
+  "ia_identifier": "catalogueofcolle00cock",
+  "collector_note": "Edward Harley, 2nd Earl of Oxford (1689–1741), was a Tory politician and one of the great collectors of his age, the only son of Robert Harley, 1st Earl of Oxford. He extended his father's library into the Harleian Collection — some 7,639 manuscript volumes, sold to the nation in 1753 as a foundation collection of the British Museum (now the British Library) — and gathered pictures, antiquities, coins and medals on a grand scale. The pictures and curiosities sold here, including part of the Arundel collection and the collection of the late Mr. Talman, were dispersed at Cock's in March 1742, the year after his death.",
+  "title_page": "/images/ia-sales/1742-london-cock-oxford.jpg",
+  "title_page_thumb": "/images/ia-sales/1742-london-cock-oxford-thumb.jpg"
+ },
+ {
   "id": "1750-london-langford-edwin",
   "title": "A Catalogue of the Genuine and Curious Collection of Pictures of Humphry Edwin, Esq.",
   "subtitle": "The works of the most eminent Italian and Flemish masters",
