@@ -2339,7 +2339,8 @@
         <div style="flex:1;min-width:260px"><h1 style="font-size:32px;margin:0 0 8px">${esc(entry.title)}</h1>
         <p class="lede" style="text-align:left;margin:0;max-width:900px">${esc(entry.subtitle)} · ${esc(entry.venue)} · ${esc(entry.dates)} · sold by ${esc(entry.organiser)} · ${plural(entry.works, 'lot')} in ${entry.sections.map((s) => `${esc(s.name)} ${s.works.toLocaleString()}`).join(' · ')}</p>
         ${entry.collector_note ? `<p style="margin:10px 0 0;max-width:900px">${esc(entry.collector_note)}</p>` : ''}</div></div>`;
-    const rows = doc.records.map((r) => `<tr><td class="salon-num">${esc(r.no)}</td><td>${r.artist ? `<a href="#/search?q=${enc(r.artist)}">${esc(r.artist)}</a>` : ''}</td><td>${esc(r.title)}</td><td>${esc(r.section)}</td></tr>`).join('');
+    const anaphoric = (a) => { const s = (a || '').trim().toLowerCase(); return s === 'the same hand' || s === 'same hand' || s === 'the same' || s === 'the same artist' || s === 'ditto' || s === 'do' || s === 'do.' || s === 'idem' || s.includes('same hand'); };
+    const rows = doc.records.map((r) => `<tr><td class="salon-num">${esc(r.no)}</td><td>${r.artist ? (anaphoric(r.artist) ? esc(r.artist) : `<a href="#/search?q=${enc(r.artist)}">${esc(r.artist)}</a>`) : ''}</td><td>${esc(r.title)}</td><td>${esc(r.section)}</td></tr>`).join('');
     $('#ias-main').innerHTML = `<table class="table" style="margin-top:18px"><thead><tr><th>Lot</th><th>Artist, as printed</th><th>Title, as printed</th><th>Section</th></tr></thead><tbody>${rows}</tbody></table>
       <div class="notice" style="margin-top:22px">About these records — the <i>${esc(entry.title)}</i> (${esc(entry.venue)}; ${esc(entry.dates)}; sold by ${esc(entry.organiser)}), parsed from the printed catalogue: ${esc(entry.source)}.${entry.notes ? ` ${esc(entry.notes)}` : ''} Artists and titles stand exactly as printed in the catalogue.</div>`;
   }
