@@ -4061,7 +4061,7 @@
     app.innerHTML = `<section class="rs prose" style="max-width:900px;margin:0 auto">
       <h2>Terms of use</h2>
       <h3>1 · What this site is</h3>
-      <p>The Artist Research Atlas is a free research resource published by Sterling Fine Arts. It presents databases of historical art exhibitions and art sales, compiled from published sources, together with artist reports drawn from those databases and from public reference sources.</p>
+      <p>The Artist Research Atlas is a free research resource published by Sterling Fine Art Research. It presents databases of historical art exhibitions and art sales, compiled from published sources, together with artist reports drawn from those databases and from public reference sources.</p>
       <h3>2 · The databases are a compilation</h3>
       <p>The historical facts recorded here — that a work was exhibited in a stated year, or that it sold for a stated price on a stated date — are facts, and no one owns them. What is original to the Atlas is the compilation itself: the selection, transcription, arrangement, correction and annotation of hundreds of thousands of records drawn from sources that are often rare, scattered or difficult of access. That compilation is protected as such under the copyright law of the United States and, where they apply, by database rights in the United Kingdom and the European Union. The Atlas claims no right in the underlying historical facts, and none in the public-domain sources from which the records are drawn.</p>
       <h3>3 · What you may do</h3>
