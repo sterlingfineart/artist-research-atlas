@@ -56,6 +56,82 @@
   "title_page_thumb": "/images/ia-sales/1707-london-exeter-change-person-of-quality-thumb.jpg"
  },
  {
+  "id": "1711-london-du-bois-beverland",
+  "title": "Hadriani Beverlandi Patrimonii Sui Reliquiae. Being the Cream of his Paintings",
+  "subtitle": "To be sold by auction, at the dwelling house of the late Mr. Du Bois, at the Upholder, the corner of the little Piazza in Russel-Street, Covent-Garden, in Easter Week",
+  "venue": "Dwelling house of the late Mr. Du Bois, corner of the little Piazza in Russel-Street, Covent Garden, London",
+  "dates": "Easter Week 1711 (no day or year is printed in the catalogue; the year is the Internet Archive's dating)",
+  "year": 1711,
+  "organiser": "an unnamed auctioneer",
+  "label": "Du Bois, Russel-Street — Hadriaan Beverland (1711)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 35,
+  "sections": [
+   {
+    "name": "Paintings",
+    "works": 19
+   },
+   {
+    "name": "Sea Peeces",
+    "works": 16
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_hadriani-beverlandi-patr_beverland-adriaan_1711) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue of paintings (35 lots in two separately numbered runs: 19 paintings and 16 sea pieces; each run keeps its printed numbering). This copy is heavily annotated in manuscript with prices and valuations; manuscript matter is not printed matter and is not recorded here — the only printed price in the list is lot 6 of the paintings, 'cost 20 Pound.' Dates as printed; England then used the Julian calendar (Old Style).",
+  "ia_identifier": "bim_eighteenth-century_hadriani-beverlandi-patr_beverland-adriaan_1711",
+  "collector_note": "Hadriaan Beverland (1650–1716), a Dutch humanist scholar born at Middelburg, was banished from the Dutch Republic in 1679 for his writings on sex and original sin and settled in England in 1680. From his inheritance in 1676 he assembled an extensive library and art collection, spending large sums on manuscripts, prints and artefacts, and in England he served as secretary and librarian to scholars and collectors including Isaac Vossius and Hans Sloane. The paintings sold here in Easter Week 1711 — ‘the cream of his paintings’, in his own words — were among the last of the collection, much of which he had already been forced to sell as his finances declined.",
+  "title_page": "/images/ia-sales/1711-london-du-bois-beverland.jpg",
+  "title_page_thumb": "/images/ia-sales/1711-london-du-bois-beverland-thumb.jpg"
+ },
+ {
+  "id": "1733-london-cock-cotton",
+  "title": "A Catalogue of the Fine Collection of Pictures, belonging to Sir Robert Cotton, of Hatley St. George",
+  "subtitle": "By order of the High Court of Chancery; consisting of those celebrated cartoons of the Triumphs of Julius Caesar, by Andrea Mantegna; also several valuable jewels, antique seals, gold medals, and other curiosities, with a side-board of plate, and his library",
+  "venue": "Mr. Cock's in the Great Piazza, Covent Garden, London",
+  "dates": "Wednesday, 18 April 1733 (first day; the sale continued on the following days)",
+  "year": 1733,
+  "organiser": "Mr. Cock",
+  "label": "Cock — Sir Robert Cotton (1733)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 68,
+  "sections": [
+   {
+    "name": "Pictures",
+    "works": 68
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-the-fine-_cock-mr-christopher_1733) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the first day's sale of pictures (68 lots, ending with the Mantegna cartoons, lot 68). The first day also carries a separately numbered run of jewels, plate and curiosities (45 lots), and the sale continued for four further days with the library; those stand in the catalogue and are not parsed in this art release. Dates as printed; England then used the Julian calendar (Old Style).",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-the-fine-_cock-mr-christopher_1733",
+  "collector_note": "Sir Robert Cotton (1644–1717), of Hatley St. George in Cambridgeshire, was a younger son of Sir Thomas Cotton, 2nd Baronet, of Conington; he represented Cambridge in Parliament and served as joint Postmaster-General from 1691 to 1708. He built a fine house at Hatley and was, in the History of Parliament's words, ‘distressed for money in his last years’. His pictures — including the celebrated Mantegna cartoons of the Triumphs of Julius Caesar — were sold by order of the High Court of Chancery at Cock's in April 1733, sixteen years after his death.",
+  "title_page": "/images/ia-sales/1733-london-cock-cotton.jpg",
+  "title_page_thumb": "/images/ia-sales/1733-london-cock-cotton-thumb.jpg"
+ },
+ {
+  "id": "1740-london-cleveland-court-jarvis",
+  "title": "A Catalogue of the most Valuable Collection of Pictures, Prints, and Drawings, late of Charles Jarvis, Esq., deceased",
+  "subtitle": "Principal Painter to their Majesties King George I. and II.; chiefly collected by him in a series of forty years in Rome, Lombardy, Venice, France and Flanders; with his marble statues, bustos, basso relievo's, models and plaisters",
+  "venue": "His late dwelling-house, in Cleveland-Court, St. James's, London",
+  "dates": "Tuesday, 11 March 1739-40 (first day; the sale continued on the following days)",
+  "year": 1740,
+  "organiser": "the Executrix and Trustees",
+  "label": "Cleveland Court, St. James's — Charles Jarvis, Esq. (1740)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 72,
+  "sections": [
+   {
+    "name": "Pictures",
+    "works": 72
+   }
+  ],
+  "source": "Sale catalogue as preserved in the Frick Art Reference Library copy, digitised by the Internet Archive (item frick-31072001938465) — records parsed from the catalogue's own pages and spot-checked against its page images. The Frick copy is a typewritten transcript of the printed catalogue",
+  "notes": "This release records the first day's sale of pictures (72 lots, with the dimensions printed in the catalogue). The sale continued for many further days — prints, drawings, statues, models and the remaining pictures; those stand in the catalogue and are not parsed in this art release. Dates as printed; England then used the Julian calendar (Old Style), so 11 March 1739-40 is 1740 by modern reckoning.",
+  "ia_identifier": "frick-31072001938465",
+  "collector_note": "Charles Jervas (c. 1675–1739), whose name the catalogue prints as Jarvis, was an Irish portrait painter who trained in London under Sir Godfrey Kneller, studied and bought pictures in Rome, and succeeded Kneller in 1723 as Principal Painter to King George I, continuing under George II. From his house in Cleveland Court, St. James's — a gathering place for Pope, Swift and the literary world — he collected over some forty years in Rome, Lombardy, Venice, France and Flanders. He died there on 2 November 1739, and his pictures, prints, drawings, statues and curiosities were sold on the premises by order of his executrix and trustees in March 1739–40.",
+  "title_page": "/images/ia-sales/1740-london-cleveland-court-jarvis.jpg",
+  "title_page_thumb": "/images/ia-sales/1740-london-cleveland-court-jarvis-thumb.jpg"
+ },
+ {
   "id": "1742-london-cock-oxford",
   "title": "A Catalogue of the Collection of the Right Honourable Edward Earl of Oxford deceas'd",
   "subtitle": "Several capital pictures by the most eminent Italian, French, and Flemish masters; Greek and Roman antiquities; books of prints and drawings, collected by the late Mr. Talman; the King of France's Cabinet complete; the Heads of the most eminent Men in Europe in 30 volumes; divers other valuable curiosities out of the Arundel Collection",
