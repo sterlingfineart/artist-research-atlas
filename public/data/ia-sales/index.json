@@ -84,6 +84,38 @@
   "title_page_thumb": "/images/ia-sales/1711-london-du-bois-beverland-thumb.jpg"
  },
  {
+  "id": "1726-london-lincolns-inn-bridges",
+  "title": "A Catalogue of Prints and Books of Prints, of the late John Bridges Esq; of Lincoln's-Inn",
+  "subtitle": "Containing a fine Collection of Hollar's Works, Nanteuil's and Morin's Heads, the Ancient and Modern Statues, Buildings and Ruins, &c. Together with the three famous Manuscripts inserted in the last Page of the printed Catalogue of Books",
+  "venue": "His chambers in Lincoln's-Inn No. VI, London",
+  "dates": "Thursday, 24 March 1725-6",
+  "year": 1726,
+  "organiser": "Mr. Cock",
+  "label": "Cock — John Bridges, Esq. (1726)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 116,
+  "sections": [
+   {
+    "name": "Prints",
+    "works": 54
+   },
+   {
+    "name": "Books of Prints",
+    "works": 59
+   },
+   {
+    "name": "Manuscripts",
+    "works": 3
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-prints-an_cock-mr-christopher_1726) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue (116 lots in three runs with continuous numbering: Prints, lots 1–54; Books of Prints, lots 55–113; and the three very curious Manuscripts, lots 114–116, closing with King Henry VII's Missal). No prices or dimensions are printed. Dates as printed; England then used the Julian calendar (Old Style), so 24 March 1725-6 is 1726 by modern reckoning.",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-prints-an_cock-mr-christopher_1726",
+  "collector_note": "John Bridges (1666–1724), of Lincoln's Inn, London, was a lawyer and antiquary — solicitor to the customs from 1695 and a bencher of Lincoln's Inn — who from 1719 assembled the great manuscript collections for a history of his native Northamptonshire, published long after his death in 1791. A fellow of the Royal Society and of the Society of Antiquaries, he formed a celebrated library of over 4,000 books and manuscripts and a fine collection of prints. His library was sold at his Lincoln's Inn chambers from 7 February 1726, and his prints — Hollar, Nanteuil and Morin prominent among them — followed on 24 March 1726, both sales handled by Christopher Cock.",
+  "title_page": "/images/ia-sales/1726-london-lincolns-inn-bridges.jpg",
+  "title_page_thumb": "/images/ia-sales/1726-london-lincolns-inn-bridges-thumb.jpg"
+ },
+ {
   "id": "1733-london-cock-cotton",
   "title": "A Catalogue of the Fine Collection of Pictures, belonging to Sir Robert Cotton, of Hatley St. George",
   "subtitle": "By order of the High Court of Chancery; consisting of those celebrated cartoons of the Triumphs of Julius Caesar, by Andrea Mantegna; also several valuable jewels, antique seals, gold medals, and other curiosities, with a side-board of plate, and his library",
@@ -130,6 +162,78 @@
   "collector_note": "Charles Jervas (c. 1675–1739), whose name the catalogue prints as Jarvis, was an Irish portrait painter who trained in London under Sir Godfrey Kneller, studied and bought pictures in Rome, and succeeded Kneller in 1723 as Principal Painter to King George I, continuing under George II. From his house in Cleveland Court, St. James's — a gathering place for Pope, Swift and the literary world — he collected over some forty years in Rome, Lombardy, Venice, France and Flanders. He died there on 2 November 1739, and his pictures, prints, drawings, statues and curiosities were sold on the premises by order of his executrix and trustees in March 1739–40.",
   "title_page": "/images/ia-sales/1740-london-cleveland-court-jarvis.jpg",
   "title_page_thumb": "/images/ia-sales/1740-london-cleveland-court-jarvis-thumb.jpg"
+ },
+ {
+  "id": "1740-london-exeter-change-halifax",
+  "title": "A Catalogue of the Entire and valuable Collection of Paintings, Bronzes, Busts in Porphyry and Marble, and other Curiosities, of the most Noble Charles Earl of Halifax, deceas'd",
+  "subtitle": "Which will be sold by auction, on Thursday the 6th of March next, and the three following days, at the Great Apartment over Exeter-Change in the Strand",
+  "venue": "The Great Apartment over Exeter-Change in the Strand, London",
+  "dates": "Thursday, 6 March 1739-40 (first day; the sale continued on the three following days)",
+  "year": 1740,
+  "organiser": "an unnamed auctioneer",
+  "label": "Exeter Change — Charles Earl of Halifax (1740)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 40,
+  "sections": [
+   {
+    "name": "Pictures",
+    "works": 17
+   },
+   {
+    "name": "Pictures, &c.",
+    "works": 23
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-the-entir_1740) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the first day's sale of pictures only (40 lots: lots 1–17 under the heading 'Pictures' and lots 65–87 under 'Pictures, &c.'; the day's numbering is continuous, and its Plaisters, Bronzes and Busts runs, lots 18–64, stand in the catalogue and are not parsed in this art release, nor are days 2–4). This copy is priced throughout in manuscript, with manuscript buyer names against some lots; manuscript matter is not printed matter and is not recorded here. Dates as printed; England then used the Julian calendar (Old Style), so 6 March 1739-40 is 1740 by modern reckoning.",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-the-entir_1740",
+  "collector_note": "Charles Montagu, 1st Earl of Halifax (1661–1715), was a statesman — Chancellor of the Exchequer, under whom the Bank of England was founded in 1694 — and, as President of the Royal Society from 1695 to 1698 and patron of Isaac Newton, a central figure in the intellectual life of his age. He formed a notable collection of paintings, antique bronzes, busts in porphyry and marble and other curiosities. The collection was sold at the Great Apartment over Exeter Change in the Strand in March 1739–40, twenty-five years after his death.",
+  "title_page": "/images/ia-sales/1740-london-exeter-change-halifax.jpg",
+  "title_page_thumb": "/images/ia-sales/1740-london-exeter-change-halifax-thumb.jpg"
+ },
+ {
+  "id": "1740-london-lambe-hawksmoor",
+  "title": "A Catalogue of a curious Collection of Original Pictures, Prints, Drawings, and Brass Figures, Books, and Books of Prints, and of Architect, of that well known Architect Nicholas Hawksmoor, Esq; deceas'd",
+  "subtitle": "Principal Assistant to Sir C. Wren and Sir John Vanbrugh; as also the Pictures, Prints, Drawings, and Books of the Hon. Col. John Mercer, late of Denmark Street, Soho; deceased",
+  "venue": "Mr. Lambe's, facing the King's-Arms Tavern, in Pall-Mall, London",
+  "dates": "Wednesday, 23 April 1740 (first day's sale of pictures; the sale began on Monday 21 April and continued on the four following days, beginning with the pictures each day)",
+  "year": 1740,
+  "organiser": "Aaron Lambe",
+  "label": "Lambe — Nicholas Hawksmoor, Esq.; and Col. John Mercer (1740)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 100,
+  "sections": [
+   {
+    "name": "Number VII",
+    "works": 10
+   },
+   {
+    "name": "Number V",
+    "works": 4
+   },
+   {
+    "name": "Number VI",
+    "works": 13
+   },
+   {
+    "name": "Number XVII",
+    "works": 2
+   },
+   {
+    "name": "Number XI",
+    "works": 28
+   },
+   {
+    "name": "Number XVIII",
+    "works": 43
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-a-curious_lambe-aaron_1740) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the first day's sale of pictures only (100 lots, numbered continuously through the rooms in which the pictures hung — Number VII, V, VI, XVII, XI and XVIII; the room is given as each lot's section). The prints and drawings, sold at five in the evening, and the pictures of the following days stand in the catalogue and are not parsed in this release. No year is printed in the catalogue; 1740 is the Internet Archive's dating, and the printed weekdays agree with it (Monday 21 and Wednesday 23 April 1740, Old Style).",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-a-curious_lambe-aaron_1740",
+  "collector_note": "Nicholas Hawksmoor (c. 1661–1736), born in Nottinghamshire, was a leading English Baroque architect: clerk and assistant to Sir Christopher Wren from his teens and later to Sir John Vanbrugh, he worked on St Paul's Cathedral, Greenwich Hospital, Castle Howard and Blenheim Palace, and designed a celebrated series of London churches. The catalogue's title page styles him ‘Principal Assistant to Sir C. Wren and Sir John Vanbrugh’. His pictures, prints, drawings and architectural books were sold with those of the Hon. Col. John Mercer of Denmark Street, Soho, by Aaron Lambe in April 1740, four years after his death.",
+  "title_page": "/images/ia-sales/1740-london-lambe-hawksmoor.jpg",
+  "title_page_thumb": "/images/ia-sales/1740-london-lambe-hawksmoor-thumb.jpg"
  },
  {
   "id": "1742-london-cock-oxford",
