@@ -450,6 +450,28 @@
    ]
   },
   {
+   "id": "benezit-1924",
+   "file": "benezit-1924.json",
+   "label": "Bénézit, Dictionnaire critique et documentaire des peintres (première édition, 1924) — Prix",
+   "short": "Bénézit 1924",
+   "count": 17133,
+   "years": [
+    1508,
+    1991
+   ],
+   "blurb": "Emmanuel Bénézit, “Dictionnaire critique et documentaire des peintres, sculpteurs, dessinateurs et graveurs” — première édition (Ernest Gründ, 1924), tomes 1–3: the Prix sections, the sale prices Bénézit gathered under each artist’s entry, as printed — the sale place and date, the sale or collection named where he prints one, and the price in francs, pounds or dollars as it stands. The text is OCR-derived from the printed page; records the extraction flagged carry their caveat with them, and flagged records whose entry attribution is unresolved are held out of artist reports. The first volume of this dictionary also circulates in the 1966 Nouvelle Édition; nothing from that edition is included here.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "benezit-1924.artists.json",
+   "parts": [
+    {
+     "jsonl": "benezit-1924.part-000.jsonl",
+     "idx": "benezit-1924.part-000.idx.json",
+     "count": 17133
+    }
+   ]
+  },
+  {
    "id": "modern",
    "file": "modern.json",
    "label": "Modern landmark sales",
@@ -473,5 +495,5 @@
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 818928
+ "totalRecords": 836061
 }
