@@ -99,6 +99,7 @@ const EXPECTED = {
   'redford-vol2': 23957, modern: 10, apc: 180071, mireur: 173134,
   'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
   knoedler: 40253, goupil: 43755, 'german-sales': 264864,
+  'benezit-1924': 17133,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -128,6 +129,7 @@ const MANIFEST = {
     { id: 'knoedler', file: 'knoedler.csv', label: 'Knoedler stock books (1871–1970)', short: 'Knoedler', count: 40253, years: [1871, 1985], blurb: 'The stock books of M. Knoedler & Co., New York, transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from and the price paid for it, the buyer and the sale price where it sold, joint owners and their shares, and where the work is now, where that is recorded. About a third of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
     { id: 'goupil', file: 'goupil.csv', label: 'Goupil stock books (1846–1919)', short: 'Goupil', count: 43755, years: [1846, 1921], blurb: 'The stock books of Goupil & Cie, Paris — later Boussod, Valadon & Cie — transcribed by the Getty Provenance Index and published under CC0: each work\'s passage through the gallery\'s stock — the seller it came from, the price paid for it and the dealer\'s cost of preparing it, the buyer and the sale price where it sold, and joint owners and their shares where the picture was held in partnership. About a quarter of the entries never sold; they are inventory history, not completed sales.', kind: 'historic', wire: false },
     { id: 'german-sales', file: 'german-sales.csv', label: 'German Sales 1930–1945 (Getty Provenance Index)', short: 'German Sales', count: 264864, years: [1930, 1945], blurb: 'The German, Austrian and Swiss auction sales of 1930–1945 recorded by the Getty Provenance Index (Getty Research Institute®, “CSV exports of the Getty Provenance Index®”, 1 June 2022; published under CC0): 264,864 lots from 1,770 catalogues — the Dorotheum, Helbing, Lempertz, Lepke and their contemporaries — every lot dated to the day, with the consignor as printed and the price evidence the published results lists preserved: the hammer price where one was reported, and the catalogue’s estimate and start price beside it, each labelled as what it is. Buyers are almost never named in this source. The Getty’s export describes a further 1,320 catalogues of these years for which it publishes no lot contents; those sales are not in this store. Each record carries its catalogue’s scan link at Heidelberg University Library — the scans are Heidelberg’s and are linked, never reproduced.', kind: 'historic', wire: false },
+    { id: 'benezit-1924', file: 'benezit-1924.json', label: 'Bénézit, Dictionnaire critique et documentaire des peintres (première édition, 1924) — Prix', short: 'Bénézit 1924', count: 17133, years: null, blurb: 'Emmanuel Bénézit, “Dictionnaire critique et documentaire des peintres, sculpteurs, dessinateurs et graveurs” — première édition (Ernest Gründ, 1924), tomes 1–3: the Prix sections, the sale prices Bénézit gathered under each artist\u2019s entry, as printed — the sale place and date, the sale or collection named where he prints one, and the price in francs, pounds or dollars as it stands. The text is OCR-derived from the printed page; records the extraction flagged carry their caveat with them, and flagged records whose entry attribution is unresolved are held out of artist reports. The first volume of this dictionary also circulates in the 1966 Nouvelle Édition; nothing from that edition is included here.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 10, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
@@ -1005,6 +1007,57 @@ function haystack(id, w) {
   }
   return [w[0], w[2], w[6], w[7], w[8]].map(S).join(' ').toLowerCase();
 }
+/* Bénézit 1924 mapping. The canonical file (data/sales/benezit-1924.json,
+ * build-time only) is the genuine première édition (Gründ, 1924) Prix
+ * corpus: the mining records of ~/workspace/benezit-1924/mining filtered
+ * to the 1924 edition (the set's "vol 1" in the Drive copy is the 1966
+ * Nouvelle Édition and is NOT fed), plus the sight-verified repair pass
+ * of 13–14 Dec 2026 (~/workspace/benezit-1924/feed/build_feed_corpus.py;
+ * repair log alongside it). One record is one printed price item under
+ * an artist's entry. The artist slot carries the printed headword's name
+ * segment (the full entry heading rides in x); title, place, date and
+ * price stand exactly as printed. Prices: francs fill the franc slots,
+ * sterling the £sd slots, dollars ride in x as sale_price; anything else
+ * (florins, marks, unparseable) stands as printed text only. The mining
+ * flags and the feed's own flags ride in x and set flag bit 2; the note
+ * carries the medium and, for flagged records, the OCR caveat. Records
+ * whose entry attribution is unresolved (family-cluster or suspect-
+ * headword flags, not sight-corrected) are held out of artist reports
+ * by the supplement in lib/sales.js; they remain in sales search. */
+function normBenezit(recs) {
+  return recs.map((r) => {
+    const d = r.derived || {};
+    const [p, s, dp] = lsdFromDecimal(d.price_gbp_decimal != null ? d.price_gbp_decimal : null);
+    const venue = S(r.venue_or_sale_name_as_printed);
+    const owner = /^Vte\s+\p{L}/u.test(venue) || /^Vente\s+\p{L}/u.test(venue) ? venue : '';
+    const flags = Array.isArray(r.flags) ? r.flags : [];
+    const feedFlags = Array.isArray(r.feed_flags) ? r.feed_flags : [];
+    const noteParts = [];
+    if (r.medium_as_printed) noteParts.push(S(r.medium_as_printed));
+    if (feedFlags.includes('sight_corrected')) noteParts.push('Sight-checked against the printed page for this release');
+    else if (feedFlags.includes('heading_sight_verified')) noteParts.push('Entry heading sight-checked against the printed page; item text is OCR-derived');
+    else if (flags.length || feedFlags.length) noteParts.push('OCR-derived text — the extraction flags on this record mean it should be checked against the printed page');
+    const x = {
+      volume: r.volume, pdf_page: r.pdf_page, printed_page: r.printed_page,
+      medium: S(r.medium_as_printed), sale_name: venue,
+      headword: S(r.artist_headword_as_printed),
+      flags, feed_flags: feedFlags,
+    };
+    if (d.sale_price) x.sale_price = d.sale_price;
+    return [
+      S(d.artist_segment), 'Bénézit 1924', S(r.work_title_as_printed), null,
+      S(r.sale_date_as_printed), Number.isInteger(d.year) ? d.year : null,
+      S(r.sale_place_as_printed), owner, '',
+      p, s, dp, S(r.price_as_printed),
+      d.franc_amount != null ? 'FRF' : (d.price_gbp_decimal != null ? 'GBP' : ''),
+      d.franc_amount != null ? d.franc_amount : null,
+      r.printed_page == null ? null : r.printed_page,
+      noteParts.join('; '), (flags.length || feedFlags.length) ? 2 : 0,
+      null, x,
+    ];
+  });
+}
+
 const yearOf = (id, w) => (id === 'modern'
   ? (w.sale_date && /^\d{4}/.test(w.sale_date) ? +w.sale_date.slice(0, 4) : null)
   : (Number.isInteger(w[5]) ? w[5] : null));
@@ -1086,6 +1139,7 @@ function main() {
     ['knoedler', () => normKnoedler(loadCSV('knoedler.csv'))],
     ['goupil', () => normGoupil(loadCSV('goupil.csv'))],
     ['german-sales', () => loadGerman()],
+    ['benezit-1924', () => normBenezit(load('benezit-1924.json').records)],
     ['modern', () => load('modern.json').records],
   ];
   let total = 0;
