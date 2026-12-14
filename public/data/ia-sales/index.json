@@ -84,6 +84,82 @@
   "title_page_thumb": "/images/ia-sales/1711-london-du-bois-beverland-thumb.jpg"
  },
  {
+  "id": "1725-london-crown-and-pearl-gautier",
+  "title": "A Catalogue of a Fine and Large Collection of Prints and Drawings, belonging to Solomon Gautier",
+  "subtitle": "Most part of them lately brought from abroad. Which will be sold by auction on Monday the 1st of February 1724-5, at his dwelling-house, the Crown and Pearl, under the Great Piazza, Covent-Garden",
+  "venue": "The Crown and Pearl, under the Great Piazza, Covent-Garden, London (the vendor's dwelling-house)",
+  "dates": "Monday, 1 February 1724-5 (first day; the sale ran on alternate days through Saturday, 13 February 1724-5)",
+  "year": 1725,
+  "organiser": "an unnamed auctioneer",
+  "label": "Crown and Pearl — Solomon Gautier (1725)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 962,
+  "sections": [
+   {
+    "name": "Monday, 1 February — Drawings",
+    "works": 80
+   },
+   {
+    "name": "Tuesday, 2 February — Prints",
+    "works": 80
+   },
+   {
+    "name": "Wednesday, 3 February — Prints",
+    "works": 80
+   },
+   {
+    "name": "Thursday, 4 February — Drawings",
+    "works": 80
+   },
+   {
+    "name": "Fryday, 5 February — Drawings",
+    "works": 80
+   },
+   {
+    "name": "Saturday, 6 February — Prints",
+    "works": 80
+   },
+   {
+    "name": "Monday, 8 February — Drawings",
+    "works": 33
+   },
+   {
+    "name": "Monday, 8 February — Water Colours and Miniatures",
+    "works": 47
+   },
+   {
+    "name": "Tuesday, 9 February — Prints",
+    "works": 80
+   },
+   {
+    "name": "Wednesday, 10 February — Drawings",
+    "works": 80
+   },
+   {
+    "name": "Thursday, 11 February — Drawings",
+    "works": 80
+   },
+   {
+    "name": "Friday, 12 February — Drawings",
+    "works": 82
+   },
+   {
+    "name": "Saturday, 13 February — Prints",
+    "works": 65
+   },
+   {
+    "name": "Saturday, 13 February — Bound Books",
+    "works": 15
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-a-fine-an_1725) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue (962 lots in two interleaved sequences sold on alternate days: Drawings, lots 1–562, and Prints, lots 1–400, the closing run of the Prints sequence being Bound Books; each lot's section gives its day and sequence, and each sequence keeps its printed numbering). No prices or dimensions are printed, and this copy carries no manuscript prices. Two printed lot numbers are compositor's misprints and stand filed under their true sequential numbers: Prints lot 276 is printed “176” and Drawings lot 456 is printed “356”. Dates as printed; England then used the Julian calendar (Old Style), so 1 February 1724-5 is 1725 by modern reckoning. No collector note is offered: Solomon Gautier cannot be identified beyond the name printed in his own sale catalogues.",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-a-fine-an_1725",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1725-london-crown-and-pearl-gautier.jpg",
+  "title_page_thumb": "/images/ia-sales/1725-london-crown-and-pearl-gautier-thumb.jpg"
+ },
+ {
   "id": "1726-london-lincolns-inn-bridges",
   "title": "A Catalogue of Prints and Books of Prints, of the late John Bridges Esq; of Lincoln's-Inn",
   "subtitle": "Containing a fine Collection of Hollar's Works, Nanteuil's and Morin's Heads, the Ancient and Modern Statues, Buildings and Ruins, &c. Together with the three famous Manuscripts inserted in the last Page of the printed Catalogue of Books",
@@ -262,6 +338,54 @@
   "collector_note": "Edward Harley, 2nd Earl of Oxford (1689–1741), was a Tory politician and one of the great collectors of his age, the only son of Robert Harley, 1st Earl of Oxford. He extended his father's library into the Harleian Collection — some 7,639 manuscript volumes, sold to the nation in 1753 as a foundation collection of the British Museum (now the British Library) — and gathered pictures, antiquities, coins and medals on a grand scale. The pictures and curiosities sold here, including part of the Arundel collection and the collection of the late Mr. Talman, were dispersed at Cock's in March 1742, the year after his death.",
   "title_page": "/images/ia-sales/1742-london-cock-oxford.jpg",
   "title_page_thumb": "/images/ia-sales/1742-london-cock-oxford-thumb.jpg"
+ },
+ {
+  "id": "1747-london-cock-chandos",
+  "title": "A Catalogue of the Genuine Collection of Pictures of His Grace James Duke of Chandos, lately deceas'd",
+  "subtitle": "Consisting of great variety of valuable pictures, by the most celebrated Italian, French and Flemish Masters. Which will be sold by auction, by Mr. Cock, at his house in the Great-Piazza, Covent-Garden, on Wednesday May 6, 1747, and the two following days",
+  "venue": "Mr. Cock's house in the Great-Piazza, Covent-Garden, London",
+  "dates": "Wednesday, 6 May 1747 (first day; the sale continued on the two following days)",
+  "year": 1747,
+  "organiser": "Mr. Cock",
+  "label": "Cock — James Duke of Chandos (1747)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 60,
+  "sections": [
+   {
+    "name": "First Day's Sale",
+    "works": 60
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-the-genui_cock-mr-christopher_1747) — records parsed from the catalogue's own pages and spot-checked against its page images (two readings confirmed against the Frick copy, frick-31072001963216)",
+  "notes": "This release records the first day's sale of pictures only (60 lots, numbered 1–60 under the single heading ‘First Day's Sale’; the artists are printed as margin names, one per lot line). The second and third days (lots 61–120 and 121–176) stand in the catalogue and are not parsed in this release, nor are the four lots of marble statues sold each day or the Duke's Cavendish-Square house, offered on the last day. No prices or dimensions are printed. Dates as printed; England then used the Julian calendar (Old Style).",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-the-genui_cock-mr-christopher_1747",
+  "collector_note": "James Brydges, 1st Duke of Chandos (1673–1744), amassed a great fortune as Paymaster-General of the forces abroad during the War of the Spanish Succession and was created Duke of Chandos in 1719. He built the palace of Cannons near Edgware in Middlesex as a showcase for his wealth and his collection of pictures, keeping a private orchestra and choir there; George Frideric Handel was his resident composer in 1717–18 and composed the Chandos Anthems and Esther at Cannons. Chandos died in straitened circumstances on 9 August 1744; his pictures were sold by Mr. Cock in May 1747, and Cannons was demolished the same year.",
+  "title_page": "/images/ia-sales/1747-london-cock-chandos.jpg",
+  "title_page_thumb": "/images/ia-sales/1747-london-cock-chandos-thumb.jpg"
+ },
+ {
+  "id": "1749-paris-gersaint-grande-collection",
+  "title": "Catalogue d'une grande collection de tableaux des meilleurs maistres, d'Italie, de Flandres, & de France",
+  "subtitle": "Qui doivent être vendus dans les salles du Grand Couvent des Révérends Pères Augustins, au plus offrant & dernier enchérisseur, le mercredi 26 mars 1749, de relevée, & jours suivans, sans interruption, par E. F. Gersaint",
+  "venue": "Salles du Grand Couvent des Révérends Pères Augustins, Paris",
+  "dates": "Wednesday, 26 March 1749 (and the following days)",
+  "year": 1749,
+  "organiser": "E. F. Gersaint",
+  "label": "Gersaint — Grande collection (owner not named) (1749)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 104,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 104
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b2011502) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue (104 lots, numbered continuously 1–104, all paintings under the single running head ‘Catalogue de tableaux’). Dimensions are printed for 88 lots (frames excluded, per the catalogue's own footnote); no prices are printed, and this copy's manuscript prices and buyer names are not recorded here. The collection is anonymous as printed — no owner is named anywhere in the catalogue — so no collector note is offered; E. F. Gersaint is the sale's conductor, not its collector. Lots 89 and 104 name their painter only as ‘du même Maître’ / ‘par le même’: the artist field gives the antecedent named in the preceding lot, and the resolution is flagged in the release working papers. Lot 70's dimensions stand as printed, though internally inconsistent.",
+  "ia_identifier": "b2011502",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1749-paris-gersaint-grande-collection.jpg",
+  "title_page_thumb": "/images/ia-sales/1749-paris-gersaint-grande-collection-thumb.jpg"
  },
  {
   "id": "1750-london-langford-edwin",
