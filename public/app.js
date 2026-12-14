@@ -2432,6 +2432,9 @@
     if (w[9] == null) {
       const sp = w[19] && w[19].sale_price;
       if (sp && sp.amount != null) return sp.amount.toLocaleString('en-GB') + (sp.currency ? ' ' + sp.currency : '');
+      /* Bénézit 1924 prices in other currencies (florins, marks) and
+       * prices the extraction could not parse stand as printed. */
+      if (w[19] && w[19].headword && w[12]) return w[12];
       return 'No price printed';
     }
     return fmtLSD(w[9], w[10], w[11]);
