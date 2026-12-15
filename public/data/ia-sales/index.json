@@ -412,6 +412,122 @@
   "title_page_thumb": "/images/ia-sales/1750-london-langford-edwin-thumb.jpg"
  },
  {
+  "id": "1755-brussels-collection-tableaux",
+  "title": "Catalogue d'une très-belle collection de tableaux, peints par les plus fameux peintres Italiens, Flamands & Hollandois",
+  "subtitle": "Qui se vendront en Argent de Change, le Lundi 30. Juin 1755 & le jour suivant, à neuf heures du matin & à deux heures après-midi, en la Maison située ruë Ste. Catherine au coing du Marché aux Grains, à Bruxelles",
+  "venue": "La Maison, rue Ste. Catherine at the corner of the Marché aux Grains, Brussels",
+  "dates": "Monday, 30 June 1755 (and the following day)",
+  "year": 1755,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Collection de tableaux (owner not named) (1755)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 107,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 107
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863511) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records every lot the scanned copy holds: 107 lots (lots 1–45 and 97–158 of the printed numbering 1–158) under the single heading 'Catalogue des Tableaux'. The scanned copy is defective: printed pages 7–10 (two leaves) are missing from the scan itself, carrying lots 46–96 and the end of lot 45, which breaks off mid-sentence; no second copy of this sale has been found on the Internet Archive. Dimensions are printed for 61 of the 107 lots; no prices are printed and this copy carries no manuscript annotations. No collector note is offered: the collection is anonymous as printed — no owner or conductor is named anywhere in the surviving leaves; Charles de Vos, named on the title page, is the printer. Dates as printed; Brussels then used the Gregorian calendar, and the printed weekday (Lundi) agrees with 30 June 1755.",
+  "ia_identifier": "b1863511",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1755-brussels-collection-tableaux.jpg",
+  "title_page_thumb": "/images/ia-sales/1755-brussels-collection-tableaux-thumb.jpg"
+ },
+ {
+  "id": "1755-brussels-verspecht",
+  "title": "Catalogue des planches en cuivre après Rubbens, van Dyck, et autres fameux peintres et principaux graveurs, délaissées par feu le Sr. Jean Verspecht",
+  "subtitle": "Dont la vente se faira en Argent de Change en la Maison mortuaire dans la rue nommée Crainckel-straete à Bruxelles, le Lundi 6. Octobre 1755 & jours suivans, à neuf heures du matin & à deux heures après-midi",
+  "venue": "The late owner's house (maison mortuaire), rue Crainckel-straete, Brussels",
+  "dates": "Monday, 6 October 1755 (and the following days)",
+  "year": 1755,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Jean Verspecht (1755)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 293,
+  "sections": [
+   {
+    "name": "Grandes Planches d'après P.P. Rubbens",
+    "works": 57
+   },
+   {
+    "name": "Planches de moyenne Grandeur du même",
+    "works": 28
+   },
+   {
+    "name": "Petites Planches du même",
+    "works": 28
+   },
+   {
+    "name": "Grandes Planches de Cuivre d'après Antoine Van Dyck",
+    "works": 18
+   },
+   {
+    "name": "Planches de moienne Grandeur du même",
+    "works": 3
+   },
+   {
+    "name": "Planches de Schut",
+    "works": 11
+   },
+   {
+    "name": "Grandes Planches de Cuivre d'après les Fameux Maîtres Italiens",
+    "works": 9
+   },
+   {
+    "name": "Planches de moyenne grandeur, d'après les fameux Maîtres Italiens",
+    "works": 38
+   },
+   {
+    "name": "Petites Planches des Maîtres Italiens",
+    "works": 10
+   },
+   {
+    "name": "Grandes Planches en Cuivre de differens Maîtres",
+    "works": 17
+   },
+   {
+    "name": "Planches de differens Maîtres en grandeur moienne",
+    "works": 53
+   },
+   {
+    "name": "Petites Planches de differens Maîtres",
+    "works": 21
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863520) — records parsed from the catalogue's own page images (the IA page-image leaves; the IA text PDF of this item is misassembled after its page 5) and spot-checked against them",
+  "notes": "This release records the whole catalogue: 291 numbered lots in twelve sections, the numbering restarting at 1 in each section as printed, plus two unnumbered bulk offers filed at their sections' ends — 293 records in all. What was sold is the copper printing plates themselves, after Rubens, Van Dyck, Schut and Italian and other masters, organised by designer and size class; no dimensions are printed (the section headings are the size classes). In the Moyennes Italiens section the printed numbering skips no. 12, which does not exist. No prices are printed; this copy's manuscript prices (handwritten against nearly every lot) are not recorded here. The closing announcements on the last page (a rolling press and a quantity of impressions) are not lots and are not recorded. No collector note is offered: Jean Verspecht cannot be identified beyond the name, profession and court printed in his own sale catalogue (avocat au Souverain Conseil de Brabant). Dates as printed; Brussels then used the Gregorian calendar, and the printed weekday (Lundi) agrees with 6 October 1755.",
+  "ia_identifier": "b1863520",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1755-brussels-verspecht.jpg",
+  "title_page_thumb": "/images/ia-sales/1755-brussels-verspecht-thumb.jpg"
+ },
+ {
+  "id": "1760-brussels-fraula",
+  "title": "Catalogue d'un très beaux cabinet des tableaux, contenant les plus belles & choisies pièces des Maîtres les plus renommés de l'Europe, délaissés par feue Madame la Douairière de Don Thomas Emanuel de Fraula",
+  "subtitle": "Qui se vendra publiquement en Argent de Change, dans sa Maison Mortuaire située en cette Ville de Bruxelles sur le Marché au Bois le premier de Septembre 1760 & jours suivans, à neuf heures du matin & à deux heures après-midi",
+  "venue": "The deceased's house (maison mortuaire) on the Marché au Bois, Brussels",
+  "dates": "1 September 1760 (and the following days)",
+  "year": 1760,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Madame la Douairière de Don Thomas Emanuel de Fraula (1760)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 182,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 182
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863539) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue (182 lots, numbered continuously 1–182, all paintings under the single heading 'Catalogue des Tableaux', with dimensions printed 'sans bordure' — printed in whole or part for 96 lots). No prices are printed and this copy carries no manuscript matter. This scan is edge-trimmed: ten dimension numerals at line-ends (lots 37, 60, 61, 92, 105, 107, 109, 153, 170, 172) are cut off in the scan and stand as legible, not supplied. No collector note is offered: the dowager is named only by her late husband's name and title, and no source identifies her — or Don Thomas Emanuel — beyond the names as printed; she is not the comte de Fraula whose collection was sold at Brussels in 1738. Dates as printed; Brussels then used the Gregorian calendar.",
+  "ia_identifier": "b1863539",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1760-brussels-fraula.jpg",
+  "title_page_thumb": "/images/ia-sales/1760-brussels-fraula-thumb.jpg"
+ },
+ {
   "id": "1766-london-prestage-montgomerie",
   "title": "A Catalogue of the Neat, Genuine and Curious Collection of Italian, Dutch and Flemish Pictures of George Montgomerie, Esq.",
   "subtitle": "Sold at his late dwelling house in Hanover Square; the plate and medals followed on the second day",
