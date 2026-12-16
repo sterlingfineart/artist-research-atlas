@@ -13,6 +13,7 @@ const mail = require('./lib/mail');
 const sales = require('./lib/sales');
 const works = require('./lib/works');
 const guiffrey = require('./lib/guiffrey');
+const thieme = require('./lib/thieme-becker');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const PUBLIC = path.join(__dirname, 'public');
@@ -92,6 +93,15 @@ const routes = {
      * such — the authority `candidates` are exactly as before. */
     const att = attested.searchAttested(q);
     if (att.length) r.attested = att;
+    /* Thieme-Becker (lib/thieme-becker.js): entries from the
+     * public-domain lexicon layer matching the name, returned in
+     * their own group, `thiemeBecker` — linked and unlinked alike,
+     * each carrying its own link state. A failure in the lexicon
+     * layer must never break the name search itself. */
+    try {
+      const tb = thieme.searchEntries(q);
+      if (tb.length) r.thiemeBecker = tb;
+    } catch (e) { /* the lexicon layer is additive only */ }
     return r;
   },
   '/api/browse': async (u) => browse({ facet: u.searchParams.get('facet') || null, value: u.searchParams.get('value') || null, century: u.searchParams.get('century') || null, country: u.searchParams.get('country') || null, movement: u.searchParams.get('movement') || null, role: u.searchParams.get('role') || null }),
@@ -126,6 +136,17 @@ const routes = {
     const w = guiffrey.work(u.searchParams.get('n') || '');
     if (!w) throw Object.assign(new Error('No such Guiffrey number'), { status: 404 });
     return w;
+  },
+  /* Thieme-Becker vols 1–24 (lib/thieme-becker.js) — the
+   * public-domain printed source layer. The section summary hangs
+   * off the report like Guiffrey's; the entry endpoint serves one
+   * entry at a time, on the same protected terms as the sales
+   * layer — no bulk route exists. */
+  '/api/report/thieme-becker': async (u) => thieme.forArtist(params(u)),
+  '/api/thieme-becker/entry': async (u) => {
+    const e = thieme.entry(u.searchParams.get('id') || '');
+    if (!e) throw Object.assign(new Error('No such Thieme-Becker entry'), { status: 404 });
+    return e;
   },
   '/api/report/lifetime': async (u) => report.lifetime(need(params(u))),
   '/api/report/synthesis': async (u) => ai.synthesize(params(u)),
@@ -239,6 +260,18 @@ async function handleFeedback(req, res, ip) {
   return send(res, 200, { ok: true });
 }
 
+/* The Thieme-Becker entry endpoint reads the same protected layer
+ * (one entry per request), so it carries the same per-IP budget as
+ * the sales and works APIs. */
+const tbHits = new Map();
+function tbLimited(ip) {
+  const now = Date.now();
+  const h = (tbHits.get(ip) || []).filter((t) => now - t < SALES_WINDOW);
+  h.push(now);
+  tbHits.set(ip, h);
+  return h.length > SALES_MAX;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   if (url.pathname.startsWith('/api/')) {
@@ -249,6 +282,9 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname.startsWith('/api/works/') && worksLimited(ip)) {
       return send(res, 429, { error: 'Too many works requests — please wait a minute.' });
+    }
+    if (url.pathname.startsWith('/api/thieme-becker/') && tbLimited(ip)) {
+      return send(res, 429, { error: 'Too many Thieme-Becker requests — please wait a minute.' });
     }
     if (url.pathname === '/api/feedback') {
       if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -277,6 +313,11 @@ const server = http.createServer(async (req, res) => {
   // The works index is server-side only, on the same terms: a plain
   // 404, never the SPA fallback and never the file.
   if (url.pathname.startsWith('/data/works/')) {
+    return send(res, 404, { error: 'Not found' });
+  }
+  // The Thieme-Becker corpus files are server-side only, on the same
+  // terms: a plain 404, never the SPA fallback and never the file.
+  if (url.pathname.startsWith('/data/thieme-becker/')) {
     return send(res, 404, { error: 'Not found' });
   }
   // static files
