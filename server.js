@@ -3,7 +3,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { search } = require('./lib/search');
+const { search, localOnly } = require('./lib/search');
 const { browse, warmCountryFacets, warmBrowseCache } = require('./lib/browse');
 const { degrees } = require('./lib/degrees');
 const report = require('./lib/report');
@@ -86,7 +86,30 @@ const routes = {
   '/api/search': async (u) => {
     const q = (u.searchParams.get('q') || '').trim();
     if (q.length < 2) return { query: q, candidates: [], errors: ['Please enter at least two characters.'] };
-    const r = await search(q);
+    /* Overall deadline on the authority pipeline (Dec 15, 2026): the
+     * Wikidata/Getty phases run sequentially and each carries its own
+     * retry, so in a slow patch at the Wikidata SPARQL endpoint a name
+     * that walks every phase (e.g. "Allston", which has ULAN records)
+     * could hold the search for minutes while the purely local groups
+     * below were ready instantly. Cap the whole pipeline at 20 seconds:
+     * past the cap, answer from the Atlas's own identity index with an
+     * honest note. The authority promise is left running — a late
+     * success still lands in the getJSON cache, so a retry is fast.
+     * Same philosophy as the 5-second Getty cap in lib/search.js. */
+    const SEARCH_CAP_MS = 20000;
+    let r;
+    try {
+      r = await new Promise((resolve, reject) => {
+        const t = setTimeout(() => reject(new Error('authority search deadline')), SEARCH_CAP_MS);
+        search(q).then(
+          (val) => { clearTimeout(t); resolve(val); },
+          (err) => { clearTimeout(t); reject(err); }
+        );
+      });
+    } catch (e) {
+      r = localOnly(q);
+      r.errors = ['Wikidata and Getty ULAN took too long to answer, so this search shows the Atlas’s own records only. Searching again usually brings the full authority results.'];
+    }
     /* Attested Artists (lib/attested.js): artists attested by primary
      * sources in the Atlas's own databases but holding no authority
      * record are returned in their OWN group, `attested`, labelled as
