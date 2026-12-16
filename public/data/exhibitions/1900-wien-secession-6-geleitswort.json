@@ -1,0 +1,25 @@
+{
+ "records": [],
+ "apparatus": {
+  "advertisements": "The volume prints no advertisements (all 19 leaves checked; the final leaf is blank).",
+  "governance": {
+   "committees": [],
+   "rosters": ""
+  },
+  "in_brief": "Adolf Fischer's essay 'Der japanische Holzfarbendruck', published as the Geleitswort (companion essay) to the Secession's sixth exhibition — the Japanese art exhibition drawn from Fischer's own collection. It is an essay volume, not a works catalogue: it prints no list of exhibits, and is catalogued here with apparatus only and no work records.",
+  "notes": [
+   "The volume is the companion essay (Geleitswort) to the VI. Ausstellung of 1900 (catalogued separately as 1900-wien-secession-6), written by Adolf Fischer, the collector whose Japanese holdings formed the exhibition. The '1911' date attached to the scan in the Internet Archive's metadata is metadata noise: the title leaf names the VI. Ausstellung of the Vereinigung, and the essay belongs to the 1900 exhibition.",
+   "Contents in brief: across sixteen leaves of continuous prose Fischer traces the Japanese colour woodcut from Matahei and the early single-colour and hand-coloured prints — including the orange-red 'Tan' of c. 1710 — through Harunobu and his contemporaries, Utamaro and his 'Spiegel der Schönheiten des Grünen Hauses', and Hokusai's 'Buch der Blumen der 72 Jahreszeiten', closing with a defence of popular ukiyo-e against classicist dismissal, with a Goethe and Boisserée parallel. The title leaf carries a woodcut vignette.",
+   "No works list, no prices and no advertisements are printed anywhere in the volume's 19 leaves; it therefore contributes no work records to the Record of Exhibitions."
+  ],
+  "of_note": "",
+  "sections": [],
+  "verification": {
+   "method": "Parser pass over the embedded OCR text layer with sequence repair; sample leaves and every parser-flagged suspect record verified against the page images.",
+   "patch_log": [],
+   "parser_audit": [
+    "Companion essay volume; no works list printed."
+   ]
+  }
+ }
+}
