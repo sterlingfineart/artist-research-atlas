@@ -2357,6 +2357,7 @@
     ['market', 'Auction & art sales'],
     ['collections', 'Works & collections'],
     ['catalogue', 'Catalogue raisonné'],
+    ['guiffrey', 'Guiffrey catalogue (1924)'],
     ['references', 'References'],
   ];
   const REF_CATS = [
@@ -3398,6 +3399,7 @@
       market: api('/api/report/market', common).then((d) => renderMarket(state, d)),
       collections: api('/api/report/collections', common).then((d) => renderCollections(state, d)),
       catalogue: api('/api/report/catalogue', common).then((d) => renderCatalogue(state, d)),
+      guiffrey: api('/api/report/guiffrey', common).then((d) => renderGuiffrey(state, d)),
       lifetime: api('/api/report/lifetime', { ...common, variants: variants.slice(0, 8).join('|') }).then((d) => renderLifetime(state, d)),
     };
     for (const [k, pr] of Object.entries(jobs))
@@ -3948,6 +3950,177 @@
       ${list(d.items, (x) => `<li>${link(x.url, x.title)} <span class="sub">— ${esc([x.authors.join(', '), x.year ? (x.yearEnd ? `${x.year}–${x.yearEnd}` : x.year) : null, x.note, x.publisher].filter(Boolean).join(' · '))}</span>${x.iaUrl ? ` <span class="sub">[${link(x.iaUrl, 'Read on Internet Archive')}]</span>` : ''}</li>`, 15)}
       <h4>Search further</h4><div class="links">${d.links.map((x) => link(x.url, x.label)).join('')}</div>`;
     done('catalogue');
+  }
+
+  /* ---------------- Guiffrey catalogue (the Atlas's own CR spine) ------
+   * Shown only for an artist whose catalogue raisonné the Atlas holds in
+   * full — at present Pierre-Paul Prud'hon, in Jean Guiffrey's catalogue
+   * of 1924. Records stand as printed; the Addenda corrections ride as a
+   * visible layer; later scholarship, where a published argument exists,
+   * is a quiet side note with its source — never a banner or a badge. */
+  const gfState = { part: '', sub: '', page: 1, summary: null };
+
+  function dropGuiffreySection() {
+    document.querySelector('.toc a[data-toc="guiffrey"]')?.remove();
+    document.getElementById('sec-guiffrey')?.remove();
+    let n = 0;
+    document.querySelectorAll('.toc a[data-toc]').forEach((a) => {
+      const span = a.querySelector('span');
+      if (!span || span.textContent.includes('★')) return;
+      n += 1;
+      span.textContent = span.textContent.replace(/^\d+\.\s*/, `${n}. `);
+    });
+    let m = 0;
+    document.querySelectorAll('section.rs h2 .num').forEach((el) => {
+      if (el.textContent.trim() === '★') return;
+      m += 1;
+      el.textContent = String(m);
+    });
+  }
+
+  function renderGuiffrey(state, d) {
+    if (!d.present) { dropGuiffreySection(); return; }
+    state.data.guiffrey = d;
+    gfState.summary = d;
+    gfState.part = ''; gfState.sub = ''; gfState.page = 1;
+    $('#sm-guiffrey').textContent = `${d.total.toLocaleString()} entries · Guiffrey 1924`;
+    const partOpts = ['<option value="">All three parts</option>']
+      .concat(d.parts.map((p) => `<option value="${esc(p.part)}">${esc(p.part)} (${p.count})</option>`)).join('');
+    $('#body-guiffrey').innerHTML = `
+      <p class="source-line">The Atlas holds this catalogue raisonné in full, entry by entry: <b>${esc(d.citation)}</b> — ${d.total.toLocaleString()} numbered entries in one sequence (${esc(d.sequence)}), with ${d.salesSegments.toLocaleString()} sales recorded by Guiffrey himself. Guiffrey, a Louvre curator writing a century after Prud’hon’s death and within reach of the artist’s circle, stands as printed; his facts are the spine. Where later scholarship has published a different view of an entry, it appears on that entry as a small side note with its source — the entry itself is not rewritten.</p>
+      <p class="gf-limits">What is finished here, and what is not. The catalogue itself is complete: every entry stands as Guiffrey printed it in 1924, in his order and his divisions, and his Addenda corrections are carried as a layer on the entries they touch — the printed text underneath is unchanged. The Atlas layers over the catalogue are still partial, and will be deepened on these pages as the work is verified. Of the ${d.identityConsidered.toLocaleString()} sitters, owners, buyers and sellers named in the entries, ${d.identityLinked.toLocaleString()} have so far been resolved into the Atlas identity layer; each identification is shown on its own entry with its grade — Certified, Possible or Exploratory — and its basis, and the remaining names stand as printed. Notes from later scholarship are added entry by entry, only where a published argument exists to link to; at present one entry, nº 774, carries such a note. The ${d.overlays.salesMatches} matches between Guiffrey’s recorded sales and the Atlas sales sources are all graded Exploratory, because the sources covering these sales print no lot numbers.</p>
+      <div class="gf-controls">
+        <label>Part<br><select id="gf-part">${partOpts}</select></label>
+        <label>Section<br><select id="gf-sub"><option value="">All sections</option></select></label>
+        <label>Go to a work<br><span class="gf-find"><input id="gf-q" type="text" placeholder="Guiffrey nº or title word…"><button class="btn btn-sm" id="gf-go">Find</button></span></label>
+      </div>
+      <div id="gf-detail"></div>
+      <div id="gf-list">${spinner('Loading the catalogue…')}</div>
+      <div class="pager" id="gf-pager"></div>
+      ${d.exclusions && d.exclusions.length ? `<h3>Works Guiffrey refused</h3>
+      <p class="source-line">Guiffrey argued two exclusions in print; they are kept here as records of his judgement, not as entries in the catalogue.</p>
+      ${d.exclusions.map((x) => `<div class="gf-exclusion"><b>${esc(x.id)} — ${esc(x.work)}</b><div>${esc(x.position)}</div><div class="sub">${esc(x.sourceNote)}</div></div>`).join('')}` : ''}
+      <details class="more"><summary>About this catalogue and how the Atlas holds it</summary>
+      <div class="notice">Source: ${esc(d.source)}. The catalogue is divided as Guiffrey divided it — Part I, Tableaux (nº 1–796); Part II, Décorations (nº 797–1095); Part III, Études et albums (nº 1096–1311) — and entries are shown under his subject sections. ${d.notices.toLocaleString()} printed notices carry the ${d.total.toLocaleString()} numbers (some notices cover several numbers jointly, as Guiffrey printed them). The Addenda et Errata (printed pp. 482–487) correct 46 entries; those corrections are shown on the entries they touch, as a layer, never merged silently into the text. The two albums (nº 1310–1311) itemise their drawings folio by folio. Sitters, owners and buyers named in the entries are resolved into the Atlas identity layer where the evidence carries it — each identification sits on the record it describes, with its grade (Certified, Possible, Exploratory) and its basis. Sales Guiffrey recorded are matched against the Atlas’s historic sales databases by date and lot number; a match is shown on the entry as a graded link, never as an asserted identity. Records are served page by page, as elsewhere in the Atlas.</div></details>`;
+    const partSel = $('#gf-part');
+    const subSel = $('#gf-sub');
+    const fillSubs = () => {
+      const p = d.parts.find((x) => x.part === gfState.part);
+      subSel.innerHTML = '<option value="">All sections</option>' + (p ? p.subdivisions.map((s) => `<option value="${esc(s.name)}">${esc(s.name)} (${s.count})</option>`).join('') : d.parts.flatMap((x) => x.subdivisions).map((s) => `<option value="${esc(s.name)}">${esc(s.name)} (${s.count})</option>`).join(''));
+    };
+    fillSubs();
+    partSel.addEventListener('change', () => { gfState.part = partSel.value; gfState.sub = ''; gfState.page = 1; fillSubs(); gfLoadBrowse(); });
+    subSel.addEventListener('change', () => { gfState.sub = subSel.value; gfState.page = 1; gfLoadBrowse(); });
+    const go = async () => {
+      const q = $('#gf-q').value.trim();
+      if (!q) return;
+      const r = await api('/api/guiffrey/find', { q });
+      if (r.rows.length === 1) { gfOpenWork(r.rows[0].number); return; }
+      $('#gf-list').innerHTML = r.rows.length
+        ? `<p class="source-line">${r.rows.length} matching entries:</p>` + r.rows.map(gfRowHtml).join('')
+        : `<div class="notice">No entry matches “${esc(q)}”.</div>`;
+      $('#gf-pager').innerHTML = '';
+      gfBindRows();
+    };
+    $('#gf-go').addEventListener('click', go);
+    $('#gf-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    gfLoadBrowse();
+    done('guiffrey');
+  }
+
+  function gfRowHtml(r) {
+    const bits = [r.medium, r.dimensions].filter(Boolean).join(' · ');
+    const marks = [
+      r.salesCount ? `${r.salesCount} sale${r.salesCount === 1 ? '' : 's'}` : '',
+      r.plateRef ? `plate ${r.plateRef}` : '',
+      r.hasAddenda ? 'addenda correction' : '',
+      r.attributedSection ? 'in Guiffrey’s “attribuées” section' : '',
+    ].filter(Boolean).join(' · ');
+    return `<button class="gf-row" data-gf-n="${esc(String(r.number))}">
+      <span class="gf-no">nº ${esc(String(r.number))}${r.jointRange ? ` <span class="sub">(joint notice ${esc(r.jointRange.join('–'))})</span>` : ''}</span>
+      <span class="gf-title">${esc(r.title || '(untitled)')}</span>
+      <span class="gf-meta">${esc([r.subdivision, bits].filter(Boolean).join(' — '))}${marks ? `<br><span class="sub">${esc(marks)}</span>` : ''}</span>
+    </button>`;
+  }
+
+  function gfBindRows() {
+    document.querySelectorAll('#gf-list .gf-row, #gf-detail .gf-row').forEach((b) =>
+      b.addEventListener('click', () => gfOpenWork(b.dataset.gfN)));
+  }
+
+  async function gfLoadBrowse() {
+    const el = $('#gf-list');
+    if (!el) return;
+    el.innerHTML = spinner('Loading the catalogue…');
+    try {
+      const d = await api('/api/guiffrey/browse', { part: gfState.part || undefined, sub: gfState.sub || undefined, page: gfState.page, pageSize: 25 });
+      el.innerHTML = `<p class="source-line">${d.total.toLocaleString()} entries</p>` + d.rows.map(gfRowHtml).join('');
+      $('#gf-pager').innerHTML = d.pages > 1 ? `
+        <button class="btn btn-sm" id="gf-prev" ${d.page <= 1 ? 'disabled' : ''}>← Earlier entries</button>
+        <span class="sub">Page ${d.page} of ${d.pages}</span>
+        <button class="btn btn-sm" id="gf-next" ${d.page >= d.pages ? 'disabled' : ''}>Later entries →</button>` : '';
+      const pv = $('#gf-prev'); if (pv) pv.addEventListener('click', () => { gfState.page -= 1; gfLoadBrowse(); });
+      const nx = $('#gf-next'); if (nx) nx.addEventListener('click', () => { gfState.page += 1; gfLoadBrowse(); });
+      gfBindRows();
+    } catch (e) {
+      el.innerHTML = `<div class="notice error">The catalogue could not be loaded: ${esc(e.message)}</div>`;
+    }
+  }
+
+  const GF_ROLE = { sitter: 'Sitter', owner: 'Owner / collection', buyer: 'Buyer', seller: 'Seller' };
+  async function gfOpenWork(n) {
+    const el = $('#gf-detail');
+    if (!el) return;
+    el.innerHTML = spinner('Loading Guiffrey nº ' + n + '…');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    let w;
+    try { w = await api('/api/guiffrey/work', { n }); }
+    catch (e) { el.innerHTML = `<div class="notice error">That entry could not be loaded: ${esc(e.message)}</div>`; return; }
+    const fact = (k, val) => val ? `<tr><th style="width:190px">${k}</th><td>${val}</td></tr>` : '';
+    const refs = [];
+    if (w.references) {
+      if ((w.references.clement || []).length) refs.push('Ch. Clément, ' + w.references.clement.join(', '));
+      if ((w.references.goncourt || []).length) refs.push('Catal. Goncourt, ' + w.references.goncourt.join(', '));
+      if ((w.references.marcille || []).length) refs.push('Catal. Eud. Marcille');
+    }
+    el.innerHTML = `<div class="gf-work">
+      <div class="gf-work-head">
+        <div>
+          <div class="meta" style="text-transform:uppercase;letter-spacing:.1em;font-size:11.5px">Guiffrey nº ${esc(String(w.number))} · ${esc(w.part)} — ${esc(w.subdivision)}${w.printedPage ? ` · printed p. ${esc(String(w.printedPage))}` : ''}</div>
+          <h3 style="margin:.25em 0">${esc(w.title || '(untitled)')}</h3>
+          ${w.recordType === 'joint_notice_member' ? `<div class="sub">This number shares a joint notice with nº ${esc(w.jointRange ? w.jointRange.join('–') : '')}; the notice is carried under nº ${esc(String(w.noticeNumber))}.</div>` : ''}
+          ${w.attributedSection ? `<div class="sub">Guiffrey placed this work in his section of projects <i>attribuées à Prud’hon</i>.</div>` : ''}
+        </div>
+        <button class="btn btn-sm" id="gf-close">Close entry</button>
+      </div>
+      ${w.description ? `<p>${esc(w.description)}</p>` : ''}
+      <table class="table">
+        ${fact('Medium (as printed)', esc(w.medium || ''))}
+        ${fact('Dimensions (as printed)', esc(w.dimensions || ''))}
+        ${fact('Collection / location, 1924', esc(w.collection || ''))}
+        ${fact('Plate', esc(w.plateRef || ''))}
+      </table>
+      ${w.provenance && w.provenance.length ? `<h4>Provenance (collections, as printed)</h4><ul class="items">${w.provenance.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${w.exhibitions && w.exhibitions.length ? `<h4>Exhibitions</h4><ul class="items">${w.exhibitions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${w.sales && w.sales.length ? `<h4>Sales recorded by Guiffrey</h4>${w.sales.map((s) => `
+        <div class="gf-sale">
+          ${s.parts.map((p) => `<div>${p.venue || p.date || p.lot || p.price ? esc([p.venue ? 'Vente ' + p.venue : '', p.date, p.lot ? 'nº ' + p.lot : '', p.price, p.buyer ? 'à ' + p.buyer : ''].filter(Boolean).join(', ')) : ''}${(p.matches || []).map((m) => `<div class="gf-match">Atlas sales record — ${link('#/sales', m.atlas_source_label || m.atlas_source)} · ${esc(m.grade)} · ${esc(m.basis)}</div>`).join('')}</div>`).join('')}
+          <div class="sub">As printed: ${esc(s.asPrinted)}</div>
+        </div>`).join('')}` : ''}
+      ${w.engravings && w.engravings.length ? `<h4>Engravings after the work</h4><ul class="items">${w.engravings.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${refs.length ? `<h4>References</h4><p>${esc(refs.join(' · '))}</p>` : ''}
+      ${w.identityLinks && w.identityLinks.length ? `<h4>People in this entry</h4>${w.identityLinks.map((l) => `<div class="gf-idline"><span class="gf-role">${esc(GF_ROLE[l.role] || l.role)}</span> ${esc(l.name_as_printed)} — identified as ${l.resolved && l.resolved.url ? link(l.resolved.url, l.resolved.label) : esc(l.resolved ? l.resolved.label : '')}${l.resolved && l.resolved.dates ? ` (${esc(l.resolved.dates)})` : ''} · ${esc(l.grade)} · ${esc(l.basis)}</div>`).join('')}` : ''}
+      ${w.filetGroup ? `<h4>Grouped works</h4>
+        <div class="gf-group">${w.filetGroup.verified ? 'Set off by Guiffrey’s printed rules as one group' : 'Bounded by Guiffrey’s printed rules in the book (recovered from the page images; not sight-verified)'}: ${w.filetGroup.numbers.map((n) => `<button class="linkish" data-gf-n="${esc(String(n))}">nº ${esc(String(n))}</button>`).join(' · ')}${w.filetGroup.corroborated ? ' <span class="sub">(corroborated by Guiffrey’s printed cross-references)</span>' : ''}</div>` : ''}
+      ${w.groupLinks && w.groupLinks.length ? `<h4>Cross-references, as printed</h4><ul class="items">${w.groupLinks.map((g) => `<li><button class="linkish" data-gf-n="${esc(String(g.target))}">nº ${esc(String(g.target))}</button> ${esc(g.targetTitle || '')} <span class="sub">— ${esc(g.relation || 'cross-reference, as printed')}</span></li>`).join('')}</ul>` : ''}
+      ${w.albumChildren && w.albumChildren.length ? `<h4>Contents of the album, folio by folio (as printed)</h4><table class="table"><tr><th style="width:90px">Folio</th><th>Item</th></tr>${w.albumChildren.map((c) => `<tr><td>${esc(c.folio_as_printed || '')}</td><td>${esc(c.text_as_printed || '')}${c.recovered ? ' <span class="sub">(recovered in the Atlas parse)</span>' : ''}</td></tr>`).join('')}</table>` : ''}
+      ${w.caveats && w.caveats.length ? w.caveats.map((c) => `<p class="gf-caveat">Guiffrey, in the entry as printed (${esc(c.signal)}): “${esc(c.as_printed)}”</p>`).join('') : ''}
+      ${w.addenda && w.addenda.length ? `<div class="gf-addenda"><h4>Addenda et Errata (1924) — printed corrections to this entry</h4><ul class="items">${w.addenda.map((a) => `<li>${esc(typeof a === 'string' ? a : (a.text_as_printed || JSON.stringify(a)))}</li>`).join('')}</ul></div>` : ''}
+      ${w.laterNote ? `<p class="gf-sidenote"><span class="gf-sidenote-lbl">Note — later scholarship</span> ${esc(w.laterNote.text)} ${link(w.laterNote.url, w.laterNote.sourceLabel)}</p>` : ''}
+      <details class="more"><summary>The entry as printed (full text)</summary><div class="notice">${esc(w.noticeText || '')}</div></details>
+    </div>`;
+    $('#gf-close').addEventListener('click', () => { el.innerHTML = ''; });
+    el.querySelectorAll('[data-gf-n]').forEach((b) => b.addEventListener('click', () => gfOpenWork(b.dataset.gfN)));
   }
 
 /* --------------------------------------------------- 8. Lifetime refs */

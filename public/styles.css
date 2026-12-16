@@ -377,3 +377,31 @@ ol.refs li { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .feedback-contact { grid-template-columns: 1fr; }
 }
+
+/* Guiffrey catalogue section (report) */
+.gf-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 14px 0 6px; }
+.gf-controls label { font: 600 12.5px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.gf-controls select, .gf-controls input { font: 14.5px var(--sans); color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); margin-top: 4px; text-transform: none; letter-spacing: normal; }
+.gf-find { display: inline-flex; gap: 8px; align-items: center; }
+.gf-row { display: grid; grid-template-columns: 92px 1fr; gap: 2px 14px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 0 0 8px; cursor: pointer; font: inherit; color: var(--ink); }
+.gf-row:hover { border-color: var(--accent); }
+.gf-no { font: 600 14px var(--sans); color: var(--accent); }
+.gf-title { font: 600 16.5px var(--serif); }
+.gf-meta { grid-column: 2; font-size: 13.5px; color: var(--muted); }
+.gf-work { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); padding: 18px 20px; margin: 14px 0 20px; }
+.gf-work-head { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.gf-work h4 { margin: 18px 0 6px; }
+.gf-sale { border-top: 1px solid var(--line); padding: 8px 0; }
+.gf-match { font-size: 13px; color: var(--ok); margin-top: 3px; }
+.gf-idline { font-size: 14px; padding: 5px 0; border-top: 1px dotted var(--line); }
+.gf-role { display: inline-block; min-width: 118px; font: 600 11.5px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.gf-caveat { font-size: 13.5px; color: var(--muted); font-style: italic; max-width: 680px; }
+.gf-addenda { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; margin-top: 16px; }
+.gf-addenda h4 { margin-top: 4px; }
+/* Later-scholarship side note: quiet subscript register, never a banner or badge. */
+.gf-sidenote { font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 640px; border-left: 2px solid var(--line); padding: 2px 0 2px 10px; margin: 20px 0 4px; }
+.gf-sidenote-lbl { font: 600 10.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); display: block; }
+.gf-sidenote a { color: var(--muted); }
+.gf-exclusion { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 0 0 8px; background: var(--card); }
+.gf-group { font-size: 14.5px; margin: 6px 0; }
+.gf-limits { font-size: 14px; line-height: 1.55; color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 10px 14px; margin: 12px 0 4px; max-width: 780px; }
