@@ -1,0 +1,6208 @@
+{
+ "generated": "2026-12-14",
+ "method": "200-dpi greyscale renders (pdftoppm), binarised <128; filet = solid (>=97% dark) horizontal run 210-290 px wide, 2-6 px thick, in body region, on text pages only (page ink fraction <=0.12 excludes the 29 plate/image leaves); filet y mapped to PDF points via pilot words.json page heights; boundaries placed between pilot anchors (anchors_final.json); a group = maximal run of notices bounded by a filet on both sides within one subdivision. Grades: Verified = both bounding filets sight-checked on rendered pages in this pass; Exploratory = detector output not individually sight-checked.",
+ "groups": [
+  {
+   "numbers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Verified",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 2,
+      "pdf_page": 23,
+      "y_pt": 134.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 9,
+      "pdf_page": 32,
+      "y_pt": 407.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Verified",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 9,
+      "pdf_page": 32,
+      "y_pt": 407.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 12,
+      "pdf_page": 35,
+      "y_pt": 446.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     12,
+     14,
+     15
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 12,
+      "pdf_page": 35,
+      "y_pt": 446.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 15,
+      "pdf_page": 38,
+      "y_pt": 406.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    34,
+    35
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     15,
+     16
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 15,
+      "pdf_page": 38,
+      "y_pt": 406.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 16,
+      "pdf_page": 39,
+      "y_pt": 328.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     16,
+     17
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 16,
+      "pdf_page": 39,
+      "y_pt": 328.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 18,
+      "pdf_page": 41,
+      "y_pt": 113.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     18,
+     19
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 18,
+      "pdf_page": 41,
+      "y_pt": 113.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 19,
+      "pdf_page": 44,
+      "y_pt": 465.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    47,
+    48,
+    49
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     19,
+     20
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 19,
+      "pdf_page": 44,
+      "y_pt": 465.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 20,
+      "pdf_page": 45,
+      "y_pt": 461.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    50
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     20
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 20,
+      "pdf_page": 45,
+      "y_pt": 461.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 21,
+      "pdf_page": 46,
+      "y_pt": 157.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     21,
+     22,
+     23
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 21,
+      "pdf_page": 46,
+      "y_pt": 157.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 23,
+      "pdf_page": 48,
+      "y_pt": 109.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    58,
+    59,
+    60,
+    61
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     23
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 23,
+      "pdf_page": 48,
+      "y_pt": 109.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 23,
+      "pdf_page": 48,
+      "y_pt": 465.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    62,
+    63,
+    64,
+    65,
+    66
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     23,
+     24
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 23,
+      "pdf_page": 48,
+      "y_pt": 465.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 25,
+      "pdf_page": 50,
+      "y_pt": 261.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     25,
+     26,
+     27,
+     28
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 25,
+      "pdf_page": 50,
+      "y_pt": 261.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 29,
+      "pdf_page": 54,
+      "y_pt": 112.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    80,
+    81
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     29
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 29,
+      "pdf_page": 54,
+      "y_pt": 112.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 29,
+      "pdf_page": 54,
+      "y_pt": 331.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     29,
+     30,
+     31,
+     32
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 29,
+      "pdf_page": 54,
+      "y_pt": 331.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 32,
+      "pdf_page": 57,
+      "y_pt": 341.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Verified",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     32,
+     33,
+     34,
+     35,
+     36,
+     38,
+     39
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 32,
+      "pdf_page": 57,
+      "y_pt": 341.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 39,
+      "pdf_page": 66,
+      "y_pt": 391.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true,
+   "note": "Closing boundary is a renvoi pair (Calliope, Voir nº 107); segment may contain two ensembles (Rêve du bonheur; Apollon et les Muses). See REPORT verification #4."
+  },
+  {
+   "numbers": [
+    115,
+    116,
+    117,
+    118
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     39,
+     40
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 39,
+      "pdf_page": 66,
+      "y_pt": 424.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 41,
+      "pdf_page": 68,
+      "y_pt": 172.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    119
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     41
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 41,
+      "pdf_page": 68,
+      "y_pt": 172.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 41,
+      "pdf_page": 68,
+      "y_pt": 416.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    120
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     42
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 41,
+      "pdf_page": 68,
+      "y_pt": 416.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 42,
+      "pdf_page": 69,
+      "y_pt": 408.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    121
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     73
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 42,
+      "pdf_page": 69,
+      "y_pt": 480.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 73,
+      "pdf_page": 70,
+      "y_pt": 281.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    122
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     73
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 73,
+      "pdf_page": 70,
+      "y_pt": 281.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 44,
+      "pdf_page": 71,
+      "y_pt": 128.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     44,
+     45,
+     46,
+     47,
+     48
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 44,
+      "pdf_page": 71,
+      "y_pt": 173.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 48,
+      "pdf_page": 75,
+      "y_pt": 225.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    133
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     48
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 48,
+      "pdf_page": 75,
+      "y_pt": 225.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 48,
+      "pdf_page": 75,
+      "y_pt": 301.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    134
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     48
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 48,
+      "pdf_page": 75,
+      "y_pt": 301.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 48,
+      "pdf_page": 75,
+      "y_pt": 410.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    135,
+    136,
+    137
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     48,
+     49
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 48,
+      "pdf_page": 75,
+      "y_pt": 410.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 49,
+      "pdf_page": 76,
+      "y_pt": 484.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    138
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     50
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 49,
+      "pdf_page": 76,
+      "y_pt": 484.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 50,
+      "pdf_page": 77,
+      "y_pt": 186.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    139,
+    140,
+    141,
+    142,
+    143
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     50,
+     51
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 50,
+      "pdf_page": 77,
+      "y_pt": 186.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 51,
+      "pdf_page": 78,
+      "y_pt": 208.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    144
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     51
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 51,
+      "pdf_page": 78,
+      "y_pt": 208.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 52,
+      "pdf_page": 79,
+      "y_pt": 173.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    145
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     52
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 52,
+      "pdf_page": 79,
+      "y_pt": 173.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 52,
+      "pdf_page": 79,
+      "y_pt": 287.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    146,
+    147,
+    148,
+    149,
+    150,
+    151
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     52,
+     53,
+     54,
+     55
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 52,
+      "pdf_page": 79,
+      "y_pt": 287.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 55,
+      "pdf_page": 84,
+      "y_pt": 230.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    152,
+    153
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     55
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 55,
+      "pdf_page": 84,
+      "y_pt": 230.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 56,
+      "pdf_page": 85,
+      "y_pt": 156.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    154,
+    155,
+    156
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     56
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 56,
+      "pdf_page": 85,
+      "y_pt": 156.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 57,
+      "pdf_page": 86,
+      "y_pt": 291.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    157,
+    158
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     57
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 57,
+      "pdf_page": 86,
+      "y_pt": 291.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 58,
+      "pdf_page": 87,
+      "y_pt": 108.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    159
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     58
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 58,
+      "pdf_page": 87,
+      "y_pt": 108.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 58,
+      "pdf_page": 87,
+      "y_pt": 251.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    160,
+    161
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     58
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 58,
+      "pdf_page": 87,
+      "y_pt": 313.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 58,
+      "pdf_page": 87,
+      "y_pt": 404.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     58,
+     60,
+     61,
+     62,
+     63
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 58,
+      "pdf_page": 87,
+      "y_pt": 404.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 64,
+      "pdf_page": 95,
+      "y_pt": 137.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    176,
+    177,
+    178
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     64
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 64,
+      "pdf_page": 95,
+      "y_pt": 137.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 98,
+      "y_pt": 118.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     66,
+     67,
+     68,
+     69,
+     70,
+     71
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 98,
+      "y_pt": 118.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 71,
+      "pdf_page": 104,
+      "y_pt": 399.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    194,
+    195,
+    196
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     71,
+     72
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 71,
+      "pdf_page": 104,
+      "y_pt": 399.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 72,
+      "pdf_page": 105,
+      "y_pt": 379.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    197,
+    198,
+    199,
+    200,
+    201
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     72,
+     73,
+     74
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 72,
+      "pdf_page": 105,
+      "y_pt": 379.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 74,
+      "pdf_page": 107,
+      "y_pt": 357.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    202,
+    203
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     74,
+     75
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 74,
+      "pdf_page": 107,
+      "y_pt": 357.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 75,
+      "pdf_page": 108,
+      "y_pt": 307.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    204
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     75
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 75,
+      "pdf_page": 108,
+      "y_pt": 307.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 75,
+      "pdf_page": 108,
+      "y_pt": 397.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    205,
+    206
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     75,
+     76
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 75,
+      "pdf_page": 108,
+      "y_pt": 397.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 76,
+      "pdf_page": 109,
+      "y_pt": 159.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 76,
+      "pdf_page": 109,
+      "y_pt": 159.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 82,
+      "pdf_page": 117,
+      "y_pt": 97.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    223,
+    224
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     82
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 82,
+      "pdf_page": 117,
+      "y_pt": 97.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 82,
+      "pdf_page": 117,
+      "y_pt": 434.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    225,
+    226,
+    227,
+    228
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     83
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 83,
+      "pdf_page": 118,
+      "y_pt": 96.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 83,
+      "pdf_page": 118,
+      "y_pt": 332.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    229
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     83
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 83,
+      "pdf_page": 118,
+      "y_pt": 332.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 83,
+      "pdf_page": 118,
+      "y_pt": 473.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    230,
+    231,
+    232,
+    233,
+    234,
+    235
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Mythologie",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     84,
+     85
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 83,
+      "pdf_page": 118,
+      "y_pt": 473.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 85,
+      "pdf_page": 120,
+      "y_pt": 125.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    246,
+    247
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     88,
+     89
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 87,
+      "pdf_page": 122,
+      "y_pt": 491.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 89,
+      "pdf_page": 124,
+      "y_pt": 191.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    248
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     89
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 89,
+      "pdf_page": 124,
+      "y_pt": 191.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 89,
+      "pdf_page": 124,
+      "y_pt": 350.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     89,
+     90,
+     91,
+     92,
+     93
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 89,
+      "pdf_page": 124,
+      "y_pt": 350.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 93,
+      "pdf_page": 130,
+      "y_pt": 484.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    260,
+    261
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     3
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 93,
+      "pdf_page": 130,
+      "y_pt": 484.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 3,
+      "pdf_page": 131,
+      "y_pt": 309.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    262
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     3
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 3,
+      "pdf_page": 131,
+      "y_pt": 309.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 3,
+      "pdf_page": 131,
+      "y_pt": 476.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    263
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     95
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 3,
+      "pdf_page": 131,
+      "y_pt": 476.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 95,
+      "pdf_page": 132,
+      "y_pt": 181.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    264
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     95
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 95,
+      "pdf_page": 132,
+      "y_pt": 181.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 95,
+      "pdf_page": 132,
+      "y_pt": 309.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    265
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire ancienne et fabuleuse",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     95
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 95,
+      "pdf_page": 132,
+      "y_pt": 309.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 95,
+      "pdf_page": 132,
+      "y_pt": 439.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    269
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Ancien Testament",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     97
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 97,
+      "pdf_page": 134,
+      "y_pt": 114.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 97,
+      "pdf_page": 134,
+      "y_pt": 266.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    270,
+    271,
+    272,
+    273,
+    274,
+    275
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Ancien Testament",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     97,
+     98,
+     99
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 97,
+      "pdf_page": 134,
+      "y_pt": 266.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 99,
+      "pdf_page": 136,
+      "y_pt": 154.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    276,
+    277
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Ancien Testament",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     99
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 99,
+      "pdf_page": 136,
+      "y_pt": 154.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 99,
+      "pdf_page": 136,
+      "y_pt": 404.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    278
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Ancien Testament",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     99
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 99,
+      "pdf_page": 136,
+      "y_pt": 404.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 100,
+      "pdf_page": 137,
+      "y_pt": 129.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    279,
+    280,
+    281,
+    282,
+    283
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Ancien Testament",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     100,
+     101
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 100,
+      "pdf_page": 137,
+      "y_pt": 129.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 101,
+      "pdf_page": 138,
+      "y_pt": 388.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Nouveau Testament",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     12,
+     107,
+     108,
+     109,
+     110,
+     111,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 107,
+      "pdf_page": 146,
+      "y_pt": 244.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 120,
+      "pdf_page": 159,
+      "y_pt": 178.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    334
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Nouveau Testament",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     120
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 120,
+      "pdf_page": 159,
+      "y_pt": 178.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 120,
+      "pdf_page": 159,
+      "y_pt": 476.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Allégories sur la Justice",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 131,
+      "pdf_page": 172,
+      "y_pt": 450.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 138,
+      "pdf_page": 179,
+      "y_pt": 225.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    377
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Allégories sur la Justice",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     138
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 138,
+      "pdf_page": 179,
+      "y_pt": 225.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 138,
+      "pdf_page": 179,
+      "y_pt": 410.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    378,
+    379
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     139
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 138,
+      "pdf_page": 179,
+      "y_pt": 410.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 140,
+      "pdf_page": 181,
+      "y_pt": 119.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    380,
+    381,
+    382
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     140
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 140,
+      "pdf_page": 181,
+      "y_pt": 119.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 141,
+      "pdf_page": 182,
+      "y_pt": 201.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    383,
+    384,
+    385
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     141,
+     142
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 141,
+      "pdf_page": 182,
+      "y_pt": 201.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 142,
+      "pdf_page": 183,
+      "y_pt": 214.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    386,
+    387
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     142
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 142,
+      "pdf_page": 183,
+      "y_pt": 214.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 142,
+      "pdf_page": 183,
+      "y_pt": 433.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    388,
+    389,
+    390,
+    391
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     142,
+     144
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 142,
+      "pdf_page": 183,
+      "y_pt": 433.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 144,
+      "pdf_page": 185,
+      "y_pt": 286.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    392
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     144
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 144,
+      "pdf_page": 185,
+      "y_pt": 286.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 145,
+      "pdf_page": 186,
+      "y_pt": 130.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    393
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     145
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 145,
+      "pdf_page": 186,
+      "y_pt": 130.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 145,
+      "pdf_page": 186,
+      "y_pt": 271.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    394
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     145
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 145,
+      "pdf_page": 186,
+      "y_pt": 271.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 145,
+      "pdf_page": 186,
+      "y_pt": 376.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    395,
+    396
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     147
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 187,
+      "y_pt": 428.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 147,
+      "pdf_page": 188,
+      "y_pt": 493.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    397
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     148
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 147,
+      "pdf_page": 188,
+      "y_pt": 493.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 148,
+      "pdf_page": 189,
+      "y_pt": 199.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     148,
+     149,
+     150
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 148,
+      "pdf_page": 189,
+      "y_pt": 239.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 150,
+      "pdf_page": 191,
+      "y_pt": 415.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    405
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     150
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 150,
+      "pdf_page": 191,
+      "y_pt": 415.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 150,
+      "pdf_page": 191,
+      "y_pt": 466.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    406,
+    407
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     150,
+     151
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 150,
+      "pdf_page": 191,
+      "y_pt": 466.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 151,
+      "pdf_page": 192,
+      "y_pt": 299.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    408
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     151
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 151,
+      "pdf_page": 192,
+      "y_pt": 299.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 151,
+      "pdf_page": 192,
+      "y_pt": 362.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    409
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Histoire moderne",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     151
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 151,
+      "pdf_page": 192,
+      "y_pt": 362.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 151,
+      "pdf_page": 192,
+      "y_pt": 491.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    410,
+    411,
+    412,
+    413
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     152,
+     153
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 151,
+      "pdf_page": 192,
+      "y_pt": 491.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 153,
+      "pdf_page": 196,
+      "y_pt": 337.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    414,
+    415,
+    416,
+    417
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     153,
+     154
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 153,
+      "pdf_page": 196,
+      "y_pt": 377.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 155,
+      "pdf_page": 198,
+      "y_pt": 94.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    418,
+    419,
+    420,
+    421,
+    422
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     155,
+     156
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 155,
+      "pdf_page": 198,
+      "y_pt": 94.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 156,
+      "pdf_page": 199,
+      "y_pt": 351.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    423,
+    424
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     156,
+     157
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 156,
+      "pdf_page": 199,
+      "y_pt": 351.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 158,
+      "pdf_page": 201,
+      "y_pt": 100.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     158,
+     159,
+     160,
+     161
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 158,
+      "pdf_page": 201,
+      "y_pt": 100.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 161,
+      "pdf_page": 204,
+      "y_pt": 336.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 161,
+      "pdf_page": 204,
+      "y_pt": 378.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 169,
+      "pdf_page": 218,
+      "y_pt": 147.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false,
+   "note": "Bounding filets are renvoi brackets (Voir nº 409 stubs); titles indicate the Joséphine ensemble is probably 434-450, nº 451 likely the next principal. See REPORT verification #5."
+  },
+  {
+   "numbers": [
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     169,
+     170,
+     171,
+     172,
+     173
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 169,
+      "pdf_page": 218,
+      "y_pt": 191.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 173,
+      "pdf_page": 222,
+      "y_pt": 374.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    463,
+    464,
+    465,
+    466
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     173,
+     174,
+     175
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 173,
+      "pdf_page": 222,
+      "y_pt": 374.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 175,
+      "pdf_page": 224,
+      "y_pt": 478.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 175,
+      "pdf_page": 224,
+      "y_pt": 478.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 186,
+      "pdf_page": 237,
+      "y_pt": 166.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    497,
+    498,
+    499
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     186,
+     187
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 186,
+      "pdf_page": 237,
+      "y_pt": 205.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 187,
+      "pdf_page": 240,
+      "y_pt": 303.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    500,
+    501,
+    502
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     187,
+     188
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 187,
+      "pdf_page": 240,
+      "y_pt": 303.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 188,
+      "pdf_page": 241,
+      "y_pt": 308.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    503
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     188
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 188,
+      "pdf_page": 241,
+      "y_pt": 308.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 188,
+      "pdf_page": 241,
+      "y_pt": 407.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    504,
+    505
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     189
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 188,
+      "pdf_page": 241,
+      "y_pt": 470.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 189,
+      "pdf_page": 242,
+      "y_pt": 292.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    506,
+    507,
+    508,
+    509
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     189,
+     190
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 189,
+      "pdf_page": 242,
+      "y_pt": 292.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 191,
+      "pdf_page": 244,
+      "y_pt": 167.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    510,
+    511,
+    512
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     191
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 191,
+      "pdf_page": 244,
+      "y_pt": 167.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 191,
+      "pdf_page": 244,
+      "y_pt": 483.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    513,
+    514,
+    515
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     192
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 191,
+      "pdf_page": 244,
+      "y_pt": 483.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 192,
+      "pdf_page": 245,
+      "y_pt": 366.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    516,
+    517,
+    518,
+    519,
+    520
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     192,
+     193,
+     194
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 192,
+      "pdf_page": 245,
+      "y_pt": 366.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 195,
+      "pdf_page": 248,
+      "y_pt": 173.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    521
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     195
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 195,
+      "pdf_page": 248,
+      "y_pt": 173.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 195,
+      "pdf_page": 248,
+      "y_pt": 219.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     195,
+     196,
+     197,
+     198,
+     199
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 195,
+      "pdf_page": 248,
+      "y_pt": 219.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 200,
+      "pdf_page": 253,
+      "y_pt": 94.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     200,
+     201,
+     202
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 200,
+      "pdf_page": 253,
+      "y_pt": 171.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 202,
+      "pdf_page": 255,
+      "y_pt": 380.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     202,
+     203,
+     204,
+     205,
+     206,
+     207
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 202,
+      "pdf_page": 255,
+      "y_pt": 380.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 207,
+      "pdf_page": 260,
+      "y_pt": 294.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    556,
+    557,
+    558,
+    559
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     207,
+     208
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 207,
+      "pdf_page": 260,
+      "y_pt": 332.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 209,
+      "pdf_page": 262,
+      "y_pt": 178.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    560,
+    561,
+    562
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     209,
+     210
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 209,
+      "pdf_page": 262,
+      "y_pt": 178.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 210,
+      "pdf_page": 263,
+      "y_pt": 407.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    563,
+    564
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     210,
+     211
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 210,
+      "pdf_page": 263,
+      "y_pt": 407.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 211,
+      "pdf_page": 266,
+      "y_pt": 227.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     211,
+     212,
+     213,
+     214
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 211,
+      "pdf_page": 266,
+      "y_pt": 289.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 215,
+      "pdf_page": 270,
+      "y_pt": 108.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    572,
+    573
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     215
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 215,
+      "pdf_page": 270,
+      "y_pt": 108.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 215,
+      "pdf_page": 270,
+      "y_pt": 318.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    574,
+    575,
+    576,
+    577
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     215,
+     216
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 215,
+      "pdf_page": 270,
+      "y_pt": 318.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 217,
+      "pdf_page": 274,
+      "y_pt": 128.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    578,
+    579
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     217
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 217,
+      "pdf_page": 274,
+      "y_pt": 128.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 218,
+      "pdf_page": 275,
+      "y_pt": 106.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    580
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     218
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 218,
+      "pdf_page": 275,
+      "y_pt": 152.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 218,
+      "pdf_page": 275,
+      "y_pt": 310.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    581,
+    582
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     218,
+     219
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 218,
+      "pdf_page": 275,
+      "y_pt": 351.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 219,
+      "pdf_page": 276,
+      "y_pt": 221.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    583,
+    584
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     219
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 219,
+      "pdf_page": 276,
+      "y_pt": 221.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 219,
+      "pdf_page": 276,
+      "y_pt": 359.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    585,
+    586,
+    587,
+    588
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     219,
+     220,
+     221
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 219,
+      "pdf_page": 276,
+      "y_pt": 359.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 221,
+      "pdf_page": 278,
+      "y_pt": 353.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    589,
+    590,
+    591,
+    592,
+    593
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     221,
+     222,
+     223
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 221,
+      "pdf_page": 278,
+      "y_pt": 353.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 223,
+      "pdf_page": 280,
+      "y_pt": 391.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     223,
+     224,
+     225,
+     226,
+     227
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 223,
+      "pdf_page": 280,
+      "y_pt": 391.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 227,
+      "pdf_page": 284,
+      "y_pt": 322.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    602
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     227
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 227,
+      "pdf_page": 284,
+      "y_pt": 365.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 228,
+      "pdf_page": 285,
+      "y_pt": 106.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     228,
+     229,
+     230,
+     231
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 228,
+      "pdf_page": 285,
+      "y_pt": 106.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 231,
+      "pdf_page": 288,
+      "y_pt": 449.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    611,
+    612,
+    613,
+    614
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     232,
+     233
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 232,
+      "pdf_page": 289,
+      "y_pt": 181.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 233,
+      "pdf_page": 290,
+      "y_pt": 435.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     233,
+     234,
+     235,
+     236,
+     237
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 233,
+      "pdf_page": 290,
+      "y_pt": 435.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 237,
+      "pdf_page": 294,
+      "y_pt": 178.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     237,
+     238,
+     239,
+     240,
+     241,
+     242
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 237,
+      "pdf_page": 294,
+      "y_pt": 178.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 243,
+      "pdf_page": 302,
+      "y_pt": 193.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    637,
+    638,
+    639,
+    640
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     243,
+     244
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 243,
+      "pdf_page": 302,
+      "y_pt": 193.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 245,
+      "pdf_page": 304,
+      "y_pt": 173.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Portraits",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     257,
+     258,
+     259
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 245,
+      "pdf_page": 304,
+      "y_pt": 173.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 259,
+      "pdf_page": 318,
+      "y_pt": 279.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Sujets de genre",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     270,
+     271,
+     272,
+     273
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 270,
+      "pdf_page": 329,
+      "y_pt": 398.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 273,
+      "pdf_page": 332,
+      "y_pt": 316.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    740,
+    741,
+    742
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Sujets de genre",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     273,
+     274
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 273,
+      "pdf_page": 332,
+      "y_pt": 316.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 274,
+      "pdf_page": 333,
+      "y_pt": 401.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Sujets de genre",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 274,
+      "pdf_page": 333,
+      "y_pt": 401.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 280,
+      "pdf_page": 339,
+      "y_pt": 254.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    756,
+    757,
+    758
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Sujets de genre",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     280,
+     281
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 280,
+      "pdf_page": 339,
+      "y_pt": 254.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 281,
+      "pdf_page": 341,
+      "y_pt": 331.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Sujets de genre",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     281,
+     282,
+     283,
+     284,
+     285,
+     286,
+     287,
+     288
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 281,
+      "pdf_page": 341,
+      "y_pt": 331.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 288,
+      "pdf_page": 348,
+      "y_pt": 260.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796
+   ],
+   "part": "Première partie — Tableaux",
+   "subdivision": "Sujets de genre",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     288,
+     289,
+     290,
+     291
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 288,
+      "pdf_page": 348,
+      "y_pt": 292.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 291,
+      "pdf_page": 351,
+      "y_pt": 496.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Verified",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     292,
+     293,
+     300,
+     301,
+     302,
+     303,
+     304
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 292,
+      "pdf_page": 352,
+      "y_pt": 253.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 306,
+      "pdf_page": 367,
+      "y_pt": 118.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     306,
+     307
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 306,
+      "pdf_page": 367,
+      "y_pt": 118.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 307,
+      "pdf_page": 368,
+      "y_pt": 486.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     308,
+     309,
+     310
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 307,
+      "pdf_page": 368,
+      "y_pt": 486.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 310,
+      "pdf_page": 371,
+      "y_pt": 479.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    847,
+    848,
+    849,
+    850,
+    851
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     311,
+     312
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 310,
+      "pdf_page": 371,
+      "y_pt": 479.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 313,
+      "pdf_page": 374,
+      "y_pt": 197.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     313,
+     314,
+     316,
+     317,
+     318
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 313,
+      "pdf_page": 374,
+      "y_pt": 197.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 319,
+      "pdf_page": 380,
+      "y_pt": 204.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    872,
+    873,
+    874
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     319,
+     320
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 319,
+      "pdf_page": 380,
+      "y_pt": 204.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 320,
+      "pdf_page": 381,
+      "y_pt": 409.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    875,
+    876,
+    877,
+    878,
+    879,
+    880
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     320,
+     321,
+     322,
+     323
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 320,
+      "pdf_page": 381,
+      "y_pt": 409.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 323,
+      "pdf_page": 385,
+      "y_pt": 491.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    881,
+    882,
+    883
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     324
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 323,
+      "pdf_page": 385,
+      "y_pt": 491.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 324,
+      "pdf_page": 386,
+      "y_pt": 487.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    884,
+    885,
+    886,
+    887,
+    888
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     325,
+     326
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 324,
+      "pdf_page": 386,
+      "y_pt": 487.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 326,
+      "pdf_page": 388,
+      "y_pt": 224.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    889,
+    890,
+    891
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     326,
+     327
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 326,
+      "pdf_page": 388,
+      "y_pt": 224.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 327,
+      "pdf_page": 389,
+      "y_pt": 355.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    892
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     329
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 327,
+      "pdf_page": 389,
+      "y_pt": 355.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 329,
+      "pdf_page": 391,
+      "y_pt": 170.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    893,
+    894,
+    895,
+    896,
+    897
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     329,
+     330
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 329,
+      "pdf_page": 391,
+      "y_pt": 170.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 330,
+      "pdf_page": 392,
+      "y_pt": 205.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    898
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     330
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 330,
+      "pdf_page": 392,
+      "y_pt": 205.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 330,
+      "pdf_page": 392,
+      "y_pt": 290.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    899,
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes attribuées à Prud'hon",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     334,
+     336,
+     337,
+     338,
+     340,
+     341,
+     342,
+     343,
+     344,
+     345
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 395,
+      "y_pt": 490.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 346,
+      "pdf_page": 409,
+      "y_pt": 125.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    921,
+    922,
+    923,
+    924,
+    925,
+    926
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes attribuées à Prud'hon",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     346,
+     347
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 346,
+      "pdf_page": 409,
+      "y_pt": 125.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 348,
+      "pdf_page": 411,
+      "y_pt": 101.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    927,
+    928,
+    929,
+    930,
+    931
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes attribuées à Prud'hon",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     348,
+     349
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 348,
+      "pdf_page": 411,
+      "y_pt": 101.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 349,
+      "pdf_page": 412,
+      "y_pt": 166.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    932,
+    933
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Décorations peintes attribuées à Prud'hon",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     349,
+     350
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 349,
+      "pdf_page": 412,
+      "y_pt": 413.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 350,
+      "pdf_page": 413,
+      "y_pt": 268.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    934,
+    935
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Maquettes pour les fêtes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     351
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 350,
+      "pdf_page": 413,
+      "y_pt": 268.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 351,
+      "pdf_page": 414,
+      "y_pt": 468.1,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    936,
+    937,
+    938
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Maquettes pour les fêtes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     352,
+     355
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 351,
+      "pdf_page": 414,
+      "y_pt": 468.1,
+      "role": "opening"
+     },
+     {
+      "printed_page": 355,
+      "pdf_page": 419,
+      "y_pt": 380.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    939,
+    940
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Maquettes pour les fêtes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     355,
+     356
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 355,
+      "pdf_page": 419,
+      "y_pt": 380.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 356,
+      "pdf_page": 420,
+      "y_pt": 226.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Maquettes pour les fêtes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     356,
+     357,
+     358,
+     359,
+     360,
+     361,
+     362
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 356,
+      "pdf_page": 420,
+      "y_pt": 226.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 362,
+      "pdf_page": 426,
+      "y_pt": 225.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Maquettes pour les fêtes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     362,
+     363,
+     364
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 362,
+      "pdf_page": 426,
+      "y_pt": 225.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 364,
+      "pdf_page": 428,
+      "y_pt": 232.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    979
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Dessins de meubles",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     364
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 364,
+      "pdf_page": 428,
+      "y_pt": 232.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 364,
+      "pdf_page": 428,
+      "y_pt": 496.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    980
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Dessins de meubles",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     366
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 364,
+      "pdf_page": 428,
+      "y_pt": 496.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 431,
+      "y_pt": 487.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Dessins de meubles",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     367,
+     368,
+     369,
+     370,
+     371,
+     372,
+     373,
+     374
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 431,
+      "y_pt": 487.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 374,
+      "pdf_page": 439,
+      "y_pt": 485.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    1013,
+    1014,
+    1015
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     382
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 446,
+      "y_pt": 254.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 383,
+      "pdf_page": 449,
+      "y_pt": 138.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Verified",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     383,
+     384,
+     385,
+     386,
+     387
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 383,
+      "pdf_page": 449,
+      "y_pt": 138.9,
+      "role": "opening"
+     },
+     {
+      "printed_page": 387,
+      "pdf_page": 454,
+      "y_pt": 357.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1032,
+    1033,
+    1034,
+    1035
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     389,
+     390,
+     391
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 455,
+      "y_pt": 114.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 459,
+      "y_pt": 225.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     393,
+     394,
+     395,
+     396
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 459,
+      "y_pt": 225.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 396,
+      "pdf_page": 463,
+      "y_pt": 307.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    1045,
+    1046,
+    1047
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     396,
+     397
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 396,
+      "pdf_page": 463,
+      "y_pt": 307.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 397,
+      "pdf_page": 464,
+      "y_pt": 386.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1048
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     397
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 397,
+      "pdf_page": 464,
+      "y_pt": 386.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 465,
+      "y_pt": 333.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     399,
+     400,
+     401,
+     402
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 465,
+      "y_pt": 430.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 471,
+      "y_pt": 452.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1058,
+    1059,
+    1060,
+    1061,
+    1062
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     404,
+     405,
+     406
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 471,
+      "y_pt": 452.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 476,
+      "y_pt": 366.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    1063,
+    1064,
+    1065,
+    1066
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     408,
+     409
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 476,
+      "y_pt": 366.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 410,
+      "pdf_page": 479,
+      "y_pt": 108.3,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072,
+    1073,
+    1074
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     410,
+     411,
+     412,
+     413
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 410,
+      "pdf_page": 479,
+      "y_pt": 108.3,
+      "role": "opening"
+     },
+     {
+      "printed_page": 413,
+      "pdf_page": 483,
+      "y_pt": 476.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1075,
+    1076,
+    1077
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     414,
+     415
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 413,
+      "pdf_page": 483,
+      "y_pt": 476.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 415,
+      "pdf_page": 485,
+      "y_pt": 374.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": true
+  },
+  {
+   "numbers": [
+    1078
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Illustrations d'ouvrages",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     415
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 415,
+      "pdf_page": 485,
+      "y_pt": 374.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": null,
+      "pdf_page": 486,
+      "y_pt": 295.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Diplômes, en-têtes de lettres, vignettes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     417,
+     418,
+     419
+    ],
+    "filet_positions": [
+     {
+      "printed_page": null,
+      "pdf_page": 486,
+      "y_pt": 295.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 419,
+      "pdf_page": 489,
+      "y_pt": 480.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1085,
+    1086,
+    1087,
+    1088,
+    1089
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Diplômes, en-têtes de lettres, vignettes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     420,
+     421
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 419,
+      "pdf_page": 489,
+      "y_pt": 480.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 421,
+      "pdf_page": 491,
+      "y_pt": 299.0,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1090,
+    1091
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Adresses, cartes d’invitation, vignettes diverses",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     422
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 421,
+      "pdf_page": 491,
+      "y_pt": 416.0,
+      "role": "opening"
+     },
+     {
+      "printed_page": 423,
+      "pdf_page": 493,
+      "y_pt": 160.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1092
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Adresses, cartes d’invitation, vignettes diverses",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     423
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 423,
+      "pdf_page": 493,
+      "y_pt": 160.8,
+      "role": "opening"
+     },
+     {
+      "printed_page": 423,
+      "pdf_page": 493,
+      "y_pt": 424.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1093,
+    1094,
+    1095
+   ],
+   "part": "Deuxième partie — Décorations",
+   "subdivision": "Adresses, cartes d’invitation, vignettes diverses",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     423,
+     424
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 423,
+      "pdf_page": 493,
+      "y_pt": 424.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 426,
+      "pdf_page": 496,
+      "y_pt": 210.2,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106
+   ],
+   "part": "Troisième partie — Études et albums",
+   "subdivision": "Études d'après l'antique, les maîtres, nature",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     426,
+     427,
+     428
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 426,
+      "pdf_page": 496,
+      "y_pt": 210.2,
+      "role": "opening"
+     },
+     {
+      "printed_page": 428,
+      "pdf_page": 498,
+      "y_pt": 327.9,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1107,
+    1108,
+    1109,
+    1110
+   ],
+   "part": "Troisième partie — Études et albums",
+   "subdivision": "Études d'après l'antique, les maîtres, nature",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     428,
+     429
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 428,
+      "pdf_page": 498,
+      "y_pt": 386.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 429,
+      "pdf_page": 499,
+      "y_pt": 378.6,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1111
+   ],
+   "part": "Troisième partie — Études et albums",
+   "subdivision": "Études d'après l'antique, les maîtres, nature",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     429
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 429,
+      "pdf_page": 499,
+      "y_pt": 378.6,
+      "role": "opening"
+     },
+     {
+      "printed_page": 429,
+      "pdf_page": 499,
+      "y_pt": 469.7,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1112,
+    1113
+   ],
+   "part": "Troisième partie — Études et albums",
+   "subdivision": "Études de femmes",
+   "grade": "Exploratory",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     430
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 429,
+      "pdf_page": 499,
+      "y_pt": 469.7,
+      "role": "opening"
+     },
+     {
+      "printed_page": 430,
+      "pdf_page": 500,
+      "y_pt": 322.5,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120,
+    1121,
+    1122
+   ],
+   "part": "Troisième partie — Études et albums",
+   "subdivision": "Études de femmes",
+   "grade": "Verified",
+   "kind": "group",
+   "evidence": {
+    "pages": [
+     430,
+     431,
+     432
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 430,
+      "pdf_page": 500,
+      "y_pt": 322.5,
+      "role": "opening"
+     },
+     {
+      "printed_page": 432,
+      "pdf_page": 502,
+      "y_pt": 398.4,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  },
+  {
+   "numbers": [
+    1123
+   ],
+   "part": "Troisième partie — Études et albums",
+   "subdivision": "Études de femmes",
+   "grade": "Exploratory",
+   "kind": "isolated_notice",
+   "evidence": {
+    "pages": [
+     432
+    ],
+    "filet_positions": [
+     {
+      "printed_page": 432,
+      "pdf_page": 502,
+      "y_pt": 398.4,
+      "role": "opening"
+     },
+     {
+      "printed_page": 432,
+      "pdf_page": 502,
+      "y_pt": 479.8,
+      "role": "closing"
+     }
+    ]
+   },
+   "corroborated_by_printed_refs": false
+  }
+ ],
+ "stats": {
+  "filets_detected": 212,
+  "boundary_gaps": 181,
+  "double_filet_gaps_renvoi_brackets": 27,
+  "triple_filet_gaps_suspect": 2,
+  "segments_total": 182,
+  "bounded_groups": 131,
+  "bounded_singletons": 43,
+  "groups_corroborated_by_printed_refs": 24,
+  "groups_without_printed_ref_corroboration": 150,
+  "printed_refs_total": 277,
+  "printed_refs_inside_a_filet_group": 61,
+  "printed_refs_outside_any_filet_group": 216,
+  "printed_refs_by_relation": {
+   "same composition as the preceding drawing (as printed)": 16,
+   "under nº": 144,
+   "see (Voir)": 99,
+   "of nº": 17,
+   "same composition as": 1
+  },
+  "printed_refs_outside_by_relation": {
+   "under nº": 144,
+   "of nº": 17,
+   "see (Voir)": 55
+  },
+  "entries_in_filet_free_stretches": 289
+ }
+}
