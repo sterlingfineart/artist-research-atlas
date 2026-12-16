@@ -12,6 +12,7 @@ const ai = require('./lib/ai');
 const mail = require('./lib/mail');
 const sales = require('./lib/sales');
 const works = require('./lib/works');
+const guiffrey = require('./lib/guiffrey');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const PUBLIC = path.join(__dirname, 'public');
@@ -105,6 +106,27 @@ const routes = {
   '/api/report/market': async (u) => report.market(need(params(u))),
   '/api/report/collections': async (u) => report.collections(need(params(u))),
   '/api/report/catalogue': async (u) => report.catalogue(need(params(u))),
+  /* Guiffrey / Prud'hon catalogue-raisonné spine (lib/guiffrey.js).
+   * The summary hangs off the report like the other sections; the
+   * browse and work endpoints are paginated / single-record, on the
+   * same protected terms as the sales layer — no bulk route exists. */
+  '/api/report/guiffrey': async (u) => {
+    const p = params(u);
+    if (!guiffrey.isPrudhon(p)) return { present: false };
+    return guiffrey.summary();
+  },
+  '/api/guiffrey/browse': async (u) => guiffrey.browse({
+    part: u.searchParams.get('part') || null,
+    sub: u.searchParams.get('sub') || null,
+    page: u.searchParams.get('page'),
+    pageSize: u.searchParams.get('pageSize'),
+  }),
+  '/api/guiffrey/find': async (u) => guiffrey.find(u.searchParams.get('q') || ''),
+  '/api/guiffrey/work': async (u) => {
+    const w = guiffrey.work(u.searchParams.get('n') || '');
+    if (!w) throw Object.assign(new Error('No such Guiffrey number'), { status: 404 });
+    return w;
+  },
   '/api/report/lifetime': async (u) => report.lifetime(need(params(u))),
   '/api/report/synthesis': async (u) => ai.synthesize(params(u)),
   /* Historic Art Sales — the protected serving layer (lib/sales.js).
