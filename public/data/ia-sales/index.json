@@ -528,6 +528,78 @@
   "title_page_thumb": "/images/ia-sales/1760-brussels-fraula-thumb.jpg"
  },
  {
+  "id": "1763-brussels-huwaerts",
+  "title": "Catalogue d'un beau cabinet de tableaux, peints par des célèbres maîtres Flamands & Hollandois, délaissés par feu Mademoiselle la Veuve Huwaerts",
+  "subtitle": "Dont la vente se fera le 14. du mois de Juin 1763. en sa maison mortuaire au plus offrant & dernier encherisseur, en argent de change, à 9. heures du matin, & à 2. heures après-midi, à Bruxelles",
+  "venue": "The deceased's house (maison mortuaire), Brussels",
+  "dates": "14 June 1763",
+  "year": 1763,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Mademoiselle la Veuve Huwaerts (1763)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 79,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 79
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863635) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the whole catalogue: 79 entries covering the printed numbers 1–80 under the single heading 'Catalogue de beaux Tableaux' — numbers 32 and 33 are printed together over a single entry (a pair of portraits by Pourbus), filed here as lot 32, so there is no separate lot 33. Lots 64–78 are each printed simply 'Idem.' and stand as printed. No dimensions and no prices are printed for any lot, and this copy carries no manuscript annotations. The title page names the owner as 'Mademoiselle la Veuve Huwaerts' (the late Mademoiselle the Widow Huwaerts) and gives no weekday; 14 June 1763 was a Tuesday (Gregorian calendar, in use in the Austrian Netherlands). No collector note is offered: the widow is named only by her late husband's surname, with no Christian name or dates, and no source identifies her beyond the name as printed.",
+  "ia_identifier": "b1863635",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1763-brussels-huwaerts.jpg",
+  "title_page_thumb": "/images/ia-sales/1763-brussels-huwaerts-thumb.jpg"
+ },
+ {
+  "id": "1764-brussels-grimberchs",
+  "title": "Catalogue d'une collection de beaux tableaux délaissés par feu Mr. Nicolas Grimberchs, Conseiller Receveur général des Domaines de Sa Majesté Imperiale Royale Apostolique, & Garde de la Monnoie à Bruxelles",
+  "subtitle": "Dont la vente se fera dans la maison mortuaire, à la Monnoie, Mercredi le 29. Février 1764, à Bruxelles",
+  "venue": "The deceased's house (maison mortuaire) at the Mint (la Monnoie), Brussels",
+  "dates": "Wednesday, 29 February 1764",
+  "year": 1764,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Nicolas Grimberchs (1764)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 80,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 80
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1845742) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the paintings only: 80 records over the printed numbers 1–80 of the 'Catalogue de beaux Tableaux'. Two numbering anomalies stand as printed: lot 14 is a bare printed number with no description at all, and lot 55 is printed twice (a pair of flower pieces by Bigé, then a pair of portraits), so no lot 56 exists. The books section printed at the end of the catalogue ('Livres', in folio, quarto and octavo, printed pp. 14–16) is not recorded here, nor is the unnumbered closing note announcing further pictures to be sold with the furniture. Dimensions are printed for most lots; no prices are printed and this copy carries no manuscript annotations. Dates as printed; Brussels then used the Gregorian calendar, and the printed weekday (Mercredi) agrees with 29 February 1764. No collector note is offered: Nicolas Grimberchs is identified only by his name and offices as printed, and no source identifies him beyond them.",
+  "ia_identifier": "b1845742",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1764-brussels-grimberchs.jpg",
+  "title_page_thumb": "/images/ia-sales/1764-brussels-grimberchs-thumb.jpg"
+ },
+ {
+  "id": "1764-brussels-jaupain",
+  "title": "Catalogue d'une collection de beaux tableaux délaissés par feu Mr. Jaupain, en son vivant Conseiller & Maître de la Chambre des Comptes de Sa Majesté I. & C.",
+  "subtitle": "Que l'on vendra publiquement à la maison mortuaire de feue Madame Jaupain, au grand Réfuge de la Cambre, ruë des Curés près de l'Eglise de la Chapelle, le Lundi 9. Avril 1764. en argent de change, à Bruxelles",
+  "venue": "The maison mortuaire of the late Madame Jaupain, at the Grand Réfuge de la Cambre, rue des Curés, Brussels",
+  "dates": "Monday, 9 April 1764",
+  "year": 1764,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Mr Jaupain (1764)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 80,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 80
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863449) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the whole catalogue: 80 lots under the single heading 'Catalogue de beaux Tableaux', with dimensions printed for all but eight lots. One printed misprint stands as printed: the moonlight piece between lots 59 and 61 is numbered '50.' — a second lot 50 — where 60 is meant, so the file carries two records numbered 50 and none numbered 60. No prices are printed and this copy carries no manuscript annotations. Dates as printed; Brussels then used the Gregorian calendar, and the printed weekday (Lundi) agrees with 9 April 1764. No collector note is offered: Mr Jaupain is identified only by his surname and office as printed, with no Christian name or dates, and no source identifies him beyond them; his widow is likewise named only as 'feue Madame Jaupain'.",
+  "ia_identifier": "b1863449",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1764-brussels-jaupain.jpg",
+  "title_page_thumb": "/images/ia-sales/1764-brussels-jaupain-thumb.jpg"
+ },
+ {
   "id": "1766-london-prestage-montgomerie",
   "title": "A Catalogue of the Neat, Genuine and Curious Collection of Italian, Dutch and Flemish Pictures of George Montgomerie, Esq.",
   "subtitle": "Sold at his late dwelling house in Hanover Square; the plate and medals followed on the second day",
