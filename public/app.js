@@ -77,6 +77,7 @@
     if (path === '/game') return viewGame(p);
     if (path === '/feedback') return viewFeedback();
     if (path === '/restitution') return viewRestitution();
+    if (path.startsWith('/thieme-becker/')) return viewThiemeEntry(p, path);
     if (path === '/artist' && (p.wd || p.ulan || p.att)) return viewReport(p);
     if (path === '/about') return viewAbout();
     if (path === '/terms') return viewTerms();
@@ -137,8 +138,9 @@
     }
     const cands = data.candidates || [];
     const attested = data.attested || [];
+    const thieme = data.thiemeBecker || [];
     const out = $('#results');
-    if (!cands.length && !attested.length) {
+    if (!cands.length && !attested.length && !thieme.length) {
       out.innerHTML = `${errs(data.errors)}<div class="notice">No painters, sculptors, draftsmen or engravers matching “${esc(q)}” were found. Try another spelling, the surname alone, or an inverted form (e.g. “Gogh, Vincent van”).</div>`;
       return;
     }
@@ -162,13 +164,20 @@
           <div class="filters">${ROLE_FILTERS.map(([k, l]) => `<button class="chip ${k === filter ? 'active' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
         </div>${errs(data.errors)}
         ${shown.map(cardHtml).join('') || '<div class="notice">No candidates in this category.</div>'}` : errs(data.errors)}
-        ${attBlock}`;
+        ${attBlock}
+        ${tbBlock}`;
       out.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => ((filter = b.dataset.f), render())));
       out.querySelectorAll('[data-pick]').forEach((b) =>
         b.addEventListener('click', () => {
           const c = cands[+b.dataset.pick];
           sessionStorage.setItem('cand:' + (c.wikidata || c.ulan), JSON.stringify(c));
           location.hash = `#/artist?${c.wikidata ? 'wd=' + c.wikidata : ''}${c.ulan ? (c.wikidata ? '&' : '') + 'ulan=' + c.ulan : ''}`;
+        })
+      );
+      out.querySelectorAll('[data-tb-pick]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const c = thieme[+b.dataset.tbPick];
+          location.hash = '#/thieme-becker/' + c.id;
         })
       );
       out.querySelectorAll('[data-att-pick]').forEach((b) =>
@@ -178,6 +187,27 @@
           location.hash = `#/artist?att=${c.id}`;
         })
       );
+    };
+    /* Thieme-Becker entries (their own labelled group): the printed
+     * lexicon layer, vols 1–24. An entry may or may not yet be linked
+     * to an Atlas identity; the card states which, plainly. */
+    const tbBlock = thieme.length ? `
+      <div class="results-head" style="margin-top:26px">
+        <div><h2>In Thieme-Becker (1907–1930)</h2><div class="meta">${plural(thieme.length, 'entry')} under this name in vols 1–24 of the lexicon, as printed. An entry linked to an Atlas identity says so, with its grade; the rest stand as printed, not yet linked.</div></div>
+      </div>
+      ${thieme.map(thiemeCardHtml).join('')}` : '';
+    const thiemeCardHtml = (c) => {
+      const i = thieme.indexOf(c);
+      return `<article class="cand">
+        <div class="thumb">${esc((c.headword || '?')[0])}</div>
+        <div>
+          <h3>${esc(c.headword)}</h3>
+          <div class="meta">${esc(c.citation)}</div>
+          <div class="meta">${c.linked ? `Linked to the Atlas identity ${esc(c.identityName)} · ${esc(c.grade)}` : 'Not yet linked to an Atlas identity — the entry stands as printed.'}</div>
+        </div>
+        <div class="cand-actions">
+          <button class="btn btn-primary" data-tb-pick="${i}">Read the entry →</button>
+        </div></article>`;
     };
     const attestedCardHtml = (c) => {
       const i = attested.indexOf(c);
@@ -2359,6 +2389,7 @@
     ['collections', 'Works & collections'],
     ['catalogue', 'Catalogue raisonné'],
     ['guiffrey', 'Guiffrey catalogue (1924)'],
+    ['thieme-becker', 'Thieme-Becker (1907–1930)'],
     ['references', 'References'],
   ];
   const REF_CATS = [
@@ -3401,6 +3432,7 @@
       collections: api('/api/report/collections', common).then((d) => renderCollections(state, d)),
       catalogue: api('/api/report/catalogue', common).then((d) => renderCatalogue(state, d)),
       guiffrey: api('/api/report/guiffrey', common).then((d) => renderGuiffrey(state, d)),
+      'thieme-becker': api('/api/report/thieme-becker', common).then((d) => renderThiemeBecker(state, d)),
       lifetime: api('/api/report/lifetime', { ...common, variants: variants.slice(0, 8).join('|') }).then((d) => renderLifetime(state, d)),
     };
     for (const [k, pr] of Object.entries(jobs))
@@ -4122,6 +4154,84 @@
     </div>`;
     $('#gf-close').addEventListener('click', () => { el.innerHTML = ''; });
     el.querySelectorAll('[data-gf-n]').forEach((b) => b.addEventListener('click', () => gfOpenWork(b.dataset.gfN)));
+  }
+
+  /* ---------------- Thieme-Becker (printed source layer, 1907–1930) --
+   * Vols 1–24 of the lexicon, public domain, incorporated as printed
+   * records in their own right. The section appears only where the
+   * Atlas identity layer carries the link between this artist and a
+   * printed entry; the link's grade and basis sit on the entry, never
+   * as a badge. Entries the evidence cannot tie to one identity stay
+   * unlinked and are reachable through search, standing as printed. */
+  function dropThiemeSection() {
+    document.querySelector('.toc a[data-toc="thieme-becker"]')?.remove();
+    document.getElementById('sec-thieme-becker')?.remove();
+    let n = 0;
+    document.querySelectorAll('.toc a[data-toc]').forEach((a) => {
+      const span = a.querySelector('span');
+      if (!span || span.textContent.includes('★')) return;
+      n += 1;
+      span.textContent = span.textContent.replace(/^\d+\.\s*/, `${n}. `);
+    });
+    let m = 0;
+    document.querySelectorAll('section.rs h2 .num').forEach((el) => {
+      if (el.textContent.trim() === '★') return;
+      m += 1;
+      el.textContent = String(m);
+    });
+  }
+
+  function renderThiemeBecker(state, d) {
+    if (!d.present) { dropThiemeSection(); return; }
+    state.data.thiemeBecker = d;
+    $('#sm-thieme-becker').textContent = `${plural(d.entries.length, 'entry')} · vols 1–24`;
+    $('#body-thieme-becker').innerHTML = `
+      <p class="source-line">The Atlas holds the first twenty-four volumes of <b>Thieme-Becker, <i>Allgemeines Lexikon der bildenden Künstler von der Antike bis zur Gegenwart</i></b> (Leipzig, 1907–1930) as printed records in their own right — these volumes are in the public domain. ${esc(d.identity.name)} stands in the lexicon under ${d.entries.length === 1 ? 'this headword' : 'these headwords'}:</p>
+      ${d.entries.map((r) => `
+      <button class="gf-row tb-row" data-tb-entry="${esc(r.id)}">
+        <span class="gf-no">vol. ${esc(String(r.volume))} (${esc(String(r.year))})${r.pageFrom ? `<br><span class="sub">pp. ${esc(String(r.pageFrom))}${r.pageTo && r.pageTo !== r.pageFrom ? `–${esc(String(r.pageTo))}` : ''}</span>` : ''}</span>
+        <span class="gf-title">${esc(r.headword)}</span>
+        <span class="gf-meta">Linked to this artist · ${esc(r.grade)} · ${esc(r.basis)}</span>
+      </button>`).join('')}
+      <div id="tb-detail"></div>
+      <p class="gf-limits">What this layer is, and what it is not. It covers vols 1–24 (Aa–Möhl) only: ${d.totalEntries.toLocaleString()} entries as printed between 1907 and 1930, of which ${d.linkedEntries.toLocaleString()} are so far linked to Atlas identities — each link shown on its entry with its grade (Certified, Possible) and its basis. The lexicon continues to vol. 37 (1950); those volumes are still in copyright and are not included. ${esc(d.notes.capture)}</p>
+      <details class="more"><summary>About this source</summary>
+      <div class="notice">${esc(d.notes.dating)} ${esc(d.notes.ocr)} ${esc(d.notes.years)} Entries are served one at a time, as elsewhere in the Atlas.</div></details>`;
+    document.querySelectorAll('#body-thieme-becker [data-tb-entry]').forEach((b) =>
+      b.addEventListener('click', () => tbOpenEntry(b.dataset.tbEntry, '#tb-detail')));
+    done('thieme-becker');
+  }
+
+  async function tbOpenEntry(id, targetSel) {
+    const el = document.querySelector(targetSel);
+    if (!el) return;
+    el.innerHTML = spinner('Loading the entry…');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    let w;
+    try { w = await api('/api/thieme-becker/entry', { id }); }
+    catch (e) { el.innerHTML = `<div class="notice error">That entry could not be loaded: ${esc(e.message)}</div>`; return; }
+    el.innerHTML = `<div class="gf-work">
+      <div class="gf-work-head">
+        <div>
+          <div class="meta" style="text-transform:uppercase;letter-spacing:.1em;font-size:11.5px">${esc(w.citation)}</div>
+          <h3 style="margin:.25em 0">${esc(w.headword)}</h3>
+        </div>
+        <button class="btn btn-sm" data-tb-close>Close entry</button>
+      </div>
+      <div class="tb-text">${w.text.split(/\n\n+/).map((para) => `<p>${esc(para)}</p>`).join('')}</div>
+      ${w.link ? `<div class="gf-idline"><span class="gf-role">Atlas identity</span> ${esc(w.link.name)}${w.link.by || w.link.dy ? ` (${esc(w.link.by || '?')}–${esc(w.link.dy || '?')})` : ''} · ${esc(w.link.grade)} · ${esc(w.link.basis)}</div>` : `<div class="gf-idline"><span class="gf-role">Atlas identity</span> Not yet linked — the entry stands as printed.</div>`}
+      <p class="gf-sidenote"><span class="gf-sidenote-lbl">Note — the text</span> ${esc(w.notes.ocr)} ${esc(w.notes.dating)}</p>
+    </div>`;
+    el.querySelector('[data-tb-close]').addEventListener('click', () => { el.innerHTML = ''; });
+  }
+
+  /* The standalone entry view (reached from search results). */
+  async function viewThiemeEntry(p, path) {
+    const id = decodeURIComponent(path.split('/')[2] || '');
+    app.innerHTML = `<p class="meta" style="margin-bottom:6px"><a href="#/search">← Search</a></p><div id="tb-entry-main">${spinner('Loading the entry…')}</div>`;
+    await tbOpenEntry(id, '#tb-entry-main');
+    const close = document.querySelector('#tb-entry-main [data-tb-close]');
+    if (close) close.remove();
   }
 
 /* --------------------------------------------------- 8. Lifetime refs */

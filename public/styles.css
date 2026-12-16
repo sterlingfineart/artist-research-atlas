@@ -405,3 +405,9 @@ ol.refs li { overflow-wrap: anywhere; }
 .gf-exclusion { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 0 0 8px; background: var(--card); }
 .gf-group { font-size: 14.5px; margin: 6px 0; }
 .gf-limits { font-size: 14px; line-height: 1.55; color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 10px 14px; margin: 12px 0 4px; max-width: 780px; }
+/* Thieme-Becker printed source layer: rows reuse the .gf-row frame
+   with a wider first column for the volume / page span; entry text is
+   set as quiet reading matter. */
+.tb-row { grid-template-columns: 150px 1fr; }
+.tb-text { max-width: 760px; }
+.tb-text p { margin: 0 0 .7em; line-height: 1.55; }
