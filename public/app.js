@@ -2099,6 +2099,7 @@
     "Salmagundi Club — Annual Members' Exhibitions · New York": 'The club’s combined annual members’ exhibitions — oil, watercolor, pastel and sculpture in a single catalogue.',
     'Salmagundi Club — Pastel Exhibitions · New York': 'The club’s pastel exhibitions.',
     'Salmagundi Club — Special Exhibitions · New York': 'One-off and special exhibitions at the club — memorial, anniversary and guest shows.',
+    'Société des Artistes Méridionaux — Annual Exhibitions · Toulouse': 'The society’s annual exhibitions at Toulouse — painting, sculpture, engraving, drawing and decorative art by the artists of the French Midi, the works priced in francs in the catalogues.',
   };
   function renderExhList(idx) {
     const el = $('#exh-list');
