@@ -192,6 +192,30 @@
   "title_page_thumb": "/images/ia-sales/1726-london-lincolns-inn-bridges-thumb.jpg"
  },
  {
+  "id": "1726-london-green-door-gautier-remainder",
+  "title": "A Catalogue of a very curious Collection of Valuable Pictures, by the most eminent Italian, French, and other Masters, and likewise all the Remainder and most Valuable Part of that fine Collection of Paintings, Drawings, and Prints of Mr. Solomon Gautier, lately deceas'd",
+  "subtitle": "Which will be sold by auction, at the Green-Door in the Little-Piazza, Covent-Garden, on Tuesday, the 18th of this Instant January. The Pictures to begin exactly at Eleven a Clock; the Prints and Drawings the 12 following Nights, at Five in the Evening",
+  "venue": "The Green-Door, Little-Piazza, Covent-Garden, London",
+  "dates": "Tuesday, 18 January 1725-6 (pictures; the prints and drawings followed on twelve nights)",
+  "year": 1726,
+  "organiser": "an unnamed auctioneer",
+  "label": "London — Solomon Gautier (1726)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 98,
+  "sections": [
+   {
+    "name": "Tuesday, 18 January — Pictures",
+    "works": 98
+   }
+  ],
+  "source": "Original printed sale catalogue (Frick Art Reference Library copy), digitised by the Internet Archive (item frick-31072002164319) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the Pictures of the first sale session only: 98 lots under the heading 'Tuesday the 18th, at Eleven a Clock' (printed pp. 2–4), ending where the 'Prints.' heading begins at the foot of printed p. 4. The prints and drawings of the twelve following nights stand unparsed. No year is printed: 18 January fell on a Tuesday in Old Style (Julian) 1726 and in no adjacent year, and Gautier is 'lately deceas'd' after his lifetime sale of February 1724-5 (released here on 2026-12-14), so the sale is dated 18 January 1725-6. No prices or dimensions are printed, and this copy carries no manuscript prices. No collector note is offered: Solomon Gautier cannot be identified beyond the name printed in his own sale catalogues.",
+  "ia_identifier": "frick-31072002164319",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1726-london-green-door-gautier-remainder.jpg",
+  "title_page_thumb": "/images/ia-sales/1726-london-green-door-gautier-remainder-thumb.jpg"
+ },
+ {
   "id": "1733-london-cock-cotton",
   "title": "A Catalogue of the Fine Collection of Pictures, belonging to Sir Robert Cotton, of Hatley St. George",
   "subtitle": "By order of the High Court of Chancery; consisting of those celebrated cartoons of the Triumphs of Julius Caesar, by Andrea Mantegna; also several valuable jewels, antique seals, gold medals, and other curiosities, with a side-board of plate, and his library",
@@ -364,6 +388,34 @@
   "title_page_thumb": "/images/ia-sales/1747-london-cock-chandos-thumb.jpg"
  },
  {
+  "id": "1747-london-cock-chandos-days-2-3",
+  "title": "A Catalogue of the Genuine Collection of Pictures of His Grace James Duke of Chandos, lately deceas'd (Days 2 and 3)",
+  "subtitle": "Consisting of great variety of valuable pictures, by the most celebrated Italian, French and Flemish Masters. Which will be sold by auction, by Mr. Cock, at his house in the Great-Piazza, Covent-Garden, on Wednesday May 6, 1747, and the two following days",
+  "venue": "Mr. Cock's house in the Great-Piazza, Covent-Garden, London",
+  "dates": "Thursday, 7 May and Friday, 8 May 1747 (Days 2 and 3 of the sale begun Wednesday, 6 May)",
+  "year": 1747,
+  "organiser": "Mr. Cock",
+  "label": "London — James Duke of Chandos (1747)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 116,
+  "sections": [
+   {
+    "name": "Second Day's Sale",
+    "works": 60
+   },
+   {
+    "name": "Third Day's Sale",
+    "works": 56
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-the-genui_cock-mr-christopher_1747) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release completes the catalogue whose first day was released on 2026-12-14: 116 lots in two sections — Second Day's Sale (Thursday, 7 May, lots 61–120) and Third Day's Sale (Friday, 8 May, lots 121–176) — the numbering being continuous across the sale's three days. The four lots of marble statues sold on each day and the Duke's late dwelling-house in Cavendish-Square, sold in six lots on the last day, are not part of the numbered picture list and are not recorded. Attributions are the printed margin names, one set on the line of its lot; lots with no name on their own line have no artist. No prices or dimensions are printed, and this copy carries no manuscript annotations against Days 2–3. Dates as printed; England then used the Julian calendar (Old Style), and the printed weekdays agree with 7 and 8 May 1747. The collector note is the same sourced note carried on the Day 1 entry for this catalogue.",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-the-genui_cock-mr-christopher_1747",
+  "collector_note": "James Brydges, 1st Duke of Chandos (1673–1744), amassed a great fortune as Paymaster-General of the forces abroad during the War of the Spanish Succession and was created Duke of Chandos in 1719. He built the palace of Cannons near Edgware in Middlesex as a showcase for his wealth and his collection of pictures, keeping a private orchestra and choir there; George Frideric Handel was his resident composer in 1717–18 and composed the Chandos Anthems and Esther at Cannons. Chandos died in straitened circumstances on 9 August 1744; his pictures were sold by Mr. Cock in May 1747, and Cannons was demolished the same year.",
+  "title_page": "/images/ia-sales/1747-london-cock-chandos-days-2-3.jpg",
+  "title_page_thumb": "/images/ia-sales/1747-london-cock-chandos-days-2-3-thumb.jpg"
+ },
+ {
   "id": "1749-paris-gersaint-grande-collection",
   "title": "Catalogue d'une grande collection de tableaux des meilleurs maistres, d'Italie, de Flandres, & de France",
   "subtitle": "Qui doivent être vendus dans les salles du Grand Couvent des Révérends Pères Augustins, au plus offrant & dernier enchérisseur, le mercredi 26 mars 1749, de relevée, & jours suivans, sans interruption, par E. F. Gersaint",
@@ -526,6 +578,30 @@
   "collector_note": null,
   "title_page": "/images/ia-sales/1760-brussels-fraula.jpg",
   "title_page_thumb": "/images/ia-sales/1760-brussels-fraula-thumb.jpg"
+ },
+ {
+  "id": "1760-brussels-vleminckx-estampes",
+  "title": "Catalogue d'une partie d'estampes de Rubbens, Van Dyck et autres des plus fameux maîtres",
+  "subtitle": "Qui se vendront en argent de change, le Lundi 5 May 1760, à neuf heures du matin à la Maison du S. Esprit près de l'Eglise de SS. Michel & Gudule, à Bruxelles. Sous la direction de H. Vleminckx",
+  "venue": "Maison du S. Esprit, near the church of SS. Michel & Gudule, Brussels",
+  "dates": "Monday, 5 May 1760",
+  "year": 1760,
+  "organiser": "H. Vleminckx (director and printer)",
+  "label": "Brussels — Estampes de Rubbens, Van Dyck et autres (no owner named) (1760)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 80,
+  "sections": [
+   {
+    "name": "Estampes",
+    "works": 80
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863536) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the whole catalogue: 80 records under the single heading 'Catalogue d'estampes de differens maîtres' — printed numbers 1–76 (seven lots carry unnumbered sub-lines, further groups sold under the same number, folded into the lot's title), closing with four unnumbered bound volumes filed here as lots 77–80 in printed order. The music announced in the title page's Nota (to be sold after the prints) is not catalogued lot by lot and is not recorded. No dimensions and no prices are printed for any lot, and this copy carries no manuscript annotations. On printed p. 7 this copy's left edge is trimmed, cutting the tens digit of lots 55–69; the sequence is continuous between lots 54 and 70 and the numbers are certain. Dates as printed; Brussels then used the Gregorian calendar, and the printed weekday (Lundi) agrees with 5 May 1760. No collector note is offered: no owner is named — the catalogue offers a part of prints under the direction of H. Vleminckx, the Brussels printer-bookseller who printed it, and no consignor is identified.",
+  "ia_identifier": "b1863536",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1760-brussels-vleminckx-estampes.jpg",
+  "title_page_thumb": "/images/ia-sales/1760-brussels-vleminckx-estampes-thumb.jpg"
  },
  {
   "id": "1763-brussels-huwaerts",
