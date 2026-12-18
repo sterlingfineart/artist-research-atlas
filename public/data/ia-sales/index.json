@@ -726,5 +726,554 @@
   "collector_note": "Lady Elizabeth Germain, née Berkeley (1680–1769), known as Lady Betty, was the widow of Sir John Germain and lived between her rooms at Knole in Kent and Drayton House in Northamptonshire. The pictures and curiosities sold here had come to her through her husband's first wife, Mary Mordaunt, heiress of the Earls of Peterborough, and included part of the great Arundel collection. Horace Walpole, visiting Drayton in 1763, found the house “covered with portraits, crammed with old china.”",
   "title_page": "/images/ia-sales/1770-london-langford-germain.jpg",
   "title_page_thumb": "/images/ia-sales/1770-london-langford-germain-thumb.jpg"
+ },
+ {
+  "id": "1868-wien-kaeser-boesch",
+  "title": "Collection des Herrn Adolph Jos. Bösch, Stadtbaumeister: Original-Gemälde moderner Meister",
+  "subtitle": "Welche Samstag den 12. December 1868 von 11–2 Uhr im grossen Saale des neuen Künstlerhauses öffentlich versteigert werden durch P. Kaeser, Kunsthändler",
+  "venue": "Künstlerhaus, Wien (grosser Saal, Lothringerstrasse)",
+  "dates": "Saturday 12 December 1868",
+  "year": 1868,
+  "organiser": "P. Kaeser, Kunsthändler, Wien (for the Genossenschaft)",
+  "label": "Vienna — Sammlung des Freiherrn von Bösch (1868)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 50,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 50
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1763632124035) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "This release records the whole catalogue: 50 lots. The catalogue is bilingual, with German and French title pages; the sale took place on Saturday, 12 December 1868, after viewings on 9–11 December. A second copy of the same edition in the same library set (Belvedere record 9920632604510, 18 pp., its opening pages without a text layer) is not a separate sale and is not released separately. No collector note is offered: Adolph Jos. Bösch is identified in the catalogue only as the city master builder (Stadtbaumeister) whose collection this was.",
+  "ia_identifier": null,
+  "belvedere_id": "1763632124035",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1868-wien-kaeser-boesch.jpg",
+  "title_page_thumb": "/images/ia-sales/1868-wien-kaeser-boesch-thumb.jpg"
+ },
+ {
+  "id": "1869-wien-plach-galvagni",
+  "title": "Collection des Herrn Peter Ritter v. Galvagni: Catalog der Original-Gemälde alter und moderner Meister",
+  "subtitle": "Welche am 25., 26. und 27. Februar 1869 im grossen Saale des Künstlerhauses durch Georg Plach öffentlich versteigert werden",
+  "venue": "Künstlerhaus, Wien (grosser Saal, Lothringerstrasse)",
+  "dates": "25, 26 and 27 February 1869",
+  "year": 1869,
+  "organiser": "Georg Plach, Wien",
+  "label": "Vienna — Collection Baron Galvagni (1869)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 172,
+  "sections": [
+   {
+    "name": "Gemälde moderner Meister",
+    "works": 125
+   },
+   {
+    "name": "Gemälde alter Meister",
+    "works": 47
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1763635796846) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "172 records covering the catalogue's 174 numbered lots: lots 140–141 and 167–168 are each printed as a single entry and are recorded once, under the joint number. The catalogue is bilingual. Records were spot-checked against the page images (the first lot page and printed p. 32 among them); at lot 139 the printed heading is GIORGIONE — the text layer's 'GIORGIOIME' is corrected on the record, with the correction flagged there. No collector note is offered: Peter Ritter von Galvagni is named as the collection's owner, and nothing further about him is printed.",
+  "ia_identifier": null,
+  "belvedere_id": "1763635796846",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1869-wien-plach-galvagni.jpg",
+  "title_page_thumb": "/images/ia-sales/1869-wien-plach-galvagni-thumb.jpg"
+ },
+ {
+  "id": "1869-wien-kaeser-modern-masters",
+  "title": "Catalog von Original-Gemälden moderner Meister (ausgewählte Sammlung)",
+  "subtitle": "Versteigerung einer ausgewählten Sammlung von Original-Gemälden moderner Meister, Donnerstag den 1. und Freitag den 2. April 1869, im kleinen Saale des neuen Künstlerhauses, durch P. Kaeser, Kunsthändler",
+  "venue": "Künstlerhaus, Wien (kleiner Saal, Lothringerstrasse)",
+  "dates": "Thursday 1 and Friday 2 April 1869",
+  "year": 1869,
+  "organiser": "P. Kaeser, Kunsthändler, Wien",
+  "label": "Vienna — Ausgewählte Sammlung moderner Meister (no owner named) (1869)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 93,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 93
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1765271203733) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "93 lots, the whole catalogue. No owner is named: the title offers a selected collection (ausgewählte Sammlung) of modern masters, sold by P. Kaeser. This copy carries manuscript figures beneath many entries; manuscript annotations are not transcribed in this release.",
+  "ia_identifier": null,
+  "belvedere_id": "1765271203733",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1869-wien-kaeser-modern-masters.jpg",
+  "title_page_thumb": "/images/ia-sales/1869-wien-kaeser-modern-masters-thumb.jpg"
+ },
+ {
+  "id": "1872-wien-plach-gsell",
+  "title": "Versteigerung der grossen Gallerie und der übrigen Kunst-Sammlungen des am 20. September 1871 verstorbenen Herrn F. J. Gsell",
+  "subtitle": "Von Donnerstag den 14. März 1872 an und folgende Tage, durch Georg Plach, Kunsthändler und Auctionator, Wien",
+  "venue": "Künstlerhaus, Wien (Säle des Künstlerhauses)",
+  "dates": "from Thursday 14 March 1872, and following days",
+  "year": 1872,
+  "organiser": "Georg Plach, Kunsthändler und Auctionator, Wien",
+  "label": "Vienna — Gallerie und Kunst-Sammlungen F. J. Gsell (1872)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 1112,
+  "sections": [
+   {
+    "name": "I. Abtheilung: Alte Meister — Niederländische Schule",
+    "works": 125
+   },
+   {
+    "name": "I. Abtheilung: Alte Meister — Italienische Schule",
+    "works": 34
+   },
+   {
+    "name": "I. Abtheilung: Alte Meister — Deutsche Schule",
+    "works": 26
+   },
+   {
+    "name": "II. Abtheilung: Moderne Meister",
+    "works": 164
+   },
+   {
+    "name": "III. Abtheilung: Alte Meister",
+    "works": 87
+   },
+   {
+    "name": "III. Abtheilung: Moderne Meister",
+    "works": 33
+   },
+   {
+    "name": "IV. Abtheilung: Zeichnungen, Studien, Aquarelle — Alte Meister",
+    "works": 56
+   },
+   {
+    "name": "IV. Abtheilung: Zeichnungen, Studien, Aquarelle — Moderne Meister",
+    "works": 465
+   },
+   {
+    "name": "V. Abtheilung: Radirungen und Stiche",
+    "works": 30
+   },
+   {
+    "name": "VI. Abtheilung: Miniaturen, geschnittene Steine etc.",
+    "works": 61
+   },
+   {
+    "name": "VI. Abtheilung: Arbeiten in Elfenbein, Holz, Hirschhorn etc.",
+    "works": 31
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1765274625411) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "PARTIAL RELEASE: 1,112 records of the catalogue's 1,444 numbered lots; the missing lot numbers are listed in the release package's notes file. They stand in stretches whose text layer could not be resolved to its printed numbers with certainty, and they are withheld rather than guessed. The French title page misprints the year as 1873; the German title page and the imprint give the sale from 14 March 1872, which is followed. This copy is extensively annotated in manuscript with prices and buyers' names; manuscript annotations are not transcribed. At lot 590 the catalogue's own printed erratum corrects the artist to Wool, and the record follows the erratum.",
+  "ia_identifier": null,
+  "belvedere_id": "1765274625411",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1872-wien-plach-gsell.jpg",
+  "title_page_thumb": "/images/ia-sales/1872-wien-plach-gsell-thumb.jpg"
+ },
+ {
+  "id": "1884-wien-wawra-selleny",
+  "title": "J. Selleny's Naturstudien auf der Reise um die Erde mit der Fregatte Novara in den Jahren 1857–1859 (Versteigerung des künstlerischen Nachlasses)",
+  "subtitle": "LXVIII. Kunst-Auction von C. J. Wawra, Freitag den 29. Februar und folgende Tage, im Künstlerhause, Lothringerstrasse 9",
+  "venue": "Künstlerhaus, Wien (Lothringerstrasse 9)",
+  "dates": "Friday 29 February [1884] and following days",
+  "year": 1884,
+  "organiser": "C. J. Wawra, Kunsthändler, Wien",
+  "label": "Vienna — J. Selleny's Naturstudien (Novara-Reise) (1884)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 376,
+  "sections": [
+   {
+    "name": "Bordstudien und Italien",
+    "works": 16
+   },
+   {
+    "name": "Gibraltar und Madeira",
+    "works": 28
+   },
+   {
+    "name": "Rio de Janeiro und Cap der guten Hoffnung",
+    "works": 25
+   },
+   {
+    "name": "Cap der guten Hoffnung",
+    "works": 25
+   },
+   {
+    "name": "St. Paul und Amsterdam",
+    "works": 15
+   },
+   {
+    "name": "Ceylon und Madras",
+    "works": 52
+   },
+   {
+    "name": "Nicobarische Inseln",
+    "works": 34
+   },
+   {
+    "name": "Singapore und Java",
+    "works": 30
+   },
+   {
+    "name": "Manilla",
+    "works": 16
+   },
+   {
+    "name": "Shanghai",
+    "works": 33
+   },
+   {
+    "name": "Neu-Seeland und Australien",
+    "works": 37
+   },
+   {
+    "name": "Oceanien",
+    "works": 49
+   },
+   {
+    "name": "Chili",
+    "works": 16
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1770289841180) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "376 records: the catalogue's 372 numbered lots plus the printed sub-lots 162a and 260a/b/c. Titles begin with the catalogue's own Blatt (sheet) numbers. The year is not printed with the sale date: the title gives only 'Freitag den 29. Februar', and 29 February fell on a Friday in 1884, so the sale is dated 29 February 1884 — inferred, not printed. Bound into the same library volume, after lot 372, is a second, shorter estate catalogue (F. Schams, 78 lots) that carries no title page, imprint or date in this copy; it is held back from this release rather than dated by association.",
+  "ia_identifier": null,
+  "belvedere_id": "1770289841180",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1884-wien-wawra-selleny.jpg",
+  "title_page_thumb": "/images/ia-sales/1884-wien-wawra-selleny-thumb.jpg"
+ },
+ {
+  "id": "1890-wien-genossenschaft-pettenkofen",
+  "title": "Katalog des künstlerischen Nachlasses August Ritter von Pettenkofen's, k. k. Professor der Akademie der bildenden Künste in Wien",
+  "subtitle": "Versteigerung Montag den 13. Januar 1890 und folgende Tage im Künstlerhause, Wien, Lothringerstrasse, unter Leitung von H. O. Miethke",
+  "venue": "Künstlerhaus, Wien",
+  "dates": "Monday 13 January 1890 and following days",
+  "year": 1890,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens, Künstlerhaus (catalogue 'LXXXI.')",
+  "label": "Vienna — Künstlerischer Nachlass August Ritter von Pettenkofen (1890)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 602,
+  "sections": [
+   {
+    "name": "Oelgemälde in Rahmen",
+    "works": 99
+   },
+   {
+    "name": "Aquarelle und Pastelle in Rahmen",
+    "works": 43
+   },
+   {
+    "name": "Zeichnungen verschiedener Art in Rahmen",
+    "works": 442
+   },
+   {
+    "name": "Radirungen, Stiche, Holzschnitte etc.",
+    "works": 18
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1765876253678) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "602 lots, the whole catalogue. The sale date is printed in the conditions: 'Versteigerung Montag den 13. Januar 1890 und folgende Tage'. Most lots are Pettenkofen's own; a few entries name other makers in their lead-ins — lot 584, inscribed 'Souvenir Florent Willems, Paris', is filed under Willems. Some entries in the long drawings section are fragmentary in this copy's text layer and stand as printed fragments; they are listed in the release package's notes file.",
+  "ia_identifier": null,
+  "belvedere_id": "1765876253678",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1890-wien-genossenschaft-pettenkofen.jpg",
+  "title_page_thumb": "/images/ia-sales/1890-wien-genossenschaft-pettenkofen-thumb.jpg"
+ },
+ {
+  "id": "1892-wien-miethke-schindler",
+  "title": "Künstlerischer Nachlass Jakob Emil Schindler's",
+  "subtitle": "Versteigerung durch H. O. Miethke, Wien, für die Genossenschaft der bildenden Künstler Wiens, Montag den 5. December 1892 und folgende Tage",
+  "venue": "Künstlerhaus, Wien (Lothringerstrasse 9)",
+  "dates": "Monday 5 December 1892 and following days",
+  "year": 1892,
+  "organiser": "H. O. Miethke, Wien (auction conducted for the Genossenschaft)",
+  "label": "Vienna — Künstlerischer Nachlass Jakob Emil Schindler (1892)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 314,
+  "sections": [
+   {
+    "name": "Oelgemälde, Naturstudien und Skizzen in Rahmen",
+    "works": 207
+   },
+   {
+    "name": "Oelstudien und -Skizzen in Passepartouts",
+    "works": 43
+   },
+   {
+    "name": "Aquarelle und Zeichnungen in Passepartouts",
+    "works": 64
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1765784127085) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "314 records covering lots 1–327: lots 261–274 are printed as a single entry (fourteen sheets of illustrations to Zedlitz's 'Waldfräulein') and are recorded once, under the joint number.",
+  "ia_identifier": null,
+  "belvedere_id": "1765784127085",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1892-wien-miethke-schindler.jpg",
+  "title_page_thumb": "/images/ia-sales/1892-wien-miethke-schindler-thumb.jpg"
+ },
+ {
+  "id": "1893-wien-kunstlerhaus-mayr",
+  "title": "Collection Moriz Mayr: Versteigerung im Künstlerhause",
+  "subtitle": "Versteigerung im Künstlerhause, I. Lothringerstrasse 9, Freitag den 3. und Samstag den 4. Februar 1893",
+  "venue": "Künstlerhaus, Wien (Lothringerstrasse 9)",
+  "dates": "Friday 3 and Saturday 4 February 1893",
+  "year": 1893,
+  "organiser": "Künstlerhaus, Wien (no auctioneer named on the list)",
+  "label": "Vienna — Collection Moriz Mayr (1893)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 152,
+  "sections": [
+   {
+    "name": "Gemälde",
+    "works": 152
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764247571358) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "152 lots, from the sale's short printed lot list (5 pp.). Lots 134–147 print no artist: they follow the Edgar Meyer entries (to lot 133) and precede F. Peralta at lot 148, and are recorded without an artist, as printed; lot 134 carries a note stating the layout. Lots 150–152 are printed 'in der Art' (lot 150) and 'Copie nach' (lots 151–152); the qualifications are flagged on the records.",
+  "ia_identifier": null,
+  "belvedere_id": "1764247571358",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1893-wien-kunstlerhaus-mayr.jpg",
+  "title_page_thumb": "/images/ia-sales/1893-wien-kunstlerhaus-mayr-thumb.jpg"
+ },
+ {
+  "id": "1893-wien-miethke-mueller",
+  "title": "Katalog des künstlerischen Nachlasses Leopold C. Müller's, k. k. Professor der Akademie der bildenden Künste in Wien",
+  "subtitle": "Verlag und Leitung H. O. Miethke, Wien 1893; Versteigerung Donnerstag den 2. März 1893 und folgende Tage",
+  "venue": "Künstlerhaus, Wien (Lothringerstrasse 9)",
+  "dates": "Thursday 2 March 1893 and following days",
+  "year": 1893,
+  "organiser": "H. O. Miethke, Wien (Verlag und Leitung)",
+  "label": "Vienna — Künstlerischer Nachlass Leopold C. Müller (1893)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 255,
+  "sections": [
+   {
+    "name": "Gemälde und Studien",
+    "works": 255
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1766061693277) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "255 lots, the whole illustrated catalogue. The sale's separate 8-page lot list (Belvedere record 1767865299445) belongs to a different numbering and was not used as a source. Two text pages of the catalogue (printed pp. 17 and 23) are wanting in this copy; lots 43 and 58, which stand on wanting pages, are taken from the catalogue's own printed lot list bound into the same copy and are flagged on their records.",
+  "ia_identifier": null,
+  "belvedere_id": "1766061693277",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1893-wien-miethke-mueller.jpg",
+  "title_page_thumb": "/images/ia-sales/1893-wien-miethke-mueller-thumb.jpg"
+ },
+ {
+  "id": "1902-wien-miethke-lichtenfels",
+  "title": "Öffentliche Versteigerung der Sammlung Eduard von Lichtenfels, Professor der k. k. Akademie der bildenden Künste in Wien",
+  "subtitle": "101. Kunstauktion von H. O. Miethke, Wien, Montag den 20. und Dienstag den 21. Januar 1902, im Künstlerhause",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Monday 20 and Tuesday 21 January 1902",
+  "year": 1902,
+  "organiser": "H. O. Miethke, Wien — 101. Kunstauktion",
+  "label": "Vienna — Sammlung Eduard Peithner von Lichtenfels (1902)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 214,
+  "sections": [
+   {
+    "name": "Ölgemälde",
+    "works": 55
+   },
+   {
+    "name": "Aquarelle, Gouache-Malereien und Zeichnungen",
+    "works": 159
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764249098144) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "214 lots, the whole catalogue. At lot 49 the entry's medium line was absorbed into its title in this copy's text layer; the record stands as parsed and the artefact is flagged in the release package's notes file.",
+  "ia_identifier": null,
+  "belvedere_id": "1764249098144",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1902-wien-miethke-lichtenfels.jpg",
+  "title_page_thumb": "/images/ia-sales/1902-wien-miethke-lichtenfels-thumb.jpg"
+ },
+ {
+  "id": "1902-wien-wawra-members",
+  "title": "Katalog für die Auction von Kunstwerken am 15. u. 16. December 1902 (Werke ihrer Mitglieder)",
+  "subtitle": "Die Genossenschaft der bildenden Künstler Wiens bringt am Montag 15. und Dienstag 16. Dezember 1902 Werke ihrer Mitglieder zur Auction im Künstlerhause, durch C. J. Wawra",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Monday 15 and Tuesday 16 December 1902",
+  "year": 1902,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens, durch C. J. Wawra",
+  "label": "Vienna — Genossenschaft der bildenden Künstler Wiens (Mitglieder) (1902)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 133,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 133
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1717404779566) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "133 lots, the whole catalogue. Two scans of this same edition are in the library set (Belvedere records 1717404779566 and 1717408418307); the sale is released once, from the first scan.",
+  "ia_identifier": null,
+  "belvedere_id": "1717404779566",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1902-wien-wawra-members.jpg",
+  "title_page_thumb": "/images/ia-sales/1902-wien-wawra-members-thumb.jpg"
+ },
+ {
+  "id": "1903-wien-wawra-members",
+  "title": "Auction von Kunstwerken (Werke ihrer Mitglieder)",
+  "subtitle": "Die Genossenschaft der bildenden Künstler Wiens bringt am Montag 14., Dienstag 15. und eventuell Mittwoch 16. Dezember 1903 Werke ihrer Mitglieder zur Auction im Künstlerhause, durch C. J. Wawra",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Monday 14, Tuesday 15 and possibly Wednesday 16 December 1903",
+  "year": 1903,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens, durch C. J. Wawra",
+  "label": "Vienna — Genossenschaft der bildenden Künstler Wiens (Mitglieder) (1903)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 143,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 143
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764765411646) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "143 lots, the whole catalogue. The title page announces the sale for Monday 14 and Tuesday 15 December 1903, and Wednesday 16 if needed.",
+  "ia_identifier": null,
+  "belvedere_id": "1764765411646",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1903-wien-wawra-members.jpg",
+  "title_page_thumb": "/images/ia-sales/1903-wien-wawra-members-thumb.jpg"
+ },
+ {
+  "id": "1904-wien-genossenschaft-members",
+  "title": "Auction von Kunstwerken (Werke ihrer Mitglieder)",
+  "subtitle": "Die Genossenschaft der bildenden Künstler Wiens bringt am Montag den 5. und Dienstag den 6. Dezember 1904 Werke ihrer Mitglieder zur Auction im Künstlerhause",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Monday 5 and Tuesday 6 December 1904",
+  "year": 1904,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens (Auktionsleiter W. Strnischtie)",
+  "label": "Vienna — Genossenschaft der bildenden Künstler Wiens (Mitglieder) (1904)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 95,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 95
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764767342272) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "95 lots, the whole catalogue (lots 1–95 as printed).",
+  "ia_identifier": null,
+  "belvedere_id": "1764767342272",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1904-wien-genossenschaft-members.jpg",
+  "title_page_thumb": "/images/ia-sales/1904-wien-genossenschaft-members-thumb.jpg"
+ },
+ {
+  "id": "1905-wien-genossenschaft-members",
+  "title": "Auction von Kunstwerken (Werke ihrer Mitglieder)",
+  "subtitle": "Die Genossenschaft der bildenden Künstler Wiens bringt am Montag den 11. Dezember 1905 Werke ihrer Mitglieder zur Auction im Künstlerhause",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Monday 11 December 1905",
+  "year": 1905,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens",
+  "label": "Vienna — Genossenschaft der bildenden Künstler Wiens (Mitglieder) (1905)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 123,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 123
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764839414490) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "123 records covering lots 1–130: the closing entry, lots 123–130, is printed as a single group entry ('Diverse Ölgemälde und Plastiken') and is recorded once, under the joint number. The year is taken from the viewing dates printed with the sale (8–10 December 1905).",
+  "ia_identifier": null,
+  "belvedere_id": "1764839414490",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1905-wien-genossenschaft-members.jpg",
+  "title_page_thumb": "/images/ia-sales/1905-wien-genossenschaft-members-thumb.jpg"
+ },
+ {
+  "id": "1907-wien-genossenschaft-birkinger",
+  "title": "Auktion Birkinger-Nachlass: Versteigerung des künstlerischen Nachlasses des Malers Franz X. Birkinger, zu Gunsten ihres Unterstützungsfonds",
+  "subtitle": "Die Genossenschaft der bildenden Künstler Wiens bringt am Mittwoch den 9. Jänner 1907 den künstlerischen Nachlass des Malers Franz X. Birkinger zu Gunsten ihres Unterstützungsfonds zur öffentlichen Versteigerung im Künstlerhause",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Wednesday 9 January 1907",
+  "year": 1907,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens",
+  "label": "Vienna — Künstlerischer Nachlass Franz X. Birkinger (1907)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 116,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 76
+   },
+   {
+    "name": "Konvolute",
+    "works": 40
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1712152488413) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "116 records: the catalogue's 114 numbered lots plus the printed sub-lots 4a and 74a. The sale was held for the Genossenschaft's support fund (Unterstützungsfonds). The viewing days, 6–8 January 1907, are not the sale date: the title page gives the sale on Wednesday, 9 January 1907. All lots are Birkinger's own works, and the list prints no artist headings.",
+  "ia_identifier": null,
+  "belvedere_id": "1712152488413",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1907-wien-genossenschaft-birkinger.jpg",
+  "title_page_thumb": "/images/ia-sales/1907-wien-genossenschaft-birkinger-thumb.jpg"
+ },
+ {
+  "id": "1907-wien-wawra-schroedl",
+  "title": "Versteigerung des künstlerischen Nachlasses des Wiener Tier- und Landschaftsmalers Anton Schrödl",
+  "subtitle": "205. Kunst-Auktion von C. J. Wawra, Wien, Mittwoch den 16. Jänner 1907 und folgende Tage",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Wednesday 16 January 1907 and following days",
+  "year": 1907,
+  "organiser": "C. J. Wawra, Wien — 205. Kunst-Auktion",
+  "label": "Vienna — Künstlerischer Nachlass Anton Schrödl (1907)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 225,
+  "sections": [
+   {
+    "name": "Ölgemälde und Ölstudien",
+    "works": 81
+   },
+   {
+    "name": "Handzeichnungen",
+    "works": 144
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764852986280) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "PARTIAL RELEASE: 225 records. Lots 47–109 are held back: the text pages carrying them (printed pp. 12–14) are wanting in this copy — plate leaves stand in their place — and this copy's text layer at those numbers enumerates a different work list (the one printed with the artist's biography), so it cannot supply them. Every record released here was transcribed from the page images of the auction list itself.",
+  "ia_identifier": null,
+  "belvedere_id": "1764852986280",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1907-wien-wawra-schroedl.jpg",
+  "title_page_thumb": "/images/ia-sales/1907-wien-wawra-schroedl-thumb.jpg"
+ },
+ {
+  "id": "1907-wien-genossenschaft-members",
+  "title": "Auction von Kunstwerken (Werke ihrer Mitglieder)",
+  "subtitle": "Die Genossenschaft der bildenden Künstler Wiens bringt am Montag, den 9. Dezember 1907 Werke ihrer Mitglieder zur Versteigerung im Künstlerhause (Auktionsleiter Alfred Wawra, Fa. C. J. Wawra)",
+  "venue": "Künstlerhaus, Wien (Karlsplatz 5)",
+  "dates": "Monday 9 December 1907",
+  "year": 1907,
+  "organiser": "Genossenschaft der bildenden Künstler Wiens (Auktionsleiter Alfred Wawra, Fa. C. J. Wawra)",
+  "label": "Vienna — Genossenschaft der bildenden Künstler Wiens (Mitglieder) (1907)",
+  "series": "Künstlerhaus Wien sale catalogues — 2026-12-18 release",
+  "works": 129,
+  "sections": [
+   {
+    "name": "Lots",
+    "works": 129
+   }
+  ],
+  "source": "Original printed sale catalogue, Künstlerhaus Wien library copy, digitised by the Belvedere, Vienna (record 1764851148421) — records parsed from the catalogue's own pages and spot-checked against its page images",
+  "notes": "129 lots, the whole catalogue. Lots 34–41 and 42–56 were read from the page images after this copy's text layer garbled the pages carrying them (printed pp. 9–11); the corrected records are flagged on their records. At lot 34 the heading at printed p. 9 is lettered 'FAHRINFER KARL.' in this copy; the same artist's heading at p. 8 reads 'FAHRINGER KARL.', which is followed, with the discrepancy flagged on the record.",
+  "ia_identifier": null,
+  "belvedere_id": "1764851148421",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1907-wien-genossenschaft-members.jpg",
+  "title_page_thumb": "/images/ia-sales/1907-wien-genossenschaft-members-thumb.jpg"
  }
 ]
