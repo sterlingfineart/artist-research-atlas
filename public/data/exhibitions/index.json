@@ -16269,7 +16269,7 @@
    }
   ],
   "source": "Printed catalogue, parsed from the catalogue itself: Catalogue de la 2e Exposition de la Société des Artistes Méridionaux, au Capitole, Toulouse, 1er juin – 31 juillet 1907; printed by J. Baylac, Toulouse. Copy: Musée Paul-Dupuy, Toulouse.",
-  "notes": "The second exhibition of the Société des Artistes Méridionaux, held at the Capitole, Toulouse, in the summer of 1907. The records stand as the catalogue prints them: a single alphabetical run of artist blocks (nos. 1–420) followed by a supplement of late arrivals, “Œuvres arrivées en retard” (nos. 421–443); most entries carry a printed asking price in francs, and entries with no price are left blank, as printed. Numbers 354 and 355 never appear in print, and no. 213 is printed twice; both defects are the catalogue’s own and are flagged on the records concerned. No bureau, committee, jury or officer list is printed in this catalogue. This release covers the society’s exhibitions from the 2e (1907) to the 20e (1929); the society’s run continued to the 81e exposition in 2009, and the later editions are in preparation and will be added as they are parsed. The 1re exposition is not held and does not appear."
+  "notes": "The second exhibition of the Société des Artistes Méridionaux, held at the Capitole, Toulouse, in the summer of 1907. The records stand as the catalogue prints them: a single alphabetical run of artist blocks (nos. 1–420) followed by a supplement of late arrivals, “Œuvres arrivées en retard” (nos. 421–443); most entries carry a printed asking price in francs, and entries with no price are left blank, as printed. Numbers 354 and 355 never appear in print, and no. 213 is printed twice; both defects are the catalogue’s own and are flagged on the records concerned. No bureau, committee, jury or officer list is printed in this catalogue. This release covers the society’s exhibitions from the 2e (1907) to the 30e (1939); the society’s run continued to the 81e exposition in 2009, and the later editions are in preparation and will be added as they are parsed. The 1re exposition is not held and does not appear."
  },
  {
   "id": "1909-toulouse-artistes-meridionaux",
@@ -16617,7 +16617,411 @@
    }
   ],
   "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXe Exposition de la Société des Artistes Méridionaux, Toulouse, 1929; printed by the Imprimerie des Arts Bonneville, 12, place Saint-Georges, Toulouse. Copy: Musée des Augustins, Toulouse.",
-  "notes": "The twentieth exhibition of the Société des Artistes Méridionaux, Toulouse, 1929; the printed cover names the venue, the Palais des Arts, and the dates “Mai-Juin 1929” appear only inside Paul Sibra’s poster maquette reproduced in the catalogue. A leaf headed “Exposition posthume d’Edmond Fontan” stands immediately before the list of works, but no Fontan works are listed anywhere in the catalogue. The list runs to 427 numbers in one alphabetical run of artist blocks. No dimensions are printed for any work. Two numbering defects are the catalogue’s own: one entry is printed “140” a second time (in the Gasset-Ousset block), so no. 149 is nowhere printed; and no. 422 is nowhere printed. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record. This is the last edition in this release; the society’s later exhibitions, to the 81e in 2009, are in preparation and will be added."
+  "notes": "The twentieth exhibition of the Société des Artistes Méridionaux, Toulouse, 1929; the printed cover names the venue, the Palais des Arts, and the dates “Mai-Juin 1929” appear only inside Paul Sibra’s poster maquette reproduced in the catalogue. A leaf headed “Exposition posthume d’Edmond Fontan” stands immediately before the list of works, but no Fontan works are listed anywhere in the catalogue. The list runs to 427 numbers in one alphabetical run of artist blocks. No dimensions are printed for any work. Two numbering defects are the catalogue’s own: one entry is printed “140” a second time (in the Gasset-Ousset block), so no. 149 is nowhere printed; and no. 422 is nowhere printed. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record. This release now continues with the society’s exhibitions of 1930–1939; the later exhibitions, to the 81e in 2009, are in preparation and will be added."
+ },
+ {
+  "id": "1930-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXIe Exposition de la Société des Artistes Méridionaux, 1930",
+  "subtitle": "As printed in the original exhibition catalogue (1930)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "Mai–Juin 1930",
+  "year": 1930,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1930",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 395,
+  "sections": [
+   {
+    "name": "",
+    "works": 393
+   },
+   {
+    "name": "Au pays de Guérande",
+    "works": 2
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXIe Exposition de la Société des Artistes Méridionaux, Toulouse, 1930; printed at Toulouse-Paris by the Ateliers Ferber (Les Éditions Méridionales et Modernes). Copy: Musée Paul-Dupuy, Toulouse.",
+  "notes": "The twenty-first exhibition of the Société des Artistes Méridionaux, Toulouse, 1930; the printed cover names the venue, the Palais des Arts, and the dates “Mai-Juin 1930” appear only inside Edouard Bouillière’s poster for the exhibition, reproduced as a plate. The governance is printed in full and carried in the apparatus — Président Georges Vivent — with the three membership rosters. Two special showings are announced on leaves before the list, an Hommage à Bourdelle and Expositions posthumes for Louis Azaïs and Claude Hauriou, but no work by any of the three is entered in the numbered list. The list runs to 409 numbers in one alphabetical run of artist blocks; two works by Pierre Renouf (nos. 329–330) stand under the heading “Au pays de Guérande”. Every artist heading carries a membership siglum after a dash (— S / — A / — T), except two headings that print none (Mesplé, Soulé). No dimensions are printed for any work. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record; the column prints the word “réserv.” on three records. Twenty printed numbers are unaccounted for: nos. 43–46 and 301–305 are masked in the scan itself by overlay patches (the Boudet and Pujol blocks), and nos. 189, 283–285, 310–312 and 331–334 are nowhere printed."
+ },
+ {
+  "id": "1931-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXIIe Exposition de la Société des Artistes Méridionaux, 1931",
+  "subtitle": "As printed in the original exhibition catalogue (1931)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1931",
+  "year": 1931,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1931",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 444,
+  "sections": [
+   {
+    "name": "Hommage à Félix Trutat — PEINTURES",
+    "works": 10
+   },
+   {
+    "name": "Hommage à Félix Trutat — DESSINS",
+    "works": 2
+   },
+   {
+    "name": "Hommage à Félix Trutat — PHOTOGRAPHIE",
+    "works": 1
+   },
+   {
+    "name": "",
+    "works": 431
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXIIe Exposition de la Société des Artistes Méridionaux, Toulouse, 1931; printed by the Imprimerie des Arts Bonneville, 12, place Saint-Georges, Toulouse. Copy: Musée Paul-Dupuy, Toulouse.",
+  "notes": "The twenty-second exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (venue named on the printed cover); no exhibition dates are printed in this copy. The governance is printed in full and carried in the apparatus — Président Georges Vivent — with the three membership rosters. An essay, “Hommage à Félix Trutat”, precedes a lettered list of thirteen works by Trutat (A–M) lent by Mme et M. Paul Trutat; a divider leaf announces an Exposition posthume de Jules Hauriou, relieur d’art, but no Hauriou work is listed anywhere in the catalogue. The list of works runs to 424 numbers in one alphabetical run of artist blocks, closing with two blocks out of alphabetical order (Palaminy, Richard); the numbering reconciles exactly, with seven suffixed numbers (52 bis, 145 bis, 146 bis, 160 bis, 274 bis, 274 ter, 303 bis). Unlike the editions of 1922–1929, no artist heading carries a membership siglum. No dimensions are printed for any work. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record; three entries (nos. 135, 303, 409) leave the column genuinely blank."
+ },
+ {
+  "id": "1932-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXIIIe Exposition de la Société des Artistes Méridionaux, 1932",
+  "subtitle": "As printed in the original exhibition catalogue (1932)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1932",
+  "year": 1932,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1932",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 539,
+  "sections": [
+   {
+    "name": "PEINTURES",
+    "works": 22
+   },
+   {
+    "name": "DESSINS",
+    "works": 5
+   },
+   {
+    "name": "POINTES-SÈCHES LITHOGRAPHIES ET AFFICHES",
+    "works": 35
+   },
+   {
+    "name": "FAC-SIMILE ET REPRODUCTIONS",
+    "works": 13
+   },
+   {
+    "name": "ICONOGRAPHIE",
+    "works": 1
+   },
+   {
+    "name": "Catalogue des ouvrages d'architecture - peinture - sculpture - gravure - dessin - art décoratif",
+    "works": 463
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXIIIe Exposition de la Société des Artistes Méridionaux, Toulouse, 1932, bound with the retrospective catalogue of the works of Henri de Toulouse-Lautrec; printed by the Imprimerie du Sud-Ouest, 6, rue Sainte-Ursule et 1, rue Tripère, Toulouse. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The twenty-third exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (venue named on the printed cover); no exhibition dates are printed in this copy. The volume binds two catalogues: a retrospective catalogue of the works of Henri de Toulouse-Lautrec (L. 1–L. 76), preceded by F. Gauzi’s essay “Souvenirs sur H. de Toulouse-Lautrec” and a leaf of the society’s thanks to the lenders, and the society’s own list of works (nos. 1–459). The governance is printed in full and carried in the apparatus — Président Georges Vivent, with three Vice-Présidents in this year — together with the society’s Actes 1905–1932 and the three membership rosters. The Lautrec catalogue is arranged under five printed section headings; its entries are discursive, giving a description, the support, dimensions in the form “H. 0,50. L. 0,61”, a Joyant or Delteil reference and the lender — all 76 entries name a lender, M. Séré de Rivières accounting for 34 of them and the Musée des Augustins for 14 — and no prices are printed in it. The main list runs in one alphabetical run of artist blocks, nos. 1–435, followed by a second, shorter alphabetical run, nos. 436–459, with no printed part heading; dimensions are printed only in the Lautrec catalogue. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record; the word “Réservé” stands in the column for Thérèse Hauriou’s four works (nos. 207–210) and for no. 417. One numbering defect is the catalogue’s own: the Izaure-Dezes block’s fourth entry is printed “224”, duplicating Lafaurie’s genuine no. 224, so no. 214 is nowhere printed. Nos. 447–448 print with no artist heading of their own and are recorded under Henri Giscard’s block, as printed."
+ },
+ {
+  "id": "1933-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXIVe Exposition de la Société des Artistes Méridionaux, 1933",
+  "subtitle": "As printed in the original exhibition catalogue (1933)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1933",
+  "year": 1933,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1933",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 557,
+  "sections": [
+   {
+    "name": "PEINTURES",
+    "works": 16
+   },
+   {
+    "name": "DESSINS",
+    "works": 14
+   },
+   {
+    "name": "LITHOGRAPHIES",
+    "works": 1
+   },
+   {
+    "name": "PHOTOGRAPHIES",
+    "works": 4
+   },
+   {
+    "name": "ICONOGRAPHIE",
+    "works": 2
+   },
+   {
+    "name": "MONOGRAPHIES",
+    "works": 2
+   },
+   {
+    "name": "DOCUMENTS DIVERS",
+    "works": 3
+   },
+   {
+    "name": "Affiches de Chéret",
+    "works": 27
+   },
+   {
+    "name": "Exposition rétrospective d'oeuvres de Renaud de Vezins",
+    "works": 17
+   },
+   {
+    "name": "Catalogue des ouvrages",
+    "works": 471
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXIVe Exposition de la Société des Artistes Méridionaux, Toulouse, 1933; printed by the Imprimerie du Sud-Ouest, 6, rue Sainte-Ursule, Toulouse. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The twenty-fourth exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (named on the cover and title leaf); no exhibition dates are printed in this copy. The governance is printed in full and carried in the apparatus — Président Georges Vivent. The volume is numbered continuously, 1–558, across four parts: the Catalogue des oeuvres de Louis de Planet (nos. 1–42, in sections, with dimensions and descriptive notes, preceded by a biographical essay), the Affiches de Chéret (nos. 43–69), the Exposition rétrospective d’oeuvres de Renaud de Vezins (nos. 70–86), and the main salon (nos. 87–558), one alphabetical run of artist blocks; a memorial leaf for the architect Pierre Esquié prints no numbered work. Main-salon headings, unlike 1922–1929, print no membership siglum. In the main salon the price column prints a figure or “»”, recorded as no price with the mark flagged on the record; it prints the word “réservé” seven times (nos. 200, 220, 221, 236, 237, 270, 442), a mis-set “D” sort three times (nos. 110, 225, 427), and is genuinely blank on eight records (nos. 144, 171, 172, 235, 243, 258, 410, 421). Three numbers are nowhere printed: 187, 479 and 523; 234 bis and 259 bis are printed as suffixed. No work is marked vendu."
+ },
+ {
+  "id": "1934-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXVe Exposition de la Société des Artistes Méridionaux, 1934",
+  "subtitle": "As printed in the original exhibition catalogue (1934)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1934",
+  "year": 1934,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1934",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 499,
+  "sections": [
+   {
+    "name": "Catalogue des oeuvres de Paul Bernadot",
+    "works": 27
+   },
+   {
+    "name": "Exposition rétrospective d'oeuvres de François Gauzy",
+    "works": 9
+   },
+   {
+    "name": "Exposition rétrospective d'oeuvres de Micheline Larrue",
+    "works": 9
+   },
+   {
+    "name": "Catalogue des ouvrages d'architecture - peinture - sculpture - gravure - dessin - art décoratif",
+    "works": 454
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXVe Exposition de la Société des Artistes Méridionaux, Toulouse, 1934; printed by the Imprimerie du Sud-Ouest, J. Castellvi, 6, rue Sainte-Ursule, Toulouse. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The twenty-fifth exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (venue named on the printed cover and the title leaf); no exhibition dates are printed in this copy. The governance is printed in full and carried in the apparatus — Président Georges Vivent — with a Conseil d’Administration printed in place of the Commissions of 1925–1929, and the three membership rosters. Three retrospectives share the numbering before the main list: Paul Bernadot (nos. 1–25, including 16 bis and 16 ter — every work lent, the lenders named), François Gauzy (nos. 26–34) and Micheline Larrue (nos. 35–43); the main catalogue (nos. 44–491) follows under the printed head “Catalogue des ouvrages d’architecture - peinture - sculpture - gravure - dessin - art décoratif”. List headings print no membership siglum in this edition (contrast 1922–1929). No dimensions are printed for any work in the main catalogue. Where no price is offered the price column prints “»”, recorded here as no price with the mark flagged on the record; the column also prints the word “réservé” for thirteen entries, and is genuinely blank for one (no. 431). One numbering defect is the catalogue’s own: the Moulis block’s second entry is printed “446” in the 335–336 sequence, so no. 336 is nowhere printed and no. 446 is duplicated (the genuine no. 446 is Satgé’s)."
+ },
+ {
+  "id": "1935-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXVIe Exposition de la Société des Artistes Méridionaux, 1935",
+  "subtitle": "As printed in the original exhibition catalogue (1935)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1935",
+  "year": 1935,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1935",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 442,
+  "sections": [
+   {
+    "name": "Exposition rétrospective d'œuvres de Marcel Lenoir (1873-1931) — ENLUMINURES",
+    "works": 2
+   },
+   {
+    "name": "Exposition rétrospective d'œuvres de Marcel Lenoir (1873-1931) — PEINTURES",
+    "works": 14
+   },
+   {
+    "name": "Exposition rétrospective d'œuvres de Marcel Lenoir (1873-1931) — PASTELS",
+    "works": 2
+   },
+   {
+    "name": "Exposition rétrospective d'œuvres de Marcel Lenoir (1873-1931) — AQUARELLES",
+    "works": 3
+   },
+   {
+    "name": "Exposition rétrospective d'œuvres de Marcel Lenoir (1873-1931) — DESSINS",
+    "works": 10
+   },
+   {
+    "name": "Exposition rétrospective d'œuvres de Marcel Lenoir (1873-1931) — ICONOGRAPHIE",
+    "works": 1
+   },
+   {
+    "name": "",
+    "works": 410
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXVIe Exposition de la Société des Artistes Méridionaux, Toulouse, 1935; printed by the Imprimerie du Sud-Ouest (Joseph Castellvi), 6, rue Sainte-Ursule et 1, rue Tripière, Toulouse. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The twenty-sixth exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (venue named on the title leaf and the printed cover); no exhibition dates are printed in this copy. The cover also carries the words “Exposition Marcel Lenoir”: the volume opens with a retrospective of works by Marcel Lenoir (1873–1931), numbered L. 1–L. 32 and lent by the Collection Bès, with nos. 15, 16 and 31 added by Mme Geo Lenoir, before the main list. The governance is printed in full and carried in the apparatus — Président Georges Vivent — with a Conseil d’Administration, a list of Membres Souscripteurs new to the series, and the three membership rosters; the “Actes de la Société” chronicle (1905–1935) opens the front matter. The list of works proper runs to 405 numbers in one alphabetical run of artist blocks; artist headings no longer carry the membership siglum of 1922–1929, and no abbreviations key is printed. No dimensions are printed for any work. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record; the column is genuinely blank on three records (nos. 18, 78, 140), prints a word twice (“réservé”, no. 128; “Réservé”, no. 305) and a stray sort twice (no. 141 prints “D”; a stray “N” stands in no. 180’s column). One numbering defect is the catalogue’s own: nos. 12 and 13 are nowhere printed (no. 11 is followed by no. 14). Two modern newspaper clippings (La Dépêche, “Toulouse hier” column, one dated in ink 4-XII-07) are bound into this copy after the plate gathering; they are not part of the 1935 catalogue."
+ },
+ {
+  "id": "1936-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXVIIe Exposition de la Société des Artistes Méridionaux, 1936",
+  "subtitle": "As printed in the original exhibition catalogue (1936)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1936",
+  "year": 1936,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1936",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 500,
+  "sections": [
+   {
+    "name": "Rétrospective Marc Lafargue — Peintures",
+    "works": 25
+   },
+   {
+    "name": "Rétrospective Marc Lafargue — Pastels, Dessins, Aquarelles",
+    "works": 7
+   },
+   {
+    "name": "Exposition posthume de Marguerite Augère",
+    "works": 10
+   },
+   {
+    "name": "Exposition posthume de Paul Desbarrax",
+    "works": 2
+   },
+   {
+    "name": "Catalogue des œuvres des Sociétaires, Associés et Exposants Temporaires",
+    "works": 456
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXVIIe Exposition et de la Rétrospective Marc Lafargue, Toulouse, 1936; printed by the Imprimerie du Sud-Ouest, Joseph Castellvi, 6, rue Sainte-Ursule, Toulouse. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The twenty-seventh exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse, and of the Rétrospective Marc Lafargue shown with it — the title leaf carries both, and states the society to be reconnue d’utilité publique par décret du 27 Décembre 1935; no exhibition dates are printed in this copy, and no printed cover survives in it. The volume’s numbering is continuous across four parts: the Rétrospective Marc Lafargue (nos. 1–32, preceded by Paul Mesplé’s signed essay on Lafargue), the Exposition posthume de Marguerite Augère (nos. 33–42), the Exposition posthume de Paul Desbarrax (1896–1935; nos. 43–44, both works shown in photograph) and the main catalogue of the Sociétaires, Associés et Exposants Temporaires (nos. 45–503). The governance is printed in full and carried in the apparatus: Membres d’Honneur, Membres du Comité — Président Georges Vivent — a Conseil d’Administration replacing the Commissions of 1923–1929, a list of Membres Souscripteurs, and the three rosters. The retrospective and posthumous parts print no price column; in the main list a franc price is printed for 141 of its 456 records, and where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record; the word “Réservé” (twice “Réserve”, without the accent) stands in the column eleven times. No dimensions are printed for any work, and no sold mark appears; the membership sigla of 1922–1929 have disappeared from the list headings. Printed numbering defects: nos. 146, 188, 270, 271, 421 and 444 are nowhere printed; no. 183 is printed twice (Dufourd’s entry, where 188 is expected) and no. 423 is printed twice in the Rème block; no. 164 bis is a suffixed extra."
+ },
+ {
+  "id": "1938-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXIXe Exposition de la Société des Artistes Méridionaux, 1938",
+  "subtitle": "As printed in the original exhibition catalogue (1938)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1938",
+  "year": 1938,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1938",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 610,
+  "sections": [
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection de la Famille Laurens — Peintures",
+    "works": 43
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection de la Famille Laurens — Dessins",
+    "works": 12
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Musée des Augustins",
+    "works": 3
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Ecole des Beaux-Arts",
+    "works": 5
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Bories",
+    "works": 11
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Caussé, à Gaillac",
+    "works": 2
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Fages",
+    "works": 1
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Gamard-Clairin",
+    "works": 1
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Louis Lacroix",
+    "works": 2
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Musée de Moulins",
+    "works": 1
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Mathou",
+    "works": 1
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection G. R.",
+    "works": 4
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Collection Tarbouriech",
+    "works": 1
+   },
+   {
+    "name": "Rétrospective Jean-Paul Laurens — Œuvres des fils de Jean-Paul Laurens",
+    "works": 2
+   },
+   {
+    "name": "Exposition posthume de Clément Boyals",
+    "works": 5
+   },
+   {
+    "name": "Rétrospective Madeleine Cartailhac",
+    "works": 17
+   },
+   {
+    "name": "Cercle Photographique des XII",
+    "works": 39
+   },
+   {
+    "name": "Catalogue des Œuvres",
+    "works": 460
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXIXe Exposition de la Société des Artistes Méridionaux, Toulouse, 1938; no printer’s imprint is printed in this copy. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The twenty-ninth exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (title leaf), together with the Rétrospective Jean-Paul Laurens, placed under the patronage of the Conseil Général de la Haute-Garonne, the Conseil Municipal de la Ville de Toulouse and the Académie des Jeux-Floraux; the society is stated on the title leaf to be reconnue d’utilité publique par décret du 27 Décembre 1935. No exhibition dates are printed in this copy. The governance is printed in full and carried in the apparatus — Président Georges Vivent. The volume is built around the centenary of Jean-Paul Laurens (born 30 March 1838): a biographical essay precedes the Rétrospective list (nos. 1–89), in which 89 works by Laurens are grouped by lending collection (Famille Laurens 54, Bories 11, Ecole des Beaux-Arts 5, Musée des Augustins 3, Caussé 2, Louis Lacroix 2, G. R. 4, Gamard-Clairin 1, Fages 1, Musée de Moulins 1, Mathou 1, Tarbouriech 1), closing with one work each by his sons Paul-Albert Laurens (no. 88) and Jean-Pierre Laurens (no. 89). Two further memorial showings print unnumbered lists: the Exposition posthume de Clément Boyals (1885–1937, five sculptures) and the Rétrospective Madeleine Cartailhac (seventeen works). The Cercle Photographique des XII exhibits as a guest section under its own numbering (nos. 1–35, 26 bis and three dash entries), and the main Catalogue des Œuvres continues the numbering from the Cercle (nos. 36–494, plus 90 bis, 241 bis, 405 bis and 479 bis) in one alphabetical run of 161 artist blocks; its headings print no membership siglum — the — S / — A / — T furniture of 1922–1929 is gone. Four numbers are nowhere printed (97, 254, 288, 289); there are no duplicates and no ranged entries. Where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record; three entries print the word “Réservé” (nos. 99, 272, 400). No dimensions are printed for any work."
+ },
+ {
+  "id": "1939-toulouse-artistes-meridionaux",
+  "title": "Catalogue illustré de la XXXe Exposition de la Société des Artistes Méridionaux, 1939",
+  "subtitle": "As printed in the original exhibition catalogue (1939)",
+  "venue": "Palais des Arts, Toulouse",
+  "dates": "1939",
+  "year": 1939,
+  "organiser": "Société des Artistes Méridionaux",
+  "label": "Société des Artistes Méridionaux 1939",
+  "series": "Société des Artistes Méridionaux — Annual Exhibitions · Toulouse",
+  "works": 589,
+  "sections": [
+   {
+    "name": "Exposition Rétrospective des Œuvres de G. Durand — Pastels",
+    "works": 20
+   },
+   {
+    "name": "Exposition Rétrospective des Œuvres de G. Durand — Peintures",
+    "works": 6
+   },
+   {
+    "name": "Exposition Rétrospective des Œuvres de G. Durand — Miniatures",
+    "works": 2
+   },
+   {
+    "name": "Exposition posthume de Jules Milloz — Aquarelles",
+    "works": 15
+   },
+   {
+    "name": "Exposition posthume de Jules Milloz — Peintures",
+    "works": 11
+   },
+   {
+    "name": "Exposition posthume de Jules Milloz — Architecture",
+    "works": 1
+   },
+   {
+    "name": "Exposition posthume de Lucie Grieumard",
+    "works": 5
+   },
+   {
+    "name": "Cercle Photographique des XII",
+    "works": 25
+   },
+   {
+    "name": "Catalogue des œuvres des Sociétaires, Associés et Exposants Temporaires",
+    "works": 504
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Catalogue illustré de la XXXe Exposition de la Société des Artistes Méridionaux, Toulouse, 1939; no printer’s imprint is printed in this copy. Copy: Musée des Augustins, Toulouse.",
+  "notes": "The thirtieth exhibition of the Société des Artistes Méridionaux, held at the Palais des Arts, Toulouse (title leaf), incorporating the Rétrospective Gabriel Durand; the society is stated on the title leaf to be reconnue d’utilité publique par décret du 27 Décembre 1935. No exhibition dates are printed in this copy. The volume is five exhibitions under one continuous printed numbering, 1–594: the Exposition Rétrospective des Œuvres de G. Durand (nos. 1–28, in three medium groups — Pastels, Peintures, Miniatures — preceded by Louis Lacroix’s essay “Un Portraitiste du Second Empire : Gabriel Durand (1809–1882)”; the retrospective’s headnote states that, unless otherwise indicated, the works belong to the collection Cazeaux), the Exposition posthume de Jules Milloz (21 Mai 1876–7 Janvier 1939; nos. 29–55), the Exposition posthume de Lucie Grieumard (nos. 56–60), the Cercle Photographique des XII (nos. 61–85), and the main catalogue of the Sociétaires, Associés et Exposants Temporaires (nos. 86–594), one alphabetical run closing out of order with Cavaillès and Baboulet. The governance is printed in full and carried in the apparatus — Président Georges Vivent — with a Conseil d’Administration replacing the earlier Commissions, an Avocat Conseil, and four rosters (Membres Souscripteurs, Membres Sociétaires, Membres Associés, Exposants Temporaires), the first three carrying admission years running 1905–1939. No membership sigla are printed in the list headings of this edition. The retrospective, posthume and photographic parts print no price column (the Cercle entries carry the mark “»”); in the main catalogue, where no price is offered the price column prints “»”, recorded as no price with the mark flagged on the record, or a word (“Réservé”, once “Vendu”). Eight numbers are nowhere printed (172, 198, 226, 235, 283, 284, 285, 441) and no. 233 is printed twice; 148 bis and 247 bis stand as printed. No dimensions are printed for any work."
  },
  {
   "id": "1898-wien-secession-1",
