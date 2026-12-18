@@ -364,6 +364,90 @@
   "title_page_thumb": "/images/ia-sales/1742-london-cock-oxford-thumb.jpg"
  },
  {
+  "id": "1742-london-cock-oxford-days-2-6",
+  "title": "A Catalogue of the Collection of the Right Honourable Edward Earl of Oxford deceas'd (Days 2–6, with the first day's antiquities run)",
+  "subtitle": "Several capital pictures by the most eminent Italian, French, and Flemish masters; Greek and Roman antiquities; books of prints and drawings, collected by the late Mr. Talman; the King of France's Cabinet complete; the Heads of the most eminent Men in Europe in 30 volumes; divers other valuable curiosities out of the Arundel Collection",
+  "venue": "Mr. Cock's house in the Great Piazza, Covent Garden, London",
+  "dates": "Tuesday, 9 March to Saturday, 13 March 1741-2 (Days 2–6), with the first day's separately numbered antiquities run (Monday, 8 March)",
+  "year": 1742,
+  "organiser": "Mr. Cock",
+  "label": "London — Edward Earl of Oxford (1742)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 465,
+  "sections": [
+   {
+    "name": "First Day's Sale — Bronzes, Urns, and other curious Antiquities",
+    "works": 37
+   },
+   {
+    "name": "Second Day's Sale — Heads of Eminent Men",
+    "works": 24
+   },
+   {
+    "name": "Second Day's Sale — Bronzes, Urns, and other curious Antiquities",
+    "works": 33
+   },
+   {
+    "name": "Second Day's Sale — History Pieces",
+    "works": 25
+   },
+   {
+    "name": "Third Day's Sale — Heads of Eminent Men",
+    "works": 26
+   },
+   {
+    "name": "Third Day's Sale — Bronzes, Antiquities, &c.",
+    "works": 30
+   },
+   {
+    "name": "Third Day's Sale — History Pieces",
+    "works": 25
+   },
+   {
+    "name": "Fourth Day's Sale — Heads of Eminent Men",
+    "works": 28
+   },
+   {
+    "name": "Fourth Day's Sale — Bronzes, Bustos, Antiquities, &c.",
+    "works": 32
+   },
+   {
+    "name": "Fourth Day's Sale — History Pieces",
+    "works": 30
+   },
+   {
+    "name": "Fifth Day's Sale — Heads of Eminent Men",
+    "works": 30
+   },
+   {
+    "name": "Fifth Day's Sale — Bronzes, Bustos, Antiquities, &c.",
+    "works": 31
+   },
+   {
+    "name": "Fifth Day's Sale — History Pieces",
+    "works": 26
+   },
+   {
+    "name": "Sixth Day's Sale — Heads of Eminent Men",
+    "works": 24
+   },
+   {
+    "name": "Sixth Day's Sale — Bronzes, Bustos, Antiquities, &c.",
+    "works": 41
+   },
+   {
+    "name": "Sixth Day's Sale — History Pieces",
+    "works": 23
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item catalogueofcolle00cock, digitised 2011 with funding from the Getty Research Institute) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release completes the catalogue whose first day (heads and pictures, 49 lots) was released on 2026-12-11: 465 records — the first day's separately numbered run of bronzes, urns and other curious antiquities (lots 1–37) and the whole of Days 2–6 (Tuesday 9 to Saturday 13 March 1741-2). Within each day the Heads of Eminent Men and History Pieces runs share one continuous numbering (Day 2: 1–49; Day 3: 1–51; Day 4: 1–58; Day 5: 1–55; Day 6: 1–47), while the antiquities run is numbered separately and restarts at 1 each day (Day 2: 1–33; Day 3: 1–30; Day 4: 1–32; Day 5: 1–31; Day 6: 1–41); each day and run is a distinct section, so section and lot number together key every record. Day 5 prints two lots numbered 16 (the second asterisked in print); both stand as printed. No prices or dimensions are printed, and this copy carries no manuscript annotations transcribed. Dates as printed; England then used the Julian calendar (Old Style), and the printed weekdays agree with 9–13 March 1742. The collector note is the same sourced note carried on the Day 1 entry for this catalogue.",
+  "ia_identifier": "catalogueofcolle00cock",
+  "collector_note": "Edward Harley, 2nd Earl of Oxford (1689–1741), was a Tory politician and one of the great collectors of his age, the only son of Robert Harley, 1st Earl of Oxford. He extended his father's library into the Harleian Collection — some 7,639 manuscript volumes, sold to the nation in 1753 as a foundation collection of the British Museum (now the British Library) — and gathered pictures, antiquities, coins and medals on a grand scale. The pictures and curiosities sold here, including part of the Arundel collection and the collection of the late Mr. Talman, were dispersed at Cock's in March 1742, the year after his death.",
+  "title_page": "/images/ia-sales/1742-london-cock-oxford-days-2-6.jpg",
+  "title_page_thumb": "/images/ia-sales/1742-london-cock-oxford-days-2-6-thumb.jpg"
+ },
+ {
   "id": "1747-london-cock-chandos",
   "title": "A Catalogue of the Genuine Collection of Pictures of His Grace James Duke of Chandos, lately deceas'd",
   "subtitle": "Consisting of great variety of valuable pictures, by the most celebrated Italian, French and Flemish Masters. Which will be sold by auction, by Mr. Cock, at his house in the Great-Piazza, Covent-Garden, on Wednesday May 6, 1747, and the two following days",
@@ -674,6 +758,122 @@
   "collector_note": null,
   "title_page": "/images/ia-sales/1764-brussels-jaupain.jpg",
   "title_page_thumb": "/images/ia-sales/1764-brussels-jaupain-thumb.jpg"
+ },
+ {
+  "id": "1765-brussels-devos-tapisseries",
+  "title": "Catalogue de plusieurs desseins de tapisseries",
+  "subtitle": "Peints par des celebres Maîtres de ces Païs, ci-après specifiés en hauteur, largeur & représentations, qui se vendront publiquement à Bruxelles, à la Maison Mortuaire de feu Monsieur Jean-François De Vos, en son vivant Seigneur de Rethy, Greffier de Sa Majesté en son Conseil Souverain de Brabant. Scituée à la ruë Neuve, le 15. Juillet 1765, & jours suivants, à neuf heures du matin, & à deux heures après-midi",
+  "venue": "Maison mortuaire of Jean-François De Vos, rue Neuve, Brussels",
+  "dates": "15 July 1765 and following days (viewing 11, 12 and 13 July)",
+  "year": 1765,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Jean-François De Vos (1765)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 97,
+  "sections": [
+   {
+    "name": "N° I — Mesures de quatorze pièces de desseins",
+    "works": 14
+   },
+   {
+    "name": "N° II — Tableau d'Autel représentant l'Assomption de la Ste. Vierge",
+    "works": 1
+   },
+   {
+    "name": "N° III — Quatre pièces de Desseins, représentantes les quatre Vertus Cardinaux",
+    "works": 4
+   },
+   {
+    "name": "N° IV — Onze pièces de Desseins représentantes les Campagnes, Batailles & Sieges",
+    "works": 11
+   },
+   {
+    "name": "N° V — Dix pièces de Desseins, représentantes toutes les fonctions Militaires",
+    "works": 10
+   },
+   {
+    "name": "N° VI — Item une pièce de Dessein représentant le Siege de Naples",
+    "works": 1
+   },
+   {
+    "name": "N° VII — Cinq pièces de Desseins représentantes comme suit",
+    "works": 5
+   },
+   {
+    "name": "N° VIII — Huit pièces de Desseins représentantes comme suit",
+    "works": 8
+   },
+   {
+    "name": "N° IX — Quatre pièces de Desseins, peintes par Van Orley & les Païsages d'Achtschellincx",
+    "works": 7
+   },
+   {
+    "name": "N° X — Quatre pièces de Desseins, représentantes comme s'ensuit",
+    "works": 4
+   },
+   {
+    "name": "N° XI — Six pièces de Desseins, représentantes l'Histoire de Renaud & Armide",
+    "works": 6
+   },
+   {
+    "name": "N° XII — Quatre pièces de Desseins, représentantes les Plaisirs des Dieux",
+    "works": 4
+   },
+   {
+    "name": "N° XIII — Sept pièces de Desseins, représentantes des Chinois",
+    "works": 7
+   },
+   {
+    "name": "N° XIV — Sept pièces de Desseins, peintes par Romanelli",
+    "works": 7
+   },
+   {
+    "name": "N° XV — Quatre pièces de Desseins, représentantes l'Histoire de Don Quichotte",
+    "works": 4
+   },
+   {
+    "name": "N° XVI — Quatre pièces de Desseins, représentantes le Pasteur fidel",
+    "works": 4
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863490) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the whole catalogue: 97 lots in 16 printed groups (N° I–XVI), each group a section with its piece numbering restarting, so section and number together key every record. Group IX includes three unnumbered closing 'Item une pièce' lines filed as its lots 5–7, and group VI is a single unnumbered 'Item' line filed as its lot 1; the closing 'Et plusieurs autres Tableaux.' is not a lot and is not recorded. Dimensions are printed for the pieces (Haut./Larg. columns in pieds and pouces); printed 'idem' values are expanded in each lot's size field only. Group XVI's Larg. column prints five value-lines for its four pieces; the extra '9 P' line is assigned to no lot. No prices are printed and this copy carries no manuscript annotations. No weekday is printed; 15 July 1765 was a Monday (Gregorian, in use in the Austrian Netherlands). No collector note is offered: Jean-François De Vos is identified in the catalogue only by his name, his seigneury of Rethy and his office of Greffier of the Sovereign Council of Brabant, and cannot be identified beyond the printed name and title.",
+  "ia_identifier": "b1863490",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1765-brussels-devos-tapisseries.jpg",
+  "title_page_thumb": "/images/ia-sales/1765-brussels-devos-tapisseries-thumb.jpg"
+ },
+ {
+  "id": "1765-brussels-de-bast-fameuse-collection",
+  "title": "Catalogue d'une fameuse collection de tableaux",
+  "subtitle": "De differens Maîtres François, Italiens, Flamands & Hollandois. Dont la Vente se fera à Bruxelles Jeudi 11 Avril 1765 & jours suivans, en Argent de Change, à 9 heures du matin & 2 heures après-midi",
+  "venue": "Brussels (no venue named in the catalogue)",
+  "dates": "Thursday, 11 April 1765 (and following days; viewing 8, 9 and 10 April)",
+  "year": 1765,
+  "organiser": "an unnamed auctioneer",
+  "label": "Brussels — Fameuse collection de tableaux (no owner named) (1765)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 242,
+  "sections": [
+   {
+    "name": "Ecole Italienne",
+    "works": 42
+   },
+   {
+    "name": "Ecole Flamande",
+    "works": 43
+   },
+   {
+    "name": "Ecole Hollandoise",
+    "works": 157
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item b1863486) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the whole catalogue as scanned: 242 records over printed numbers 1–241 in three sections — Ecole Italienne (lots 1–42), Ecole Flamande (lots 43–85) and Ecole Hollandoise (lots 86–241). Two printed number anomalies stand as printed: a second, asterisked lot 108 follows lot 108, and the Diogène & Alexandre lot after lot 135 is printed '130' (a second lot 130; no lot 136 exists). Lot 241 stands at the foot of the last scanned page as a bare printed number with no description and is recorded as printed. Dimensions (H./L. in pouces de France, per the catalogue's key: B. = sur le Bois, C. = sur le Cuivre, T. = sur la Toile) are printed for nearly every lot; this copy's manuscript prices in ink are not printed matter and are excluded throughout. Dates as printed; Brussels then used the Gregorian calendar, and the printed weekday (Jeudi) agrees with 11 April 1765. No collector note is offered: no owner is named — the catalogue offers 'une fameuse collection de tableaux' under no consignor's name, and P. de Bast is its printer, not a collector.",
+  "ia_identifier": "b1863486",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1765-brussels-de-bast-fameuse-collection.jpg",
+  "title_page_thumb": "/images/ia-sales/1765-brussels-de-bast-fameuse-collection-thumb.jpg"
  },
  {
   "id": "1766-london-prestage-montgomerie",
