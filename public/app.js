@@ -2444,6 +2444,14 @@
         salesManifest = manifest;
         salesConv = conv;
         salesState.modernRows = modern.records.map((x) => x.rec);
+        /* The modern source now runs past one page (the landmark
+           sales plus the documented-prices corpus): fetch the
+           remaining pages so the landmark table and its corpus
+           filter always see the whole source. */
+        for (let pg = 2; (pg - 1) * SALES_PAGE_SIZE < modern.total; pg++) {
+          const more = await salesFetchJSON('/api/sales/search?source=modern&page=' + pg + '&pageSize=' + SALES_PAGE_SIZE);
+          salesState.modernRows.push(...more.records.map((x) => x.rec));
+        }
         return salesManifest;
       })().catch((e) => { salesLoadPromise = null; throw e; });
     }
@@ -2801,7 +2809,10 @@
     const el = $('#sales-modern');
     if (!el) return;
     if (salesState.results) { el.innerHTML = ''; return; }
-    const recs = [...salesState.modernRows].sort((a, b) => (b.price_with_premium || 0) - (a.price_with_premium || 0));
+    /* The landmark table shows the landmark sales only: the
+       documented-prices corpus records live on the artist pages
+       (market section) and in sales search, not in this table. */
+    const recs = [...salesState.modernRows].filter((r) => r.corpus !== 'documented-prices').sort((a, b) => (b.price_with_premium || 0) - (a.price_with_premium || 0));
     el.innerHTML = '<div class="results-head"><div><h2 style="font-size:26px">Modern landmark sales</h2><div class="meta">Ten landmark sales, each verified against public sources and cited on its record. Hammer and price-with-premium are always separate figures.</div></div></div>'
       + '<div class="table-wrap"><table class="table salon-table"><thead><tr><th>Artist</th><th>Work</th><th>Sale</th><th>Lot</th><th>Estimate</th><th>Price</th><th>Citation</th></tr></thead><tbody>'
       + recs.map((r) => {
@@ -3907,6 +3918,7 @@
     for (const r of d.recorded) addRef(state, 'mkt', `“${r.work}” — ${r.event || 'price'}${r.year ? ', ' + r.year : ''}${r.amount ? `, ${r.amount.toLocaleString()} ${r.unit}` : ''}. ${r.institution ? r.institution + '. ' : 'Wikidata. '}${r.workUrl}${r.wikidataUrl && r.wikidataUrl !== r.workUrl ? ` Wikidata: ${r.wikidataUrl}` : ''}`, { year: r.year });
     for (const s of d.atlasSales || []) addRef(state, 'mkt', `“${s.title}” — sold ${s.date || s.year || 'n.d.'}${s.house ? ', ' + s.house : ''}${s.price ? ', ' + s.price : ''}. ${s.sourceLabel}, Historic Art Sales (Atlas), via the identity layer. #/sales`, { year: s.year });
     for (const s of d.atlasOffered || []) addRef(state, 'mkt', `“${s.title}” — offered ${s.date || s.year || 'n.d.'}${s.sale ? ', ' + s.sale : ''}${s.lot ? ', lot ' + s.lot : ''}${s.section ? ' (' + s.section + ')' : ''}. Sale catalogue (Atlas), via the identity layer — sales result unknown. ${s.cataloguePage || ''}`, { year: s.year });
+    for (const s of d.atlasDocumented || []) addRef(state, 'mkt', `“${s.title}” — sold ${s.date || s.year || 'n.d.'}${s.house ? ', ' + s.house : ''}${s.price ? ', ' + s.price : ''}${s.basis ? ' (' + s.basis + ')' : ''}${s.status === 'reported' ? ' — reported' : ''}. Documented prices (open sources), Atlas. ${(s.sources && s.sources[0]) ? s.sources[0].url : ''}`, { year: s.year });
     $('#sm-market').textContent = `${d.recorded.length + (d.atlasSalesTotal || 0)} recorded transactions · ${d.provenance.length} provenance records`;
     const marketWithheld = (d.atlasWithheld || []).filter((w) => !w.sources.length || w.sources.includes('sales'));
     const salesRows = (rows) => rows.map((s) => `<tr><td>${esc(s.date || s.year || 'n.d.')}</td><td>${esc(s.title)}${s.lot ? ` <span class="sub">lot ${esc(s.lot)}</span>` : ''}</td><td>${esc(s.house || '')}</td><td><b>${esc(s.price || '')}</b></td><td><a href="#/sales">${esc(s.sourceLabel)}</a></td></tr>`).join('');
@@ -3914,12 +3926,15 @@
     const offeredWithheld = (d.atlasWithheld || []).filter((w) => (w.sources || []).includes('ia-catalogues'));
     const offeredRows = (rows) => rows.map((s) => `<tr><td>${esc(s.date || s.year || 'n.d.')}</td><td>${esc(s.title)}${s.lot ? ` <span class="sub">lot ${esc(s.lot)}${s.section ? ' · ' + esc(s.section) : ''}</span>` : ''}${s.asPrinted ? ` <span class="sub">artist as printed: ${esc(s.asPrinted)}</span>` : ''}</td><td>${esc(s.sale || '')}${s.house ? ` <span class="sub">${esc(s.house)}</span>` : ''}</td><td>${s.cataloguePage ? `<a href="${esc(s.cataloguePage)}">Sale catalogue</a>` : ''}</td></tr>`).join('');
     const offeredBlock = ((d.atlasOffered || []).length || offeredWithheld.length) ? `<h3>Offered — sales result unknown</h3><p class="source-line">Lots offered in a sale catalogue, matched to this artist through the Atlas identity layer. The catalogue offered the work; no price or sales result is recorded for it here.${d.atlasOfferedTotal > (d.atlasOffered || []).length ? ` Showing ${(d.atlasOffered || []).length} of ${d.atlasOfferedTotal}.` : ''}</p>${(d.atlasOffered || []).length ? `<table class="table"><tr><th>Date</th><th>Work</th><th>Sale</th><th>Catalogue</th></tr>${offeredRows((d.atlasOffered || []).slice(0, 25))}</table>${(d.atlasOffered || []).length > 25 ? `<details><summary>${plural((d.atlasOffered || []).length - 25, 'further offering')}</summary><table class="table">${offeredRows((d.atlasOffered || []).slice(25))}</table></details>` : ''}` : ''}${offeredWithheld.length ? `<p class="source-line">Withheld by the identity layer, because the printed heading does not distinguish this artist from another of the same name: ${offeredWithheld.map((w) => `${w.count} record${w.count === 1 ? '' : 's'} — ${esc(w.reason)}`).join(' ')}</p>` : ''}` : '';
+    const documentedRows = (rows) => rows.map((s) => `<tr><td>${esc(s.date || s.year || 'n.d.')}</td><td>${s.image ? `<img class="sale-thumb" src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : ''}${esc(s.title)}${s.workYear ? ` <span class="sub">(${esc(s.workYear)})</span>` : ''}${s.lot ? ` <span class="sub">lot ${esc(s.lot)}</span>` : ''}${s.wNumber ? ` <span class="sub">${esc(s.wNumber)}</span>` : ''}${s.medium || s.dimensions ? `<div class="sub">${esc([s.medium, s.dimensions ? s.dimensions + ' cm' : ''].filter(Boolean).join(' · '))}</div>` : ''}</td><td>${esc(s.house || '')}${s.city ? ` <span class="sub">${esc(s.city)}</span>` : ''}${s.saleName ? `<div class="sub">${esc(s.saleName)}</div>` : ''}</td><td><b>${esc(s.price || '')}</b>${s.basis ? ` <span class="sub">${esc(s.basis)}</span>` : ''}${s.status === 'reported' ? ` <span class="sub">· reported</span>` : ''}${s.hammer ? `<div class="sub">Hammer ${esc(s.hammer)}</div>` : ''}</td><td>${(s.sources || []).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('<br>')}</td></tr>`).join('');
+    const documentedBlock = (d.atlasDocumented || []).length ? `<h3>Documented prices from open sources</h3><p class="source-line">Auction prices published openly by the houses and in the press, collected record by record for the Atlas and shown most recent first. “Documented” means the house’s own published result, or two independent reports that agree; “reported” marks a figure resting on a single credible report. The price stands exactly as published, with its basis; the hammer is shown where a source published it.${d.atlasDocumentedTotal > (d.atlasDocumented || []).length ? ` Showing ${(d.atlasDocumented || []).length} of ${d.atlasDocumentedTotal}.` : ''}</p><table class="table"><tr><th>Date</th><th>Work</th><th>House</th><th>Price</th><th>Sources</th></tr>${documentedRows((d.atlasDocumented || []).slice(0, 25))}</table>${(d.atlasDocumented || []).length > 25 ? `<details><summary>${plural((d.atlasDocumented || []).length - 25, 'further documented price')}</summary><table class="table">${documentedRows((d.atlasDocumented || []).slice(25))}</table></details>` : ''}` : '';
     const priced = d.recorded.filter((r) => r.amount);
     const wpMkt = wikiSections(pr.wikipedia, 'market');
     $('#body-market').innerHTML = `
       <div class="notice">${esc(d.note)}</div>${errs(d.errors)}
       ${atlasSalesBlock}
       ${offeredBlock}
+      ${documentedBlock}
       ${priced.length ? `<h3>Documented prices</h3><table class="table"><tr><th></th><th>Year</th><th>Work</th><th>Price</th><th>Context</th></tr>${priced.map((r) => `<tr><td>${r.image ? `<img class="sale-thumb" src="${esc(r.image)}" alt="${esc(r.work)}" loading="lazy">` : ''}</td><td>${esc(r.year || 'n.d.')}</td><td>${link(r.workUrl, r.work)}</td><td><b>${esc(r.amount.toLocaleString())} ${esc(r.unit)}</b></td><td>${esc([r.event, r.buyer && 'buyer: ' + r.buyer, r.seller && 'seller: ' + r.seller].filter(Boolean).join(' · '))}</td></tr>`).join('')}</table><p class="source-line">Images of the works: Wikimedia Commons, via each work's Wikidata record.</p>` : ''}
       ${d.recorded.filter((r) => !r.amount).length ? `<h3>Sales, acquisitions & ownership events</h3>${list(d.recorded.filter((r) => !r.amount), (r) => `<li><span class="yr">${esc(r.year || 'n.d.')}</span> ${r.image ? `<img class="sale-thumb-sm" src="${esc(r.image)}" alt="${esc(r.work)}" loading="lazy">` : ''}${link(r.workUrl, r.work)} — ${esc(r.event)}${r.buyer ? ` · to ${esc(r.buyer)}` : ''}${r.seller ? ` · from ${esc(r.seller)}` : ''}${r.year && pr.birthYear && r.year >= pr.birthYear && r.year <= (pr.deathYear || 9999) ? '<span class="tag-life">LIFETIME</span>' : ''}</li>`, 15)}` : ''}
       ${d.wikipediaMentions.length ? `<h3>Sales and prices reported in the literature</h3>${d.wikipediaCite ? `<p class="source-line">Sentences from the encyclopaedic article that mention sales, auctions, commissions or prices. ${citeBtn(d.wikipediaCite)}</p>` : ''}${list(d.wikipediaMentions, (s) => `<li>${esc(s.text)} <span class="sub">— §${esc(s.section)}</span></li>`, 10)}` : ''}
