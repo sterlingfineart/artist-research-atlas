@@ -17541,5 +17541,2110 @@
   ],
   "source": "Printed catalogue, parsed from the catalogue itself: XIX. Ausstellung der Vereinigung bildender Künstler Österreichs Secession. Wien, Januar–Februar 1904. (Druck von Adolf Holzhausen in Wien.) Copy: Frick Art Reference Library (Internet Archive: frick-31072002491332).",
   "notes": "The nineteenth Secession exhibition (Januar-Februar 1904) gives its rooms to nine closed collections by foreign artists, as the introduction (leaves 9-10) announces: Ferdinand Hodler (31 works, in the Vorraum and Hauptsaal), Edvard Munch (20, Saal II), Axel Gallén (4, Saal III), the dead Hans von Marées (10, Saal IV, seven of them lent by the königliche Gemälde-Galerie in Schleißheim), Ludwig von Hofmann (6, Saal V), Wilhelm Laage (12, Saal VI), Cuno Amiet (30, Saal VII and the Durchgang), Emil Rudolf Weiss (25, Saal VIII) and Thorn Prikker (16, Saal IX) - 154 works in all, the catalogue printed throughout in red. No prices are printed. This is the last exhibition in this release; further Vienna exhibitions and societies are in preparation and will be added."
+ },
+ {
+  "id": "1786-wien-akademie-verzeichniss-k-k-akademie-bildender",
+  "title": "Verzeichniß der von der k. k. Akademie bildender Künste ausgestellten Kunstwerke 1786",
+  "subtitle": "As printed in the original exhibition catalogue (1786)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1786",
+  "year": 1786,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1786",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 96,
+  "sections": [
+   {
+    "name": "",
+    "works": 96
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Verzeichniß der von der k. k. Akademie bildender Künste ausgestellten Kunstwerke 1786. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1834-wien-akademie-offentlich-ausgestellt-gebaude-osterreichisch-kaiserlichen",
+  "title": "Kunstwerke, öffentlich ausgestellt im Gebäude der österreichisch-kaiserlichen Akademie der bildenden Künste bey St. Anna: Im Jahre 1834",
+  "subtitle": "As printed in the original exhibition catalogue (1834)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1834",
+  "year": 1834,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1834",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 373,
+  "sections": [
+   {
+    "name": "Zeichnungen, Kupferftiche, Lithographien, Miniatur und Wafjerfarben = Gemählde,",
+    "works": 83
+   },
+   {
+    "name": "Zeichnungen von Sptira,",
+    "works": 69
+   },
+   {
+    "name": "Zeichnungen von Peter Fendi.",
+    "works": 5
+   },
+   {
+    "name": "Zeichnungen von Peter Fendt,",
+    "works": 216
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kunstwerke, öffentlich ausgestellt im Gebäude der österreichisch-kaiserlichen Akademie der bildenden Künste bey St. Anna: Im Jahre 1834. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "The architecture section interleaves with the painting sequence, and the parse recovers about 81% of the printed numbers; the missing blocks (60–66, 94–104, 147–151, 190–199, 290–299, 427–436) are fused or illegible in the scan’s text layer and are listed in the file’s apparatus."
+ },
+ {
+  "id": "1835-wien-akademie-offentlich-ausgestellt-gebaude-oesterreichisch-kaiserlichen",
+  "title": "Kunstwerke, öffentlich ausgestellt im Gebäude der Oesterreichisch = kaiserlichen Akademie der bildenden Künste bei St. Anna: Im Jahre 1835",
+  "subtitle": "As printed in the original exhibition catalogue (1835)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1835",
+  "year": 1835,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1835",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 277,
+  "sections": [
+   {
+    "name": "",
+    "works": 45
+   },
+   {
+    "name": "zeichnungen von Anton von Perger. N",
+    "works": 232
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kunstwerke, öffentlich ausgestellt im Gebäude der Oesterreichisch = kaiserlichen Akademie der bildenden Künste bei St. Anna: Im Jahre 1835. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1837-wien-akademie-offentlich-ausgestellt-gebaude-osterreichisch-kaiserlichen",
+  "title": "Kunstwerke, öffentlich ausgestellt im Gebäude der Österreichisch = kaiserlichen Akademie der bildenden Künste bei St. Anna: Im Jahre 1837",
+  "subtitle": "As printed in the original exhibition catalogue (1837)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1837",
+  "year": 1837,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1837",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 490,
+  "sections": [
+   {
+    "name": "",
+    "works": 490
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kunstwerke, öffentlich ausgestellt im Gebäude der Österreichisch = kaiserlichen Akademie der bildenden Künste bei St. Anna: Im Jahre 1837. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1839-wien-akademie-offentlich-ausgestellt-gebaude-osterreichisch-kaiserlichen",
+  "title": "Kunstwerke, öffentlich ausgestellt im Gebäude der Österreichisch = kaiserlichen Akademie der vereinigten bildenden Künste bei St. Anna: im Jahre 1839",
+  "subtitle": "As printed in the original exhibition catalogue (1839)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1839",
+  "year": 1839,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1839",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 351,
+  "sections": [
+   {
+    "name": "",
+    "works": 110
+   },
+   {
+    "name": "Aquarelle,",
+    "works": 241
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kunstwerke, öffentlich ausgestellt im Gebäude der Österreichisch = kaiserlichen Akademie der vereinigten bildenden Künste bei St. Anna: im Jahre 1839. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1840-wien-akademie-welche-oesterreichisch-kaiserliche-akademie-vereinigten",
+  "title": "Kunstwerke der Ausstellung, welche die Oesterreichisch = kaiserliche Akademie der vereinigten bildenden Künste im Gebäude des k. k. polytechnischen Institutes: Im Jahre 1840 veranstaltet hat",
+  "subtitle": "As printed in the original exhibition catalogue (1840)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1840",
+  "year": 1840,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1840",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 716,
+  "sections": [
+   {
+    "name": "",
+    "works": 716
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kunstwerke der Ausstellung, welche die Oesterreichisch = kaiserliche Akademie der vereinigten bildenden Künste im Gebäude des k. k. polytechnischen Institutes: Im Jahre 1840 veranstaltet hat. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1841-wien-akademie-kunstausstellung-welche-oesterreichisch-kaiserliche-akademie",
+  "title": "Werke der Kunstausstellung, welche die Oesterreichisch = kaiserliche Akademie der vereingten bildenden Künste im Gebäude des k. k. polytechnischen Institutes: Im Jahre 1841 veranstaltet hat",
+  "subtitle": "As printed in the original exhibition catalogue (1841)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1841",
+  "year": 1841,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1841",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 419,
+  "sections": [
+   {
+    "name": "",
+    "works": 419
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Werke der Kunstausstellung, welche die Oesterreichisch = kaiserliche Akademie der vereingten bildenden Künste im Gebäude des k. k. polytechnischen Institutes: Im Jahre 1841 veranstaltet hat. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1843-wien-akademie-kunstausstellung-welche-oesterreichisch-kaiserliche-akademie",
+  "title": "Werke der Kunstausstellung, welche die Oesterreichisch = kaiserliche Akademie der vereinigten bildenden Künste im Gebäude des k. k. polytechnischen Institutes: Im Jahre 1843 veranstaltet hat",
+  "subtitle": "As printed in the original exhibition catalogue (1843)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1843",
+  "year": 1843,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1843",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 492,
+  "sections": [
+   {
+    "name": "",
+    "works": 492
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Werke der Kunstausstellung, welche die Oesterreichisch = kaiserliche Akademie der vereinigten bildenden Künste im Gebäude des k. k. polytechnischen Institutes: Im Jahre 1843 veranstaltet hat. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1845-wien-akademie-kunstausstellung-welche-oesterreichisch-kaiserliche-akademie",
+  "title": "Werke der Kunstausstellung, welche die Oesterreichisch - kaiserliche Akademie der vereinigten bildenden Künste im Gebäude zu St. Anna 1845 veranstaltet hat",
+  "subtitle": "As printed in the original exhibition catalogue (1845)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1845",
+  "year": 1845,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1845",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 437,
+  "sections": [
+   {
+    "name": "",
+    "works": 437
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Werke der Kunstausstellung, welche die Oesterreichisch - kaiserliche Akademie der vereinigten bildenden Künste im Gebäude zu St. Anna 1845 veranstaltet hat. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1849-wien-kunstverein-verzeichniss-welche-dem-wiener-kunst",
+  "title": "Verzeichniß der Kunstwerke, welche in der von dem Wiener Kunst-Vereine veranstalteten Ausstellung in dem Gebäude der k. k. Akademie der bildenden Künste zu St. Anna öffentlich ausgestellt sind",
+  "subtitle": "As printed in the original exhibition catalogue (1849)",
+  "venue": "Wiener Kunst-Verein (at the Akademie, St. Anna), Wien",
+  "dates": "1849",
+  "year": 1849,
+  "organiser": "Wiener Kunst-Verein",
+  "label": "Wiener Kunst-Verein 1849",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 256,
+  "sections": [
+   {
+    "name": "",
+    "works": 256
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Verzeichniß der Kunstwerke, welche in der von dem Wiener Kunst-Vereine veranstalteten Ausstellung in dem Gebäude der k. k. Akademie der bildenden Künste zu St. Anna öffentlich ausgestellt sind. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1850-wien-kunstverein-verzeichniss-welche-dem-wiener-kunst",
+  "title": "Verzeichniß der Kunstwerke, welche in der von dem Wiener Kunst-Vereine veranstalteten Ausstellung in dem Gebäude der k. k. Akademie der bildenden Künste zu St. Anna öffentlich ausgestellt sind",
+  "subtitle": "As printed in the original exhibition catalogue (1850)",
+  "venue": "Wiener Kunst-Verein (at the Akademie, St. Anna), Wien",
+  "dates": "1850",
+  "year": 1850,
+  "organiser": "Wiener Kunst-Verein",
+  "label": "Wiener Kunst-Verein 1850",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 322,
+  "sections": [
+   {
+    "name": "",
+    "works": 322
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Verzeichniß der Kunstwerke, welche in der von dem Wiener Kunst-Vereine veranstalteten Ausstellung in dem Gebäude der k. k. Akademie der bildenden Künste zu St. Anna öffentlich ausgestellt sind. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1858-wien-akademie-verzeichniss-offentlich-kaiserl-konigl-akademie",
+  "title": "Verzeichniss der öffentlich ausgestellten Kunstwerke an der kaiserl. königl. Akademie der bildenden Künste bei St. Anna: Im Jahre 1858",
+  "subtitle": "As printed in the original exhibition catalogue (1858)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1858",
+  "year": 1858,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1858",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 361,
+  "sections": [
+   {
+    "name": "Oelgemälde.",
+    "works": 197
+   },
+   {
+    "name": "Fortsetzung der I. Abtheilung. Im dritten Stock.",
+    "works": 119
+   },
+   {
+    "name": "IL. Abtheilung, im zweiten Hofe des St. Annagebäudes . Plastische Werke und Cartons.",
+    "works": 45
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Verzeichniss der öffentlich ausgestellten Kunstwerke an der kaiserl. königl. Akademie der bildenden Künste bei St. Anna: Im Jahre 1858. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1859-wien-akademie-verzeichniss-offentlich-kaiserl-konigl-akademie",
+  "title": "Verzeichniss der öffentlich ausgestellten Kunstwerke an der kaiserl. königl. Akademie der bildenden Künste bei St. Anna: Im Jahre 1859",
+  "subtitle": "As printed in the original exhibition catalogue (1859)",
+  "venue": "Akademie der bildenden Künste, Wien",
+  "dates": "1859",
+  "year": 1859,
+  "organiser": "Akademie der bildenden Künste, Wien",
+  "label": "Vienna Academy 1859",
+  "series": "Vienna Academy — Exhibitions · Wien",
+  "works": 233,
+  "sections": [
+   {
+    "name": "I. Abtheilung im zweiten Stocke.",
+    "works": 35
+   },
+   {
+    "name": "Oelgemälde und Cartons.",
+    "works": 173
+   },
+   {
+    "name": "IT. Abtheilung im dritten Stocke,",
+    "works": 12
+   },
+   {
+    "name": "Plastische Werke.",
+    "works": 13
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Verzeichniss der öffentlich ausgestellten Kunstwerke an der kaiserl. königl. Akademie der bildenden Künste bei St. Anna: Im Jahre 1859. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1899-wien-miethke-collectiv-hans-schwaiger-gesellschaft-deutscher",
+  "title": "Collectiv-Ausstellung Hans Schwaiger Gesellschaft deutscher Aquarellisten - Jugend: März 1899",
+  "subtitle": "As printed in the original exhibition catalogue (1899)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März 1899",
+  "year": 1899,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Collectiv-Ausstellung Hans Schwaiger Gesellschaft… · 1899",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 172,
+  "sections": [
+   {
+    "name": "",
+    "works": 172
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Collectiv-Ausstellung Hans Schwaiger Gesellschaft deutscher Aquarellisten - Jugend: März 1899. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1900-wien-kuenstlerhaus-zweite-des-kunstlerbundes-hagen-genossenschaft",
+  "title": "Zweite Ausstellung des Künstlerbundes Hagen der Genossenschaft bild. Künstler Wiens - Künstlerhaus 1900",
+  "subtitle": "As printed in the original exhibition catalogue (1900)",
+  "venue": "Künstlerhaus, Wien",
+  "dates": "1900",
+  "year": 1900,
+  "organiser": "Genossenschaft bildender Künstler Wiens (Künstlerhaus)",
+  "label": "Zweite Ausstellung des Künstlerbundes Hagen der… · 1900",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 247,
+  "sections": [
+   {
+    "name": "SAAL I BAMBERGER GUSTAV, WIEN.",
+    "works": 54
+   },
+   {
+    "name": "SAAL II",
+    "works": 31
+   },
+   {
+    "name": "SAAL III",
+    "works": 82
+   },
+   {
+    "name": "SAAL IV",
+    "works": 45
+   },
+   {
+    "name": "SAAL V",
+    "works": 35
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Zweite Ausstellung des Künstlerbundes Hagen der Genossenschaft bild. Künstler Wiens - Künstlerhaus 1900. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Cover reads “Zweite Ausstellung des Künstlerbundes Hagen der Genossenschaft bild. Künstler Wiens — Künstlerhaus — 1900” (sight-checked; the decorative numerals OCR as “1922”). The Hagenbund showing at the Künstlerhaus in 1900, before its own Zedlitzhalle series began in 1902 — a different “second exhibition” from the März 1902 catalogue below. The Hagenbund’s second exhibition, shown at the Künstlerhaus (Genossenschaft bildender Künstler Wiens) in 1900, before its own Zedlitzhalle series began in 1902."
+ },
+ {
+  "id": "1901-wien-miethke-collectiv-clemens-pausinger-michetti-hans",
+  "title": "Collectiv-Ausstellung Clemens von Pausinger, Michetti, Hans Schwaiger, B. Knüpfer und andere: Ernst Berger - Geschichte und Entwicklung der Maltechnik",
+  "subtitle": "As printed in the original exhibition catalogue (1901)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1901",
+  "year": 1901,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Collectiv-Ausstellung Clemens von Pausinger, Michetti,… · 1901",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 104,
+  "sections": [
+   {
+    "name": "- PLASTIKEN -",
+    "works": 104
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Collectiv-Ausstellung Clemens von Pausinger, Michetti, Hans Schwaiger, B. Knüpfer und andere: Ernst Berger - Geschichte und Entwicklung der Maltechnik. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1901-wien-miethke-skizzen-studienausstellung-mitgliedern-des-kunstlerbundes",
+  "title": "Skizzen- und Studienausstellung von Mitgliedern des Künstlerbundes Hagen",
+  "subtitle": "As printed in the original exhibition catalogue (1901)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1901",
+  "year": 1901,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Skizzen- und Studienausstellung von Mitgliedern des… · 1901",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 75,
+  "sections": [
+   {
+    "name": "",
+    "works": 75
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Skizzen- und Studienausstellung von Mitgliedern des Künstlerbundes Hagen. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1902-1903-wien-miethke-des-vereines-deutscher-bildender-kunstler",
+  "title": "Ausstellung des Vereines deutscher bildender Künstler in Böhmen: 15. November 1902 bis 15. Jänner 1903",
+  "subtitle": "As printed in the original exhibition catalogue (1902–1903)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Jänner 1903",
+  "year": 1902,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Ausstellung des Vereines deutscher bildender Künstler in… · 1902–1903",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 131,
+  "sections": [
+   {
+    "name": "",
+    "works": 111
+   },
+   {
+    "name": "PLASTIKEN.",
+    "works": 20
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Ausstellung des Vereines deutscher bildender Künstler in Böhmen: 15. November 1902 bis 15. Jänner 1903. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1902-wien-hagenbund-dritten-kunst-leben-des-kindes",
+  "title": "Katalog der dritten Ausstellung: die Kunst im Leben des Kindes ; Ausstellung des Künstlerbundes Hagen und des Deutschen Buchgewerbe-Vereines Leipzig ; April - Mai 1902",
+  "subtitle": "As printed in the original exhibition catalogue (1902)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "April–Mai 1902",
+  "year": 1902,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der dritten Ausstellung: die Kunst im Leben des… · 1902",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 61,
+  "sections": [
+   {
+    "name": "",
+    "works": 24
+   },
+   {
+    "name": "SAAL IV 1. SAMMLUNG FIGDOR.",
+    "works": 15
+   },
+   {
+    "name": "Diverses Spielzeug.",
+    "works": 1
+   },
+   {
+    "name": "SAAL VI.",
+    "works": 20
+   },
+   {
+    "name": "I, Kärntnerstrasse 23. Specialabtheilungen für",
+    "works": 1
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der dritten Ausstellung: die Kunst im Leben des Kindes ; Ausstellung des Künstlerbundes Hagen und des Deutschen Buchgewerbe-Vereines Leipzig ; April - Mai 1902. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1902-wien-hagenbund-eroffnungsausstellung-kunstlerbund-hagen-januar-1902",
+  "title": "Katalog der Eröffnungsausstellung: Künstlerbund Hagen ; Januar 1902",
+  "subtitle": "As printed in the original exhibition catalogue (1902)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Januar 1902",
+  "year": 1902,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der Eröffnungsausstellung: Künstlerbund Hagen ;… · 1902",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 113,
+  "sections": [
+   {
+    "name": "SAAL I",
+    "works": 38
+   },
+   {
+    "name": "SAAL II.",
+    "works": 16
+   },
+   {
+    "name": "SAAL III.",
+    "works": 9
+   },
+   {
+    "name": "SAAL IV.",
+    "works": 31
+   },
+   {
+    "name": "SAAL V. THIELE FRANZ, Maler. Wien. M.",
+    "works": 19
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der Eröffnungsausstellung: Künstlerbund Hagen ; Januar 1902. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1902-wien-hagenbund-v-kunstlerbund-hagen-november-december",
+  "title": "Katalog der V. Ausstellung Künstlerbund Hagen - November December 1902",
+  "subtitle": "As printed in the original exhibition catalogue (1902)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "1902",
+  "year": 1902,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der V. Ausstellung Künstlerbund Hagen - November… · 1902",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 227,
+  "sections": [
+   {
+    "name": "SAAL I.",
+    "works": 46
+   },
+   {
+    "name": "SAAL II.",
+    "works": 31
+   },
+   {
+    "name": "SAAL III.",
+    "works": 42
+   },
+   {
+    "name": "SAAL IV.",
+    "works": 23
+   },
+   {
+    "name": "SAAL V,",
+    "works": 41
+   },
+   {
+    "name": "SAAL VI.",
+    "works": 23
+   },
+   {
+    "name": "SAAL VII.",
+    "works": 21
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der V. Ausstellung Künstlerbund Hagen - November December 1902. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1902-wien-hagenbund-vierten-october-november-1902-kunstlerbund",
+  "title": "Katalog der vierten Ausstellung: October - November 1902; Künstlerbund Hagen; Collectiv-Ausstellung der Vereinigung bildender Künstler \"Manes\", Prag",
+  "subtitle": "As printed in the original exhibition catalogue (1902)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "October–November 1902",
+  "year": 1902,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der vierten Ausstellung: October - November 1902;… · 1902",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 120,
+  "sections": [
+   {
+    "name": "",
+    "works": 120
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der vierten Ausstellung: October - November 1902; Künstlerbund Hagen; Collectiv-Ausstellung der Vereinigung bildender Künstler \"Manes\", Prag. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "POSSIBLE ATLAS DUPLICATE — check"
+ },
+ {
+  "id": "1902-wien-hagenbund-zweiten-marz-1902",
+  "title": "Katalog der zweiten Ausstellung: März 1902",
+  "subtitle": "As printed in the original exhibition catalogue (1902)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "März 1902",
+  "year": 1902,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der zweiten Ausstellung: März 1902 · 1902",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 244,
+  "sections": [
+   {
+    "name": "SAAL I.",
+    "works": 76
+   },
+   {
+    "name": "SAAL II",
+    "works": 43
+   },
+   {
+    "name": "SAAL III.",
+    "works": 28
+   },
+   {
+    "name": "SAAL IV.",
+    "works": 67
+   },
+   {
+    "name": "SAAL V.",
+    "works": 30
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der zweiten Ausstellung: März 1902. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1903-wien-hagenbund-vi-19-arnold-bocklin-januar",
+  "title": "Katalog der VI. Ausstellung : 19 Werke von Arnold Böcklin ; Januar 1903",
+  "subtitle": "As printed in the original exhibition catalogue (1903)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Januar 1903",
+  "year": 1903,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der VI. Ausstellung : 19 Werke von Arnold Böcklin… · 1903",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 18,
+  "sections": [
+   {
+    "name": "Malerei und Dichtung",
+    "works": 18
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der VI. Ausstellung : 19 Werke von Arnold Böcklin ; Januar 1903. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Works listed by title with dotted leaders; no catalogue numbers printed. The catalogue advertises 19 works; 18 titles are listed — one work is not accounted for in the list as scanned."
+ },
+ {
+  "id": "1903-wien-miethke-dezember-1903",
+  "title": "Dezember-Ausstellung 1903",
+  "subtitle": "As printed in the original exhibition catalogue (1903)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1903",
+  "year": 1903,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Dezember-Ausstellung 1903 · 1903",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 144,
+  "sections": [
+   {
+    "name": "STÄNDIGE AUSSTELLUNG VON HERVORRAGENDEN ALTEN UND MODERNEN GEMÄLDEN PLASTIKEN -",
+    "works": 144
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Dezember-Ausstellung 1903. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1903-wien-miethke-kollektiv-arturo-rietti-franz-stuck",
+  "title": "Kollektiv-Ausstellung Arturo Rietti, Franz Stuck, Meunier u. and.",
+  "subtitle": "As printed in the original exhibition catalogue (1903)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März–April 1903",
+  "year": 1903,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Arturo Rietti, Franz Stuck, Meunier… · 1903",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 138,
+  "sections": [
+   {
+    "name": "nen Gemälden, Plastiken und",
+    "works": 138
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Arturo Rietti, Franz Stuck, Meunier u. and.. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Exhibition März–April 1903 (the “1739” in the OCR is the Belvedere shelf mark K1739)."
+ },
+ {
+  "id": "1904-1905-wien-hagenbund-herbst-november-1904-janner-1905",
+  "title": "Katalog der Herbst-Ausstellung: November 1904 - Jänner 1905",
+  "subtitle": "As printed in the original exhibition catalogue (1904–1905)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Jänner 1905",
+  "year": 1904,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der Herbst-Ausstellung: November 1904 - Jänner… · 1904–1905",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 203,
+  "sections": [
+   {
+    "name": "SAAL I.",
+    "works": 22
+   },
+   {
+    "name": "SAAL II.",
+    "works": 23
+   },
+   {
+    "name": "SAAL III.",
+    "works": 41
+   },
+   {
+    "name": "SAAL IV.",
+    "works": 21
+   },
+   {
+    "name": "SAAL V.",
+    "works": 16
+   },
+   {
+    "name": "SAAL VI.",
+    "works": 80
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der Herbst-Ausstellung: November 1904 - Jänner 1905. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1904-wien-hagenbund-elften-marz-juni-1904",
+  "title": "Katalog der elften Ausstellung: März Juni 1904",
+  "subtitle": "As printed in the original exhibition catalogue (1904)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Juni 1904",
+  "year": 1904,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der elften Ausstellung: März Juni 1904 · 1904",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 111,
+  "sections": [
+   {
+    "name": "",
+    "works": 111
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der elften Ausstellung: März Juni 1904. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1904-wien-hagenbund-zehnten-januar-1904",
+  "title": "Katalog der zehnten Ausstellung - Januar 1904",
+  "subtitle": "As printed in the original exhibition catalogue (1904)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Januar 1904",
+  "year": 1904,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der zehnten Ausstellung - Januar 1904 · 1904",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 207,
+  "sections": [
+   {
+    "name": "",
+    "works": 207
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der zehnten Ausstellung - Januar 1904. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1904-wien-miethke-kunstlervereinigung-sava-slovenische-kunstler-marz",
+  "title": "Ausstellung der Künstlervereinigung \"Sava\" (Slovenische Künstler): März - April 1904",
+  "subtitle": "As printed in the original exhibition catalogue (1904)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März–April 1904",
+  "year": 1904,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Ausstellung der Künstlervereinigung \"Sava\" (Slovenische… · 1904",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 80,
+  "sections": [
+   {
+    "name": "PLASTIKEN",
+    "works": 80
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Ausstellung der Künstlervereinigung \"Sava\" (Slovenische Künstler): März - April 1904. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1904-wien-miethke-raffaelli-gemalde-technik-trockenen-raffaelli",
+  "title": "Raffaelli-Ausstellung: Gemälde in der Technik der trockenen Raffaelli-Ölfarben",
+  "subtitle": "As printed in the original exhibition catalogue (1904)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1904",
+  "year": 1904,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Raffaelli-Ausstellung: Gemälde in der Technik der… · 1904",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 93,
+  "sections": [
+   {
+    "name": "",
+    "works": 93
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Raffaelli-Ausstellung: Gemälde in der Technik der trockenen Raffaelli-Ölfarben. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1905-wien-hagenbund-funfzehnten-marz-juni-1905",
+  "title": "Katalog der fünfzehnten Ausstellung: März Juni 1905",
+  "subtitle": "As printed in the original exhibition catalogue (1905)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Juni 1905",
+  "year": 1905,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der fünfzehnten Ausstellung: März Juni 1905 · 1905",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 169,
+  "sections": [
+   {
+    "name": "",
+    "works": 84
+   },
+   {
+    "name": "SAAL III. 1 AJLEZ JOSEF, Bildhauer. Wien.",
+    "works": 85
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der fünfzehnten Ausstellung: März Juni 1905. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1905-wien-hagenbund-vierzehnten-februar-1905",
+  "title": "Katalog der vierzehnten Ausstellung: Februar 1905",
+  "subtitle": "As printed in the original exhibition catalogue (1905)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Februar 1905",
+  "year": 1905,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der vierzehnten Ausstellung: Februar 1905 · 1905",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 337,
+  "sections": [
+   {
+    "name": "",
+    "works": 337
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der vierzehnten Ausstellung: Februar 1905. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1905-wien-miethke-anton-romako",
+  "title": "Anton Romako",
+  "subtitle": "As printed in the original exhibition catalogue (1905)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Dezember 1905",
+  "year": 1905,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Anton Romako · 1905",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 62,
+  "sections": [
+   {
+    "name": "",
+    "works": 62
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Anton Romako. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Exhibition Dezember 1905 (1832–1889 in the text are Romako’s life dates)."
+ },
+ {
+  "id": "1905-wien-miethke-wiener-portrait-ersten-halfte-des",
+  "title": "Das Wiener Portrait in der ersten Hälfte des XIX. Jahrhunderts: April - Mai 1905",
+  "subtitle": "As printed in the original exhibition catalogue (1905)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "April–Mai 1905",
+  "year": 1905,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Das Wiener Portrait in der ersten Hälfte des XIX.… · 1905",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 144,
+  "sections": [
+   {
+    "name": "",
+    "works": 144
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Das Wiener Portrait in der ersten Hälfte des XIX. Jahrhunderts: April - Mai 1905. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1906-wien-miethke-carl-schuch",
+  "title": "Carl Schuch",
+  "subtitle": "As printed in the original exhibition catalogue (1906)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1906",
+  "year": 1906,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Carl Schuch · 1906",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 32,
+  "sections": [
+   {
+    "name": "",
+    "works": 32
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Carl Schuch. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1906-wien-miethke-kollektiv-ausstellungen-eugen-spiro-alfred",
+  "title": "Kollektiv-Ausstellungen Eugen Spiro und Alfred Kubin",
+  "subtitle": "As printed in the original exhibition catalogue (1906)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1906",
+  "year": 1906,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellungen Eugen Spiro und Alfred Kubin · 1906",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 56,
+  "sections": [
+   {
+    "name": "",
+    "works": 56
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellungen Eugen Spiro und Alfred Kubin. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1906-wien-miethke-nikolai-konstantinowitsch-roerich",
+  "title": "Nikolai Konstantinowitsch Roerich",
+  "subtitle": "As printed in the original exhibition catalogue (1906)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1906",
+  "year": 1906,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Nikolai Konstantinowitsch Roerich · 1906",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 56,
+  "sections": [
+   {
+    "name": "",
+    "works": 56
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Nikolai Konstantinowitsch Roerich. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1906-wien-miethke-vincent-van-gogh",
+  "title": "Vincent van Gogh",
+  "subtitle": "As printed in the original exhibition catalogue (1906)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1906",
+  "year": 1906,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Vincent van Gogh · 1906",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 44,
+  "sections": [
+   {
+    "name": "",
+    "works": 44
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Vincent van Gogh. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-hagenbund-xxiii-oktober-november-1907",
+  "title": "Katalog der XXIII. Ausstellung: Oktober November 1907",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "November 1907",
+  "year": 1907,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der XXIII. Ausstellung: Oktober November 1907 · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 247,
+  "sections": [
+   {
+    "name": "",
+    "works": 247
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der XXIII. Ausstellung: Oktober November 1907. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-hagenbund-xxiv-dezember-1907-zugel-wrba",
+  "title": "Katalog der XXIV. Ausstellung: Dezember 1907 ; Zügel, Wrba, Zanetti",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Dezember 1907",
+  "year": 1907,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der XXIV. Ausstellung: Dezember 1907 ; Zügel,… · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 122,
+  "sections": [
+   {
+    "name": "",
+    "works": 122
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der XXIV. Ausstellung: Dezember 1907 ; Zügel, Wrba, Zanetti. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-hagenbund-zweiundzwanzigsten-des-kunstlerbundes-hagen-fruhling",
+  "title": "Katalog der zweiundzwanzigsten Ausstellung des Künstlerbundes Hagen: Frühling 1907",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "1907",
+  "year": 1907,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der zweiundzwanzigsten Ausstellung des… · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 236,
+  "sections": [
+   {
+    "name": "",
+    "works": 236
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der zweiundzwanzigsten Ausstellung des Künstlerbundes Hagen: Frühling 1907. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-miethke-friedrich-gauermann-november-dezember-1907",
+  "title": "Friedrich Gauermann: November - Dezember 1907",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "November–Dezember 1907",
+  "year": 1907,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Friedrich Gauermann: November - Dezember 1907 · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 65,
+  "sections": [
+   {
+    "name": "",
+    "works": 65
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Friedrich Gauermann: November - Dezember 1907. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-miethke-kollektiv-josef-vaic-vojtech-preissig",
+  "title": "Kollektiv-Ausstellung Josef Vaic - Vojtěch Preissig",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1907",
+  "year": 1907,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Josef Vaic - Vojtěch Preissig · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 94,
+  "sections": [
+   {
+    "name": "",
+    "works": 94
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Josef Vaic - Vojtěch Preissig. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-miethke-kollektiv-o-m-miethke-gutenegg",
+  "title": "Kollektiv-Ausstellung O. M. Miethke-Gutenegg München",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1907",
+  "year": 1907,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung O. M. Miethke-Gutenegg München · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 66,
+  "sections": [
+   {
+    "name": "",
+    "works": 41
+   },
+   {
+    "name": "AQUARELLE",
+    "works": 25
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung O. M. Miethke-Gutenegg München. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-miethke-skulpturen-ilse-conrat-u-kunstlerische",
+  "title": "Skulpturen von Ilse Conrat u. künstlerische Fotografien von Prof. Heinr. Kühn und Dr. F. v. Spitzer",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1907",
+  "year": 1907,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Skulpturen von Ilse Conrat u. künstlerische Fotografien… · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 108,
+  "sections": [
+   {
+    "name": "",
+    "works": 108
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Skulpturen von Ilse Conrat u. künstlerische Fotografien von Prof. Heinr. Kühn und Dr. F. v. Spitzer. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1907-wien-miethke-wilhelm-bernatzik",
+  "title": "Wilhelm Bernatzik",
+  "subtitle": "As printed in the original exhibition catalogue (1907)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Februar 1907",
+  "year": 1907,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Wilhelm Bernatzik · 1907",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 130,
+  "sections": [
+   {
+    "name": "",
+    "works": 99
+   },
+   {
+    "name": "ZEICHNUNGEN",
+    "works": 31
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Wilhelm Bernatzik. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Bernatzik Gedächtnisausstellung, Februar 1907 (1853–1906 in the text are his life dates)."
+ },
+ {
+  "id": "1908-1909-wien-hagenbund-xxvii-november-1908-janner-1909",
+  "title": "Katalog der XXVII. Ausstellung: November 1908 - Jänner 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1908–1909)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Jänner 1909",
+  "year": 1908,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der XXVII. Ausstellung: November 1908 - Jänner… · 1908–1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 274,
+  "sections": [
+   {
+    "name": "",
+    "works": 274
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der XXVII. Ausstellung: November 1908 - Jänner 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1908-wien-hagenbund-xxvi-oktober-1908-rysselberghe-sieck",
+  "title": "Katalog der XXVI. Ausstellung: Oktober 1908 ; Rysselberghe, Sieck, Parin",
+  "subtitle": "As printed in the original exhibition catalogue (1908)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Oktober 1908",
+  "year": 1908,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der XXVI. Ausstellung: Oktober 1908 ;… · 1908",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 98,
+  "sections": [
+   {
+    "name": "",
+    "works": 98
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der XXVI. Ausstellung: Oktober 1908 ; Rysselberghe, Sieck, Parin. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1908-wien-miethke-honore-daumier-1808-1879",
+  "title": "Honoré Daumier 1808 - 1879",
+  "subtitle": "As printed in the original exhibition catalogue (1908)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "November–Dezember 1908",
+  "year": 1908,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Honoré Daumier 1808 - 1879 · 1908",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 41,
+  "sections": [
+   {
+    "name": "",
+    "works": 31
+   },
+   {
+    "name": "Zeichnungen",
+    "works": 10
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Honoré Daumier 1808 - 1879. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Title years 1808–1879 are Daumier’s life dates; exhibition November–Dezember 1908."
+ },
+ {
+  "id": "1908-wien-miethke-kollektiv-maria-slavona-richard-pollak",
+  "title": "Kollektiv-Ausstellung Maria Slavona - Richard Pollak-Karlin",
+  "subtitle": "As printed in the original exhibition catalogue (1908)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1908",
+  "year": 1908,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Maria Slavona - Richard… · 1908",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 36,
+  "sections": [
+   {
+    "name": "",
+    "works": 36
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Maria Slavona - Richard Pollak-Karlin. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1908-wien-miethke-leibl-sein-kreis",
+  "title": "Leibl und sein Kreis",
+  "subtitle": "As printed in the original exhibition catalogue (1908)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1908",
+  "year": 1908,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Leibl und sein Kreis · 1908",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 58,
+  "sections": [
+   {
+    "name": "",
+    "works": 24
+   },
+   {
+    "name": "ZEICHNUNGEN",
+    "works": 34
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Leibl und sein Kreis. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1908-wien-miethke-wiener-photo-klub-zehnten-internen",
+  "title": "Wiener Photo-Klub: Katalog der zehnten internen Jubiläums-Ausstellung in der Galerie Miethke Wien, I. Dorotheergasse 11",
+  "subtitle": "As printed in the original exhibition catalogue (1908)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1908",
+  "year": 1908,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Wiener Photo-Klub: Katalog der zehnten internen… · 1908",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 178,
+  "sections": [
+   {
+    "name": "",
+    "works": 178
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Wiener Photo-Klub: Katalog der zehnten internen Jubiläums-Ausstellung in der Galerie Miethke Wien, I. Dorotheergasse 11. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-1910-wien-hagenbund-weihnachtsausstellung-dezember-1909-janner-1910",
+  "title": "Katalog der Weihnachtsausstellung: Dezember 1909 - Jänner 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1909–1910)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "Jänner 1910",
+  "year": 1909,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der Weihnachtsausstellung: Dezember 1909 - Jänner… · 1909–1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 261,
+  "sections": [
+   {
+    "name": "",
+    "works": 261
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der Weihnachtsausstellung: Dezember 1909 - Jänner 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-1910-wien-miethke-ferdinand-hodler-genf-dezember-1909",
+  "title": "Ferdinand Hodler Genf: Dezember 1909 - Jänner 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1909–1910)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Jänner 1910",
+  "year": 1909,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Ferdinand Hodler Genf: Dezember 1909 - Jänner 1910 · 1909–1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 50,
+  "sections": [
+   {
+    "name": "",
+    "works": 50
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Ferdinand Hodler Genf: Dezember 1909 - Jänner 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-wien-arnot-skulpturen-sculpture",
+  "title": "Skulpturen - Sculpture",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "1909",
+  "year": 1909,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Skulpturen - Sculpture · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 64,
+  "sections": [
+   {
+    "name": "",
+    "works": 64
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Skulpturen - Sculpture. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "The numbers are the gallery’s stock numbers, not a consecutive sequence; the list is recorded as printed."
+ },
+ {
+  "id": "1909-wien-hagenbund-alpinen-kunstausstellung-september-1909",
+  "title": "Katalog der alpinen Kunstausstellung: September 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "September 1909",
+  "year": 1909,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der alpinen Kunstausstellung: September 1909 · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 166,
+  "sections": [
+   {
+    "name": "",
+    "works": 166
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der alpinen Kunstausstellung: September 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-wien-miethke-amateur-februar-1909",
+  "title": "Amateur-Ausstellung: Februar 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Februar 1909",
+  "year": 1909,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Amateur-Ausstellung: Februar 1909 · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 168,
+  "sections": [
+   {
+    "name": "",
+    "works": 168
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Amateur-Ausstellung: Februar 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-wien-miethke-henri-de-toulouse-lautrec-1864",
+  "title": "Henri de Toulouse-Lautrec (1864 - 1901): Oktober - November 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Oktober–November 1909",
+  "year": 1909,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Henri de Toulouse-Lautrec (1864 - 1901): Oktober -… · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 178,
+  "sections": [
+   {
+    "name": "",
+    "works": 178
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Henri de Toulouse-Lautrec (1864 - 1901): Oktober - November 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Title years 1864–1901 are Toulouse-Lautrec’s life dates; exhibition Oktober–November 1909."
+ },
+ {
+  "id": "1909-wien-miethke-irma-duczynska-professor-max-thedy",
+  "title": "Irma von Duczyńska Wien - Professor Max Thedy Weimar: September - Oktober 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "September–Oktober 1909",
+  "year": 1909,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Irma von Duczyńska Wien - Professor Max Thedy Weimar:… · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 58,
+  "sections": [
+   {
+    "name": "",
+    "works": 58
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Irma von Duczyńska Wien - Professor Max Thedy Weimar: September - Oktober 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-wien-miethke-prof-jacob-alberts-marz-1909",
+  "title": "Prof. Jacob Alberts: März 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März 1909",
+  "year": 1909,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Prof. Jacob Alberts: März 1909 · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 32,
+  "sections": [
+   {
+    "name": "",
+    "works": 32
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Prof. Jacob Alberts: März 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-wien-miethke-wilhelm-trubner-janner-1909",
+  "title": "Wilhelm Trübner: Jänner 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Jänner 1909",
+  "year": 1909,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Wilhelm Trübner: Jänner 1909 · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 35,
+  "sections": [
+   {
+    "name": "",
+    "works": 35
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Wilhelm Trübner: Jänner 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1909-wien-otto-fikentscher-marz-1909",
+  "title": "Otto Fikentscher: März 1909",
+  "subtitle": "As printed in the original exhibition catalogue (1909)",
+  "venue": "Wien",
+  "dates": "März 1909",
+  "year": 1909,
+  "organiser": "Otto Fikentscher",
+  "label": "Otto Fikentscher: März 1909 · 1909",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 17,
+  "sections": [
+   {
+    "name": "",
+    "works": 17
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Otto Fikentscher: März 1909. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1910-1911-wien-hagenbund-herbst-1910-1911",
+  "title": "Katalog der Herbst-Ausstellung: 1910 - 1911",
+  "subtitle": "As printed in the original exhibition catalogue (1910–1911)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "1910–1911",
+  "year": 1910,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der Herbst-Ausstellung: 1910 - 1911 · 1910–1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 226,
+  "sections": [
+   {
+    "name": "",
+    "works": 226
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der Herbst-Ausstellung: 1910 - 1911. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1910-wien-hagenbund-fruhjahrsausstellung-1910",
+  "title": "Katalog der Frühjahrsausstellung: 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1910)",
+  "venue": "Künstlerbund Hagen (Hagenbund), Wien",
+  "dates": "1910",
+  "year": 1910,
+  "organiser": "Künstlerbund Hagen (Hagenbund), Wien",
+  "label": "Katalog der Frühjahrsausstellung: 1910 · 1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 144,
+  "sections": [
+   {
+    "name": "",
+    "works": 144
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Katalog der Frühjahrsausstellung: 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1910-wien-miethke-christian-rohlfs-leon-wyczolkowski-januar",
+  "title": "Christian Rohlfs - Leon von Wyczolkowski: Januar - Februar 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1910)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Januar–Februar 1910",
+  "year": 1910,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Christian Rohlfs - Leon von Wyczolkowski: Januar -… · 1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 49,
+  "sections": [
+   {
+    "name": "",
+    "works": 49
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Christian Rohlfs - Leon von Wyczolkowski: Januar - Februar 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1910-wien-miethke-kollektiv-ludwig-michalek-oktober-november",
+  "title": "Kollektiv-Ausstellung Ludwig Michalek Oktober - November 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1910)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Oktober–November 1910",
+  "year": 1910,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Ludwig Michalek Oktober - November… · 1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 95,
+  "sections": [
+   {
+    "name": "",
+    "works": 95
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Ludwig Michalek Oktober - November 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1910-wien-miethke-leopold-graf-kalckreuth-februar-marz",
+  "title": "Leopold Graf von Kalckreuth: Februar - März 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1910)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Februar–März 1910",
+  "year": 1910,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Leopold Graf von Kalckreuth: Februar - März 1910 · 1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 54,
+  "sections": [
+   {
+    "name": "",
+    "works": 54
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Leopold Graf von Kalckreuth: Februar - März 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1910-wien-miethke-manet-monet-galerie-miethke-mai",
+  "title": "Manet Monet: Galerie Miethke Wien Mai 1910",
+  "subtitle": "As printed in the original exhibition catalogue (1910)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Mai 1910",
+  "year": 1910,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Manet Monet: Galerie Miethke Wien Mai 1910 · 1910",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 31,
+  "sections": [
+   {
+    "name": "",
+    "works": 31
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Manet Monet: Galerie Miethke Wien Mai 1910. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1911-wien-arnot-kollektivausstellung-fritzi-ulreich",
+  "title": "Kollektivausstellung Fritzi Ulreich",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "1911",
+  "year": 1911,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Kollektivausstellung Fritzi Ulreich · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 20,
+  "sections": [
+   {
+    "name": "",
+    "works": 20
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektivausstellung Fritzi Ulreich. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "The numbers are the gallery’s stock numbers, not a consecutive sequence; the list is recorded as printed."
+ },
+ {
+  "id": "1911-wien-arnot-wiener-stadt",
+  "title": "Die Wiener Stadt",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "1911",
+  "year": 1911,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Die Wiener Stadt · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 132,
+  "sections": [
+   {
+    "name": "",
+    "works": 132
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Die Wiener Stadt. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1911-wien-miethke-corot-delacroix-courbet-februar-mcmxi",
+  "title": "Corot Delacroix Courbet: Februar MCMXI",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "1911",
+  "year": 1911,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Corot Delacroix Courbet: Februar MCMXI · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 27,
+  "sections": [
+   {
+    "name": "",
+    "works": 27
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Corot Delacroix Courbet: Februar MCMXI. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Year printed in Roman numerals on the title page: Februar MCMXI (1911)."
+ },
+ {
+  "id": "1911-wien-miethke-kollektiv-b-pinell-koller-heinrich",
+  "title": "Kollektiv-Ausstellung B. Pinell-Koller und Heinrich Schröder: April 1911",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "April 1911",
+  "year": 1911,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung B. Pinell-Koller und Heinrich… · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 37,
+  "sections": [
+   {
+    "name": "",
+    "works": 37
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung B. Pinell-Koller und Heinrich Schröder: April 1911. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1911-wien-miethke-kollektiv-ludwig-hans-fischer-november",
+  "title": "Kollektiv-Ausstellung Ludwig Hans Fischer: November - Dezember 1911",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "November–Dezember 1911",
+  "year": 1911,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Ludwig Hans Fischer: November -… · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 58,
+  "sections": [
+   {
+    "name": "Aquarelle.",
+    "works": 58
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Ludwig Hans Fischer: November - Dezember 1911. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1911-wien-miethke-kollektiv-max-kurzweil-carl-moll",
+  "title": "Kollektiv-Ausstellung Max Kurzweil und Carl Moll: März 1911",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März 1911",
+  "year": 1911,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Max Kurzweil und Carl Moll: März… · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 31,
+  "sections": [
+   {
+    "name": "",
+    "works": 31
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Max Kurzweil und Carl Moll: März 1911. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1911-wien-miethke-kollektiv-prof-emil-orlik-wilhelm",
+  "title": "Kollektiv-Ausstellung Prof. Emil Orlik - Wilhelm Legler: Januar 1911",
+  "subtitle": "As printed in the original exhibition catalogue (1911)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Januar 1911",
+  "year": 1911,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Kollektiv-Ausstellung Prof. Emil Orlik - Wilhelm Legler:… · 1911",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 35,
+  "sections": [
+   {
+    "name": "",
+    "works": 35
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Prof. Emil Orlik - Wilhelm Legler: Januar 1911. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1912-wien-maler-bildhauer-berliner-sezession-april",
+  "title": "Maler und Bildhauer der Berliner Sezession: April - Mai 1912",
+  "subtitle": "As printed in the original exhibition catalogue (1912)",
+  "venue": "Wien",
+  "dates": "April–Mai 1912",
+  "year": 1912,
+  "organiser": "Berliner Sezession",
+  "label": "Maler und Bildhauer der Berliner Sezession: April - Mai… · 1912",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 40,
+  "sections": [
+   {
+    "name": "",
+    "works": 40
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Maler und Bildhauer der Berliner Sezession: April - Mai 1912. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1912-wien-miethke-emil-jakob-schindler-1842-1892",
+  "title": "Emil Jakob Schindler: 1842 - 1892",
+  "subtitle": "As printed in the original exhibition catalogue (1912)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "April 1912",
+  "year": 1912,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Emil Jakob Schindler: 1842 - 1892 · 1912",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 28,
+  "sections": [
+   {
+    "name": "",
+    "works": 28
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Emil Jakob Schindler: 1842 - 1892. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Title years 1842–1892 are Schindler’s life dates; exhibition April 1912 at Galerie Miethke."
+ },
+ {
+  "id": "1912-wien-miethke-franzosische-meister-januar-februar-1912",
+  "title": "Französische Meister: Januar - Februar 1912",
+  "subtitle": "As printed in the original exhibition catalogue (1912)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Januar–Februar 1912",
+  "year": 1912,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Französische Meister: Januar - Februar 1912 · 1912",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 31,
+  "sections": [
+   {
+    "name": "",
+    "works": 31
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Französische Meister: Januar - Februar 1912. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "A second copy of this catalogue — the picture list only, without the title page — is also held in the source set; this entry records the complete copy."
+ },
+ {
+  "id": "1912-wien-miethke-gedachtnis-hans-schwaiger-dezember-1912",
+  "title": "Gedächtnis-Ausstellung Hans Schwaiger: Dezember 1912",
+  "subtitle": "As printed in the original exhibition catalogue (1912)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Dezember 1912",
+  "year": 1912,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Gedächtnis-Ausstellung Hans Schwaiger: Dezember 1912 · 1912",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 58,
+  "sections": [
+   {
+    "name": "",
+    "works": 58
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Gedächtnis-Ausstellung Hans Schwaiger: Dezember 1912. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1912-wien-miethke-sammlungen-richard-muther-ludwig-hevesi",
+  "title": "Sammlungen Richard Muther Ludwig Hevesi: Oktober - November 1912",
+  "subtitle": "As printed in the original exhibition catalogue (1912)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Oktober–November 1912",
+  "year": 1912,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Sammlungen Richard Muther Ludwig Hevesi: Oktober -… · 1912",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 54,
+  "sections": [
+   {
+    "name": "",
+    "works": 54
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Sammlungen Richard Muther Ludwig Hevesi: Oktober - November 1912. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-1914-wien-miethke-franzosische-meister-dezember-1913-bis",
+  "title": "Französische Meister: Dezember 1913 bis Jänner 1914",
+  "subtitle": "As printed in the original exhibition catalogue (1913–1914)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Jänner 1914",
+  "year": 1913,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Französische Meister: Dezember 1913 bis Jänner 1914 · 1913–1914",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 34,
+  "sections": [
+   {
+    "name": "",
+    "works": 34
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Französische Meister: Dezember 1913 bis Jänner 1914. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-arnot-gemalden-aus-dem-kreise-rembrandts",
+  "title": "Ausstellung von Gemälden aus dem Kreise Rembrandts",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "1913",
+  "year": 1913,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Ausstellung von Gemälden aus dem Kreise Rembrandts · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 4,
+  "sections": [
+   {
+    "name": "",
+    "works": 4
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Ausstellung von Gemälden aus dem Kreise Rembrandts. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Imprint “Wien, 1913”, Galerie Arnot (other years in text are 17th-century artists’ dates)."
+ },
+ {
+  "id": "1913-wien-arnot-kollektion-moderner-franzosen-galerie-arnot",
+  "title": "Kollektion moderner Franzosen Galerie Arnot",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "1913",
+  "year": 1913,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Kollektion moderner Franzosen Galerie Arnot · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 32,
+  "sections": [
+   {
+    "name": "",
+    "works": 32
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektion moderner Franzosen Galerie Arnot. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-hilde-exner-nora-v-zumbusch",
+  "title": "Hilde Exner, Nora v. Zumbusch, Rudolf Kalvach: April 1913",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Wien",
+  "dates": "April 1913",
+  "year": 1913,
+  "organiser": "Hilde Exner, Nora v. Zumbusch, Rudolf Kalvach",
+  "label": "Hilde Exner, Nora v. Zumbusch, Rudolf Kalvach: April 1913 · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 51,
+  "sections": [
+   {
+    "name": "",
+    "works": 51
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Hilde Exner, Nora v. Zumbusch, Rudolf Kalvach: April 1913. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-miethke-anton-faistauer-oktober-1913",
+  "title": "Anton Faistauer: Oktober 1913",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Oktober 1913",
+  "year": 1913,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Anton Faistauer: Oktober 1913 · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 33,
+  "sections": [
+   {
+    "name": "",
+    "works": 33
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Anton Faistauer: Oktober 1913. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-miethke-franzosische-impressionisten-marz-1913",
+  "title": "Französische Impressionisten: März 1913",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März 1913",
+  "year": 1913,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Französische Impressionisten: März 1913 · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 34,
+  "sections": [
+   {
+    "name": "",
+    "works": 34
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Französische Impressionisten: März 1913. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-miethke-gedachtnis-eugen-kahler-februar-1913",
+  "title": "Gedächtnis-Ausstellung Eugen von Kahler: Februar 1913",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Februar 1913",
+  "year": 1913,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Gedächtnis-Ausstellung Eugen von Kahler: Februar 1913 · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 19,
+  "sections": [
+   {
+    "name": "",
+    "works": 19
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Gedächtnis-Ausstellung Eugen von Kahler: Februar 1913. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-miethke-neue-kunst-janner-februar-1913",
+  "title": "Die neue Kunst: Jänner - Februar 1913",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Jänner–Februar 1913",
+  "year": 1913,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Die neue Kunst: Jänner - Februar 1913 · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 76,
+  "sections": [
+   {
+    "name": "",
+    "works": 76
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Die neue Kunst: Jänner - Februar 1913. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1913-wien-miethke-privatsammlung-dr-oskar-reichel-februar",
+  "title": "Privatsammlung Dr. Oskar Reichel Wien: Februar 1913",
+  "subtitle": "As printed in the original exhibition catalogue (1913)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Februar 1913",
+  "year": 1913,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Privatsammlung Dr. Oskar Reichel Wien: Februar 1913 · 1913",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 67,
+  "sections": [
+   {
+    "name": "",
+    "works": 67
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Privatsammlung Dr. Oskar Reichel Wien: Februar 1913. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1914-1915-wien-arnot-kollektiv-egon-schiele",
+  "title": "Kollektiv-Ausstellung Egon Schiele",
+  "subtitle": "As printed in the original exhibition catalogue (1914–1915)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "31 December 1914 – 31 Jänner 1915",
+  "year": 1914,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Kollektiv-Ausstellung Egon Schiele · 1914–1915",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 16,
+  "sections": [
+   {
+    "name": "",
+    "works": 16
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektiv-Ausstellung Egon Schiele. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1914-wien-miethke-andre-derain-marz-april-1914",
+  "title": "André Derain: März - April 1914",
+  "subtitle": "As printed in the original exhibition catalogue (1914)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "März–April 1914",
+  "year": 1914,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "André Derain: März - April 1914 · 1914",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 41,
+  "sections": [
+   {
+    "name": "",
+    "works": 41
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: André Derain: März - April 1914. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1914-wien-miethke-pablo-picasso-februar-marz-1914",
+  "title": "Pablo Picasso: Februar - März 1914",
+  "subtitle": "As printed in the original exhibition catalogue (1914)",
+  "venue": "Galerie Miethke, Wien",
+  "dates": "Februar–März 1914",
+  "year": 1914,
+  "organiser": "Galerie Miethke, Wien",
+  "label": "Pablo Picasso: Februar - März 1914 · 1914",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 57,
+  "sections": [
+   {
+    "name": "",
+    "works": 57
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Pablo Picasso: Februar - März 1914. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1915-wien-arnot-prof-edmund-pick-morino-kollektiv",
+  "title": "Prof. Edmund Pick-Morino Kollektiv-Ausstellung",
+  "subtitle": "As printed in the original exhibition catalogue (1915)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "1915",
+  "year": 1915,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Prof. Edmund Pick-Morino Kollektiv-Ausstellung · 1915",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 24,
+  "sections": [
+   {
+    "name": "",
+    "works": 24
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Prof. Edmund Pick-Morino Kollektiv-Ausstellung. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan)."
+ },
+ {
+  "id": "1915-wien-arnot-schlachtenbilder-aus-dem-feldzuge-1870",
+  "title": "Schlachtenbilder - Aus dem Feldzuge 1870-71 Bilder aus Wien, Konstantinopel und aus Ungarn ; Zeichnungen aus den Skizzenbüchern : Manöver, Zirkus U. A.",
+  "subtitle": "As printed in the original exhibition catalogue (1915)",
+  "venue": "Galerie Arnot, Wien",
+  "dates": "15 October – 15 November 1915",
+  "year": 1915,
+  "organiser": "Galerie Arnot, Wien",
+  "label": "Schlachtenbilder - Aus dem Feldzuge 1870-71 Bilder aus… · 1915",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 39,
+  "sections": [
+   {
+    "name": "",
+    "works": 39
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Schlachtenbilder - Aus dem Feldzuge 1870-71 Bilder aus Wien, Konstantinopel und aus Ungarn ; Zeichnungen aus den Skizzenbüchern : Manöver, Zirkus U. A.. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Heinrich Lang exhibition, Galerie Arnot, 15 October – 15 November 1915; “1870-71” in the title is the war his battle pictures depict."
+ },
+ {
+  "id": "1930-wien-neumann-salzer-schone-wienerin-bildnissen-1800-bis",
+  "title": "Die schöne Wienerin in Bildnissen von 1800 bis 1850",
+  "subtitle": "As printed in the original exhibition catalogue (1930)",
+  "venue": "Galerie Neumann & Salzer, Wien",
+  "dates": "25 October – 30 November 1930",
+  "year": 1930,
+  "organiser": "Galerie Neumann & Salzer, Wien",
+  "label": "Die schöne Wienerin in Bildnissen von 1800 bis 1850 · 1930",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 173,
+  "sections": [
+   {
+    "name": "",
+    "works": 166
+   },
+   {
+    "name": "NACHTRAG (SPÄTER EINGELANGTE WERKE) Friedrich von Amerling (1803—1887).",
+    "works": 7
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Die schöne Wienerin in Bildnissen von 1800 bis 1850. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Title years 1800–1850 are the subject period; exhibition 25 October – 30 November 1930 per title page."
+ },
+ {
+  "id": "1931-wien-belvedere-alte-kunst",
+  "title": "Ausstellung „Alte Kunst“",
+  "subtitle": "As printed in the original exhibition catalogue (1931)",
+  "venue": "Österreichische Galerie (Belvedere), Wien",
+  "dates": "20 May – 30 June 1931",
+  "year": 1931,
+  "organiser": "Österreichische Galerie (Belvedere), Wien",
+  "label": "Ausstellung „Alte Kunst“ · 1931",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 37,
+  "sections": [
+   {
+    "name": "",
+    "works": 37
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Ausstellung „Alte Kunst“. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Exhibition 20 May – 30 June 1931 per title page (other years in text are artists’ dates)."
+ },
+ {
+  "id": "1931-wien-neumann-salzer-kollektivausstellung-professor-jehudo-epstein",
+  "title": "Kollektivausstellung Professor Jehudo Epstein",
+  "subtitle": "As printed in the original exhibition catalogue (1931)",
+  "venue": "Galerie Neumann & Salzer, Wien",
+  "dates": "10 Jänner – 10 Februar 1931",
+  "year": 1931,
+  "organiser": "Galerie Neumann & Salzer, Wien",
+  "label": "Kollektivausstellung Professor Jehudo Epstein · 1931",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 59,
+  "sections": [
+   {
+    "name": "",
+    "works": 28
+   },
+   {
+    "name": "ZEICHNUNGEN:",
+    "works": 31
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Kollektivausstellung Professor Jehudo Epstein. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Exhibition 10 Jänner – 10 Februar 1931 at Galerie Neumann & Salzer, Dorotheergasse 11 (Palais Miethke) — the “Miethke” in the imprint is the palace, not the gallery. Shown at Galerie Neumann & Salzer, Dorotheergasse 11 — the Palais Miethke; the Miethke name in the imprint is the palace, not the gallery."
+ },
+ {
+  "id": "1931-wien-neumann-salzer-wiener-kind",
+  "title": "Das Wiener Kind",
+  "subtitle": "As printed in the original exhibition catalogue (1931)",
+  "venue": "Galerie Neumann & Salzer, Wien",
+  "dates": "8 March – 26 April 1931",
+  "year": 1931,
+  "organiser": "Galerie Neumann & Salzer, Wien",
+  "label": "Das Wiener Kind · 1931",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 185,
+  "sections": [
+   {
+    "name": "",
+    "works": 169
+   },
+   {
+    "name": "NACHTRAG (SPÄTER EINGELANGTE WERKE) Josef Ducreux (1735—1802).",
+    "works": 16
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Das Wiener Kind. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Exhibition 8 März – 26 April 1931 at Galerie Neumann & Salzer, Dorotheergasse 11 (Palais Miethke). Shown at Galerie Neumann & Salzer, Dorotheergasse 11 — the Palais Miethke."
+ },
+ {
+  "id": "1932-wien-belvedere-gedenkausstellung-leopold-carl-muller-1834",
+  "title": "Gedenkausstellung Leopold Carl Müller 1834 - 1892",
+  "subtitle": "As printed in the original exhibition catalogue (1932)",
+  "venue": "Österreichische Galerie (Belvedere), Wien",
+  "dates": "17 March – 17 April 1932",
+  "year": 1932,
+  "organiser": "Österreichische Galerie (Belvedere), Wien",
+  "label": "Gedenkausstellung Leopold Carl Müller 1834 - 1892 · 1932",
+  "series": "Viennese Gallery Exhibitions · Wien",
+  "works": 60,
+  "sections": [
+   {
+    "name": "",
+    "works": 60
+   }
+  ],
+  "source": "Printed catalogue, parsed from the catalogue itself: Gedenkausstellung Leopold Carl Müller 1834 - 1892. Copy: Österreichische Galerie Belvedere, Bibliothek, Wien (digital scan).",
+  "notes": "Title years 1834–1892 are Leopold Carl Müller’s life dates; exhibition 17 March – 17 April 1932 per title page."
  }
 ]
