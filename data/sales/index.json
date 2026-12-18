@@ -476,12 +476,12 @@
    "file": "modern.json",
    "label": "Modern landmark sales",
    "short": "Modern",
-   "count": 10,
+   "count": 68,
    "years": [
     1990,
     2026
    ],
-   "blurb": "Ten landmark sales, each verified against public sources and cited on the record. Hammer and price-with-premium are separate fields throughout.",
+   "blurb": "Ten landmark sales, each verified against public sources and cited on the record, together with the documented-prices corpus: auction prices published openly by the houses and in the press, each record carrying its source, its price basis (with premium or reported hammer) and its standing (documented or reported). Hammer and price-with-premium are separate fields throughout.",
    "kind": "modern",
    "wire": true,
    "artistsFile": "modern.artists.json",
@@ -489,11 +489,11 @@
     {
      "jsonl": "modern.part-000.jsonl",
      "idx": "modern.part-000.idx.json",
-     "count": 10
+     "count": 68
     }
    ]
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 836061
+ "totalRecords": 836119
 }
