@@ -4504,6 +4504,7 @@
         <span class="t">${link(n.url, n.headline)}</span>
         <div class="sub">${esc(n.displayDate || n.date)} · ${esc(n.source || '')}</div>
         <div class="abs">${esc(n.summary || '')}</div>
+        ${n.workUrl ? `<div class="sub">${link(n.workUrl, n.workLabel || 'View the work')}</div>` : ''}
         ${n.noteSlug ? `<div class="sub"><a href="#/restitution/notes/${esc(n.noteSlug)}">Read the case note →</a></div>` : ''}
       </li>`).join('') + `</ul>`;
     }).catch(() => {
