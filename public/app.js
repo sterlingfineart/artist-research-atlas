@@ -77,6 +77,7 @@
     if (path === '/game') return viewGame(p);
     if (path === '/feedback') return viewFeedback();
     if (path === '/restitution') return viewRestitution();
+    if (path.startsWith('/restitution/notes/')) return viewCaseNote(path);
     if (path.startsWith('/thieme-becker/')) return viewThiemeEntry(p, path);
     if (path === '/artist' && (p.wd || p.ulan || p.att)) return viewReport(p);
     if (path === '/about') return viewAbout();
@@ -4426,6 +4427,10 @@
       <p>Recent returns, panel decisions and court rulings, each verified against its source. The selection is updated periodically; the date of each item is shown.</p>
       <div id="rest-news"><div class="loading"><div class="spinner"></div><span>Loading news…</span></div></div>
 
+      <h3>Case notes</h3>
+      <p>Longer analyses of individual rulings and returns, written for this site: the facts as reported, the law the decision turns on, and what it changes in practice. Each note is dated, and its status line is updated as the case moves.</p>
+      <div id="rest-notes"><div class="loading"><div class="spinner"></div><span>Loading case notes…</span></div></div>
+
       <h3>Landmark cases</h3>
       <p>The cases below are the ones that made the modern law and practice of restitution. Each is explained in plain terms: what happened, what the court or panel had to decide, what the outcome was, and whether the route the claimant took actually worked. Read together, they show why the same history can end differently in different countries — the comparison after the cases draws that out.</p>
       <div id="rest-cases"><div class="loading"><div class="spinner"></div><span>Loading cases…</span></div></div>
@@ -4499,6 +4504,7 @@
         <span class="t">${link(n.url, n.headline)}</span>
         <div class="sub">${esc(n.displayDate || n.date)} · ${esc(n.source || '')}</div>
         <div class="abs">${esc(n.summary || '')}</div>
+        ${n.noteSlug ? `<div class="sub"><a href="#/restitution/notes/${esc(n.noteSlug)}">Read the case note →</a></div>` : ''}
       </li>`).join('') + `</ul>`;
     }).catch(() => {
       box.innerHTML = `<div class="notice">The news list could not be loaded just now. Please try again later.</div>`;
@@ -4521,6 +4527,47 @@
       </li>`).join('') + `</ul>`;
     }).catch(() => {
       cbox.innerHTML = `<div class="notice">The case list could not be loaded just now. Please try again later.</div>`;
+    });
+    const nbox = $('#rest-notes');
+    salonFetchJSON('/data/restitution-notes.json').then((d) => {
+      const items = (d && d.items) || [];
+      if (!items.length) { nbox.innerHTML = `<div class="notice">No case notes are available at the moment.</div>`; return; }
+      nbox.innerHTML = `<ul class="items">` + items.map((n) => `<li>
+        <span class="t"><a href="#/restitution/notes/${esc(n.slug)}">${esc(n.title || '')}</a></span>
+        <div class="sub">${esc(n.dateLine || '')}</div>
+        <div class="abs">${esc(n.dek || '')}</div>
+      </li>`).join('') + `</ul>`;
+    }).catch(() => {
+      nbox.innerHTML = `<div class="notice">The case notes could not be loaded just now. Please try again later.</div>`;
+    });
+  }
+
+  /* ====================================================== case notes */
+  function viewCaseNote(path) {
+    const slug = decodeURIComponent(path.replace('/restitution/notes/', '')).replace(/\/$/, '');
+    app.innerHTML = `<section class="rs prose" style="max-width:900px;margin:0 auto">
+      <p><a href="#/restitution">← Art restitution</a></p>
+      <div id="note-body"><div class="loading"><div class="spinner"></div><span>Loading case note…</span></div></div>
+    </section>`;
+    const box = $('#note-body');
+    salonFetchJSON('/data/restitution-notes.json').then((d) => {
+      const n = ((d && d.items) || []).find((x) => x.slug === slug);
+      if (!n) { box.innerHTML = `<div class="notice">That case note could not be found. <a href="#/restitution">Return to the restitution page</a>.</div>`; return; }
+      document.title = `${n.title} — Artist Research Atlas`;
+      box.innerHTML = `
+      <h2>${esc(n.title || '')}</h2>
+      <p class="sub">${esc(n.dateLine || '')}</p>
+      <div class="notice">${esc(n.status || '')}</div>
+      ${(n.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+      <h3>The legal discussion, condensed</h3>
+      ${(n.points || []).map((pt, i) => `<p><strong>${i + 1}. ${esc(pt.heading || '')}.</strong> ${esc(pt.text || '')}</p>`).join('')}
+      ${n.closing ? `<h3>${esc(n.closing.heading || '')}</h3><p>${esc(n.closing.text || '')}</p>` : ''}
+      <h3>Sources</h3>
+      <ul class="items">${(n.sources || []).map((s) => `<li><span class="t">${link(s.url, s.name)}</span></li>`).join('')}</ul>
+      <div class="notice">This note is general information for researchers, not legal advice. Facts are as reported by the sources listed; where a ruling is under appeal, the note says so.</div>
+      <p><a href="#/restitution">← Back to Art restitution</a></p>`;
+    }).catch(() => {
+      box.innerHTML = `<div class="notice">The case note could not be loaded just now. Please try again later.</div>`;
     });
   }
 
