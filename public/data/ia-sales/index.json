@@ -916,6 +916,58 @@
   "title_page_thumb": "/images/ia-sales/1755-brussels-verspecht-thumb.jpg"
  },
  {
+  "id": "1757-london-baker-rawlinson-day-1",
+  "title": "A Catalogue of the Prints, Books of Prints and Drawings of Richard Rawlinson, L.L.D. (First Day)",
+  "subtitle": "Containing upwards of Ten Thousand Prints, &c., many of them by the oldest and best Engravers. Which will be sold by Auction, by Samuel Baker, Bookseller, at his House in York-street, Covent-Garden. The Sale to begin on March the 15th, and to continue the Seven following Evenings. The Whole may be viewed on the 12th. Catalogues to be had (gratis) at the Place of Sale",
+  "venue": "Samuel Baker's house in York-street, Covent-Garden, London",
+  "dates": "Tuesday, 15 March 1757 (the First Day of the sale, which ran eight evenings from 15 March 1757)",
+  "year": 1757,
+  "organiser": "Samuel Baker",
+  "label": "London — Richard Rawlinson (1757)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 80,
+  "sections": [
+   {
+    "name": "PRINTS",
+    "works": 80
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-the-print_baker-samuel_1757) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the First Day's Sale only: the section 'PRINTS', lots 1–80 complete (lot 33 begins at the foot of printed p. 1, its text at the head of printed p. 2). The Second Day's Sale (lots 1–86, numbering restarted) is released as a separate entry on 22 December 2026; Days 3–8 stand unparsed. The artist field gives the maker named in the lot: 'after X' takes X, 'by X' takes the printmaker X, 'by Ditto' resolves to the previous lot's maker, and where two makers are named the first-named is taken; lots naming only 'various Masters / various Hands' carry no artist. This copy is priced throughout in ink in the ruled right-hand columns — those figures are manuscript and are not recorded; no price is printed in the catalogue. Dates as printed; England then used the Gregorian calendar, and the printed weekday (Tuesday) agrees with 15 March 1757.",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-the-print_baker-samuel_1757",
+  "collector_note": "Richard Rawlinson (1690–1755) was an English antiquary and collector, educated at St Paul's School, Eton and St John's College, Oxford, and consecrated a bishop among the Nonjurors in 1728. Travelling in Holland, France, Germany and Italy in 1719–1726, he amassed great collections of books, manuscripts, coins, prints and pictures, and bought heavily at London auctions for forty years. His manuscripts and other collections passed under his will to the Bodleian Library, Oxford; the prints, books of prints and drawings catalogued here were sold by Samuel Baker in London in March 1757, two years after his death.",
+  "title_page": "/images/ia-sales/1757-london-baker-rawlinson-day-1.jpg",
+  "title_page_thumb": "/images/ia-sales/1757-london-baker-rawlinson-day-1-thumb.jpg"
+ },
+ {
+  "id": "1757-london-baker-rawlinson-day-2",
+  "title": "A Catalogue of the Prints, Books of Prints and Drawings of Richard Rawlinson, L.L.D. (Second Day)",
+  "subtitle": "Containing upwards of Ten Thousand Prints, &c., many of them by the oldest and best Engravers. Which will be sold by Auction, by Samuel Baker, Bookseller, at his House in York-street, Covent-Garden. The Sale to begin on March the 15th, and to continue the Seven following Evenings. The Whole may be viewed on the 12th. Catalogues to be had (gratis) at the Place of Sale",
+  "venue": "Samuel Baker's house in York-street, Covent-Garden, London",
+  "dates": "Wednesday, 16 March 1757 (the Second Day of the sale, which ran eight evenings from 15 March 1757)",
+  "year": 1757,
+  "organiser": "Samuel Baker",
+  "label": "London — Richard Rawlinson (1757)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 86,
+  "sections": [
+   {
+    "name": "PRINTS",
+    "works": 60
+   },
+   {
+    "name": "BOOKS of PRINTS",
+    "works": 26
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item bim_eighteenth-century_a-catalogue-of-the-print_baker-samuel_1757) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the Second Day's Sale only: lots 1–86, the numbering restarting at 1 for the day — the section 'PRINTS' (lots 1–60) followed by the section 'BOOKS of PRINTS' (lots 61–86, continuing the same numbering; the Third Day's heading follows lot 86 on printed p. 5). Section and lot number together key every record. The First Day's Sale (lots 1–80) is released as a separate entry on 22 December 2026; Days 3–8 stand unparsed. The artist field gives the maker named in the lot, as on the First Day's entry; lot 13's printed 'afer' (for 'after') stands as printed. This copy's ink prices in the ruled columns are manuscript and are not recorded; no price is printed in the catalogue. Dates as printed; England then used the Gregorian calendar, and the printed weekday (Wednesday) agrees with 16 March 1757.",
+  "ia_identifier": "bim_eighteenth-century_a-catalogue-of-the-print_baker-samuel_1757",
+  "collector_note": "Richard Rawlinson (1690–1755) was an English antiquary and collector, educated at St Paul's School, Eton and St John's College, Oxford, and consecrated a bishop among the Nonjurors in 1728. Travelling in Holland, France, Germany and Italy in 1719–1726, he amassed great collections of books, manuscripts, coins, prints and pictures, and bought heavily at London auctions for forty years. His manuscripts and other collections passed under his will to the Bodleian Library, Oxford; the prints, books of prints and drawings catalogued here were sold by Samuel Baker in London in March 1757, two years after his death.",
+  "title_page": "/images/ia-sales/1757-london-baker-rawlinson-day-2.jpg",
+  "title_page_thumb": "/images/ia-sales/1757-london-baker-rawlinson-day-2-thumb.jpg"
+ },
+ {
   "id": "1760-brussels-fraula",
   "title": "Catalogue d'un très beaux cabinet des tableaux, contenant les plus belles & choisies pièces des Maîtres les plus renommés de l'Europe, délaissés par feue Madame la Douairière de Don Thomas Emanuel de Fraula",
   "subtitle": "Qui se vendra publiquement en Argent de Change, dans sa Maison Mortuaire située en cette Ville de Bruxelles sur le Marché au Bois le premier de Septembre 1760 & jours suivans, à neuf heures du matin & à deux heures après-midi",
@@ -1326,6 +1378,30 @@
   "collector_note": null,
   "title_page": "/images/ia-sales/1766-london-prestage-montgomerie.jpg",
   "title_page_thumb": "/images/ia-sales/1766-london-prestage-montgomerie-thumb.jpg"
+ },
+ {
+  "id": "1769-antwerp-vander-hey-van-lancker",
+  "title": "Catalogue d'un cabinet de tableaux, de plus célèbres & meilleurs Maîtres de l'Europe, très-bien conditionnés, & délaissés par feu Monsieur Jean van Lancker",
+  "subtitle": "Dont la vente se fera à Anvers le 23. du Mois de Mai & jours suivans, à la Chambre des Arquebusiers. 1769. N. B. On pourra voir lesdits Tableaux deux jours avant la vente, savoir le 21. & 22. du dit Mois. Ce Catalogue se distribue à Anvers, chez la Veuve vander Hey, à la Place de Mer; & chez son Fils, au Lombaerde-Vest. 1769",
+  "venue": "Chambre des Arquebusiers, Antwerp",
+  "dates": "23 May 1769 and the following days",
+  "year": 1769,
+  "organiser": "an unnamed auctioneer (catalogue distributed chez la Veuve vander Hey)",
+  "label": "Antwerp — Jean van Lancker (1769)",
+  "series": "Internet Archive sale catalogues — daily release",
+  "works": 236,
+  "sections": [
+   {
+    "name": "Tableaux",
+    "works": 236
+   }
+  ],
+  "source": "Original printed sale catalogue, digitised by the Internet Archive (item catalogueduncabi00veuv) — records parsed from the catalogue's own page images and spot-checked against them",
+  "notes": "This release records the whole catalogue: 236 lots, the numbering continuous from 1 to 236 (apparent misprints in the digitised text — '250' for 200, '903' for 223, '291' for 231 — are errors of the digitisation's OCR, not of the printing, as the page images show). Dimensions are printed for most lots under the column heads 'H. L.' (hauteur / largeur, in pouces) and are filed as printed; the support (Toile / Bois / Cuivre, or T. / B.) stands inside the lot text as printed. The artist field gives the painter named as author in the lot; a lot 'd'après X' takes X, the first-named painter is taken where two are named, and lots attributed only 'dans le goût de X' or 'De l'Ecole de X', and lots naming no painter, carry no artist. This copy is priced throughout in ink in the margins — those figures are manuscript and are not recorded; no price is printed in the catalogue. No auctioneer is named; the catalogue was distributed at Antwerp by the Veuve vander Hey. No collector note is offered: Jean van Lancker is named only as 'feu Monsieur Jean van Lancker' on the title page and cannot be identified beyond the printed name. Dates as printed; Antwerp then used the Gregorian calendar (no weekday is printed).",
+  "ia_identifier": "catalogueduncabi00veuv",
+  "collector_note": null,
+  "title_page": "/images/ia-sales/1769-antwerp-vander-hey-van-lancker.jpg",
+  "title_page_thumb": "/images/ia-sales/1769-antwerp-vander-hey-van-lancker-thumb.jpg"
  },
  {
   "id": "1770-london-langford-germain",
