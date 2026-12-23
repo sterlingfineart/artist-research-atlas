@@ -1451,6 +1451,17 @@
     if (!exhIndex) exhIndex = await salonFetchJSON('/data/exhibitions/index.json');
     return exhIndex;
   }
+  let exhSeriesNotes = null;
+  /* Series notes: a short sourced history carried at the head of an
+     exhibition series' group on the list page (series-notes.json,
+     keyed by the series string). Optional — a missing file simply
+     means no series carries a note yet. */
+  async function loadSeriesNotes() {
+    if (!exhSeriesNotes) {
+      exhSeriesNotes = await salonFetchJSON('/data/exhibitions/series-notes.json').catch(() => ({}));
+    }
+    return exhSeriesNotes;
+  }
   async function loadExhRecords(id) {
     if (!exhDataCache.has(id)) {
       exhDataCache.set(id, salonFetchJSON(`/data/exhibitions/${id}.json`)
@@ -2132,6 +2143,23 @@
     'Salmagundi Club — Special Exhibitions · New York': 'One-off and special exhibitions at the club — memorial, anniversary and guest shows.',
     'Société des Artistes Méridionaux — Annual Exhibitions · Toulouse': 'The society’s annual exhibitions at Toulouse — painting, sculpture, engraving, drawing and decorative art by the artists of the French Midi, the works priced in francs in the catalogues.',
   };
+  /* Note text is plain text with *...* marking an italic span (a
+     work's title, a newspaper's name); escape first, then restore
+     the italics. Footnote references stand in the text as printed
+     superscript numerals, matching the numbered footnotes below. */
+  function seriesNoteText(s) {
+    return esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  }
+  function seriesNoteHtml(n) {
+    const paras = (n.paragraphs || []).map((t) => `<p>${seriesNoteText(t)}</p>`).join('');
+    const links = (n.links || []).length
+      ? `<p class="series-note-links">${n.links.map((l) => `${seriesNoteText(l.text)} [→ <a href="${esc(l.href)}">${esc(l.link_label)}</a>]`).join('<br>')}</p>`
+      : '';
+    const fns = (n.footnotes || []).length
+      ? `<div class="series-note-footnotes"><h4>Footnotes</h4><ol>${n.footnotes.map((f) => `<li>${seriesNoteText(f)}</li>`).join('')}</ol></div>`
+      : '';
+    return `<div class="series-note"><h3>${esc(n.title)}</h3>${paras}${links}${fns}</div>`;
+  }
   function renderExhList(idx) {
     const el = $('#exh-list');
     if (!el) return;
@@ -2148,6 +2176,8 @@
       const blurb = EXH_SERIES_BLURBS[g.series] || EXH_SERIES_BLURBS[g.entries[0].id.split('-')[0]];
       html += `<div class="results-head" style="margin-top:36px"><div><h2>${esc(g.series)}</h2>
       <div class="meta">${plural(g.entries.length, 'exhibition')} · ${g.entries[0].year}–${g.entries[g.entries.length - 1].year} · ${plural(works, 'work')}${blurb ? ` — ${esc(blurb)}` : ''}</div></div></div>`;
+      const seriesNote = exhSeriesNotes && exhSeriesNotes[g.series];
+      if (seriesNote) html += seriesNoteHtml(seriesNote);
       html += g.entries.map((e) => `<div class="results-head"><div><h2 style="font-size:24px"><a href="#/exhibitions/${esc(e.id)}">${esc(e.title)}</a></h2>
       <div class="meta">${esc(e.subtitle)} · ${esc(e.venue)} · ${esc(e.dates)} · organised by ${esc(e.organiser)} · ${plural(e.works, 'work')} in ${e.sections.map((s) => `${esc(s.name)} ${s.works.toLocaleString()}`).join(' · ')}</div></div></div>`).join('');
     }
@@ -2280,6 +2310,7 @@
         return;
       }
       renderExhSearch();
+      await loadSeriesNotes();
       renderExhList(idx);
       return;
     }
@@ -2767,18 +2798,19 @@
     };
     const mRow = (x) => {
       const r = x.r;
+      const meta = salesSrcMeta(x.id);
       const priceBits = [];
       if (r.hammer != null) priceBits.push('Hammer ' + salesMoney(r.hammer, r.currency));
       if (r.price_with_premium != null) priceBits.push('With premium ' + salesMoney(r.price_with_premium, r.currency));
       if (!priceBits.length && r.price_as_reported) priceBits.push('As reported: ' + esc(r.price_as_reported));
       else if (r.price_as_reported) priceBits.push('<span class="meta">As reported: ' + esc(r.price_as_reported) + '</span>');
       return '<tr><td>' + esc(r.artist) + '</td>'
-        + '<td>' + esc(r.work_title) + (r.work_year ? ' (' + esc(r.work_year) + ')' : '') + (r.note ? '<div class="meta">' + esc(r.note) + '</div>' : '') + '</td>'
+        + '<td>' + esc(r.work_title) + (r.work_year ? ' (' + esc(r.work_year) + ')' : '') + (r.note ? '<div class="meta">' + esc(r.note) + '</div>' : '') + (r.series_note ? '<div class="meta">' + esc(r.series_note.text) + ' [→ <a href="' + esc(r.series_note.href) + '">' + esc(r.series_note.link_label) + '</a>]</div>' : '') + '</td>'
         + '<td>' + esc(r.sale_date) + '<div class="meta">' + esc(r.house) + (r.city ? ', ' + esc(r.city) : '') + ' · ' + esc(r.sale_type) + '</div></td>'
         + '<td class="salon-num">' + (r.lot != null ? esc(r.lot) : '—') + '</td>'
         + '<td class="meta">' + (r.estimate ? 'Estimate ' + esc(r.estimate) : '—') + '</td>'
         + '<td>' + priceBits.join('<br>') + '</td>'
-        + '<td class="meta">Modern · <a href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + esc(r.source_name) + '</a></td></tr>';
+        + '<td class="meta">' + esc(meta ? meta.short : 'Modern') + ' · <a href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + esc(r.source_name) + '</a>' + (r.source_class ? ' · ' + esc(r.source_class) : '') + '</td></tr>';
     };
     wrap.innerHTML = '<div class="meta" style="margin-bottom:8px">' + plural(salesState.total, 'sale') + ' match “' + esc(salesState.query) + '”'
       + (salesState.counts ? ' — ' + salesManifest.sources.map((s) => esc(s.short) + ' ' + (salesState.counts[s.id] || 0).toLocaleString()).join(' · ') : '')

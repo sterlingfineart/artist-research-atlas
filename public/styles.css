@@ -411,3 +411,16 @@ ol.refs li { overflow-wrap: anywhere; }
 .tb-row { grid-template-columns: 150px 1fr; }
 .tb-text { max-width: 760px; }
 .tb-text p { margin: 0 0 .7em; line-height: 1.55; }
+
+/* Series note: a short sourced history at the head of an exhibition
+   series' group on the Record of Exhibitions list page — the story of
+   a place, set as quiet reading matter with its footnotes small
+   beneath it. */
+.series-note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 18px 22px 10px; margin: 2px 0 22px; max-width: 900px; }
+.series-note h3 { font-size: 24px; margin-bottom: .35em; }
+.series-note p { margin: 0 0 .8em; line-height: 1.65; }
+.series-note .series-note-links { margin-top: 1em; }
+.series-note-footnotes { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
+.series-note-footnotes h4 { font-size: 15px; margin-bottom: .4em; }
+.series-note-footnotes ol { margin: 0 0 8px; padding-left: 20px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.series-note-footnotes li { margin-bottom: .35em; }
