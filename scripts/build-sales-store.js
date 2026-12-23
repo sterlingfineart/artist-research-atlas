@@ -99,7 +99,7 @@ const EXPECTED = {
   'redford-vol2': 23957, modern: 68, apc: 180071, mireur: 173134,
   'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
   knoedler: 40253, goupil: 43755, 'german-sales': 264864,
-  'benezit-1924': 17133,
+  'benezit-1924': 17133, 'poland-spring-1968': 8,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -131,6 +131,7 @@ const MANIFEST = {
     { id: 'german-sales', file: 'german-sales.csv', label: 'German Sales 1930–1945 (Getty Provenance Index)', short: 'German Sales', count: 264864, years: [1930, 1945], blurb: 'The German, Austrian and Swiss auction sales of 1930–1945 recorded by the Getty Provenance Index (Getty Research Institute®, “CSV exports of the Getty Provenance Index®”, 1 June 2022; published under CC0): 264,864 lots from 1,770 catalogues — the Dorotheum, Helbing, Lempertz, Lepke and their contemporaries — every lot dated to the day, with the consignor as printed and the price evidence the published results lists preserved: the hammer price where one was reported, and the catalogue’s estimate and start price beside it, each labelled as what it is. Buyers are almost never named in this source. The Getty’s export describes a further 1,320 catalogues of these years for which it publishes no lot contents; those sales are not in this store. Each record carries its catalogue’s scan link at Heidelberg University Library — the scans are Heidelberg’s and are linked, never reproduced.', kind: 'historic', wire: false },
     { id: 'benezit-1924', file: 'benezit-1924.json', label: 'Bénézit, Dictionnaire critique et documentaire des peintres (première édition, 1924) — Prix', short: 'Bénézit 1924', count: 17133, years: null, blurb: 'Emmanuel Bénézit, “Dictionnaire critique et documentaire des peintres, sculpteurs, dessinateurs et graveurs” — première édition (Ernest Gründ, 1924), tomes 1–3: the Prix sections, the sale prices Bénézit gathered under each artist\u2019s entry, as printed — the sale place and date, the sale or collection named where he prints one, and the price in francs, pounds or dollars as it stands. The text is OCR-derived from the printed page; records the extraction flagged carry their caveat with them, and flagged records whose entry attribution is unresolved are held out of artist reports. The first volume of this dictionary also circulates in the 1966 Nouvelle Édition; nothing from that edition is included here.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 68, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record, together with the documented-prices corpus: auction prices published openly by the houses and in the press, each record carrying its source, its price basis (with premium or reported hammer) and its standing (documented or reported). Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
+    { id: 'poland-spring-1968', file: 'poland-spring-1968.json', label: 'Poland Spring, 1968 — the Morrill dispersal', short: 'Poland Spring 1968', count: 8, years: [1968, 1968], blurb: 'The dispersal of the Poland Spring collection — the contents of the Maine State Building (Hiram Ricker Museum) at South Poland, Maine — by Gardner R. Morrill of Harrison, at the Poland Town Hall, 27–30 August 1968. These records rest on newspaper sources, not a sale catalogue (source class: newspaper report / clipping): the sale advertisements and the Portland Press Herald’s report of the first day. One record carries a reported price — $2,600 for Abbott Graves’s “Dividing the Shares”, the top price of the first day; the other pictures advertised for the sale, among them D. D. Coombs’s two large pastorals of Poland Spring itself, are carried as offered, sales result unknown, with their Poland Spring provenance and no price.', kind: 'modern', wire: true },
   ],
   conversionsBaseYear: 2025,
 };
@@ -963,7 +964,7 @@ function normGermanSales(recs) {
 
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
-  if (id === 'modern') {
+  if (id === 'modern' || id === 'poland-spring-1968') {
     return [w.artist, w.work_title, w.house, w.city, w.sale_date].map(S).join(' ').toLowerCase();
   }
   if (id === 'apc') {
@@ -1058,10 +1059,10 @@ function normBenezit(recs) {
   });
 }
 
-const yearOf = (id, w) => (id === 'modern'
+const yearOf = (id, w) => (id === 'modern' || id === 'poland-spring-1968'
   ? (w.sale_date && /^\d{4}/.test(w.sale_date) ? +w.sale_date.slice(0, 4) : null)
   : (Number.isInteger(w[5]) ? w[5] : null));
-const artistOf = (id, w) => (id === 'modern' ? S(w.artist) : S(w[0]));
+const artistOf = (id, w) => (id === 'modern' || id === 'poland-spring-1968' ? S(w.artist) : S(w[0]));
 
 /* ----------------------------------------------------------------- main */
 function main() {
@@ -1141,6 +1142,7 @@ function main() {
     ['german-sales', () => loadGerman()],
     ['benezit-1924', () => normBenezit(load('benezit-1924.json').records)],
     ['modern', () => load('modern.json').records],
+    ['poland-spring-1968', () => load('poland-spring-1968.json').records],
   ];
   let total = 0;
   const problems = [];
