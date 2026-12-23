@@ -492,8 +492,30 @@
      "count": 68
     }
    ]
+  },
+  {
+   "id": "poland-spring-1968",
+   "file": "poland-spring-1968.json",
+   "label": "Poland Spring, 1968 — the Morrill dispersal",
+   "short": "Poland Spring 1968",
+   "count": 8,
+   "years": [
+    1968,
+    1968
+   ],
+   "blurb": "The dispersal of the Poland Spring collection — the contents of the Maine State Building (Hiram Ricker Museum) at South Poland, Maine — by Gardner R. Morrill of Harrison, at the Poland Town Hall, 27–30 August 1968. These records rest on newspaper sources, not a sale catalogue (source class: newspaper report / clipping): the sale advertisements and the Portland Press Herald’s report of the first day. One record carries a reported price — $2,600 for Abbott Graves’s “Dividing the Shares”, the top price of the first day; the other pictures advertised for the sale, among them D. D. Coombs’s two large pastorals of Poland Spring itself, are carried as offered, sales result unknown, with their Poland Spring provenance and no price.",
+   "kind": "modern",
+   "wire": true,
+   "artistsFile": "poland-spring-1968.artists.json",
+   "parts": [
+    {
+     "jsonl": "poland-spring-1968.part-000.jsonl",
+     "idx": "poland-spring-1968.part-000.idx.json",
+     "count": 8
+    }
+   ]
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 836119
+ "totalRecords": 836127
 }
