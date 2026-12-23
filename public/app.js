@@ -2160,6 +2160,13 @@
       : '';
     return `<div class="series-note"><h3>${esc(n.title)}</h3>${paras}${links}${fns}</div>`;
   }
+  /* The note rides at the head of its group as a collapsed
+     disclosure — one compact toggle line, the annual list always
+     visible beneath it; a click lets the whole note down in place,
+     a second click folds it away again. */
+  function seriesNoteDisclosureHtml(n) {
+    return `<div class="series-note-disclosure"><button class="chip series-note-toggle" data-note-toggle aria-expanded="false"><span class="series-note-caret" aria-hidden="true">▸</span> ${esc(n.title)} — historical synopsis</button><div class="series-note-panel" hidden>${seriesNoteHtml(n)}</div></div>`;
+  }
   function renderExhList(idx) {
     const el = $('#exh-list');
     if (!el) return;
@@ -2177,11 +2184,18 @@
       html += `<div class="results-head" style="margin-top:36px"><div><h2>${esc(g.series)}</h2>
       <div class="meta">${plural(g.entries.length, 'exhibition')} · ${g.entries[0].year}–${g.entries[g.entries.length - 1].year} · ${plural(works, 'work')}${blurb ? ` — ${esc(blurb)}` : ''}</div></div></div>`;
       const seriesNote = exhSeriesNotes && exhSeriesNotes[g.series];
-      if (seriesNote) html += seriesNoteHtml(seriesNote);
+      if (seriesNote) html += seriesNoteDisclosureHtml(seriesNote);
       html += g.entries.map((e) => `<div class="results-head"><div><h2 style="font-size:24px"><a href="#/exhibitions/${esc(e.id)}">${esc(e.title)}</a></h2>
       <div class="meta">${esc(e.subtitle)} · ${esc(e.venue)} · ${esc(e.dates)} · organised by ${esc(e.organiser)} · ${plural(e.works, 'work')} in ${e.sections.map((s) => `${esc(s.name)} ${s.works.toLocaleString()}`).join(' · ')}</div></div></div>`).join('');
     }
     el.innerHTML = html;
+    el.querySelectorAll('[data-note-toggle]').forEach((b) => b.addEventListener('click', () => {
+      const panel = b.parentElement.querySelector('.series-note-panel');
+      const open = panel.hidden;
+      panel.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('.series-note-caret').textContent = open ? '▾' : '▸';
+    }));
   }
   function exhFiltered() {
     const { records, section, query } = exhState;

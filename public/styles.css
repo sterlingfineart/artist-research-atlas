@@ -415,7 +415,16 @@ ol.refs li { overflow-wrap: anywhere; }
 /* Series note: a short sourced history at the head of an exhibition
    series' group on the Record of Exhibitions list page — the story of
    a place, set as quiet reading matter with its footnotes small
-   beneath it. */
+   beneath it. It rides as a collapsed disclosure: one compact toggle
+   line in the chip idiom, the annual list always visible beneath;
+   the note itself lets down in place when the toggle is clicked. */
+.series-note-disclosure { margin: 2px 0 18px; }
+.series-note-toggle { display: inline-flex; align-items: center; gap: 7px; }
+.series-note-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.series-note-toggle .series-note-caret { color: var(--accent); font-size: 11px; }
+.series-note-panel { margin-top: 14px; }
+.series-note-panel[hidden] { display: none; }
+.series-note-panel .series-note { margin: 0; }
 .series-note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 18px 22px 10px; margin: 2px 0 22px; max-width: 900px; }
 .series-note h3 { font-size: 24px; margin-bottom: .35em; }
 .series-note p { margin: 0 0 .8em; line-height: 1.65; }
