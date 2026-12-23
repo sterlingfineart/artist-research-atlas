@@ -189,14 +189,6 @@
         })
       );
     };
-    /* Thieme-Becker entries (their own labelled group): the printed
-     * lexicon layer, vols 1–24. An entry may or may not yet be linked
-     * to an Atlas identity; the card states which, plainly. */
-    const tbBlock = thieme.length ? `
-      <div class="results-head" style="margin-top:26px">
-        <div><h2>In Thieme-Becker (1907–1930)</h2><div class="meta">${plural(thieme.length, 'entry')} under this name in vols 1–24 of the lexicon, as printed. An entry linked to an Atlas identity says so, with its grade; the rest stand as printed, not yet linked.</div></div>
-      </div>
-      ${thieme.map(thiemeCardHtml).join('')}` : '';
     const thiemeCardHtml = (c) => {
       const i = thieme.indexOf(c);
       return `<article class="cand">
@@ -210,6 +202,14 @@
           <button class="btn btn-primary" data-tb-pick="${i}">Read the entry →</button>
         </div></article>`;
     };
+    /* Thieme-Becker entries (their own labelled group): the printed
+     * lexicon layer, vols 1–24. An entry may or may not yet be linked
+     * to an Atlas identity; the card states which, plainly. */
+    const tbBlock = thieme.length ? `
+      <div class="results-head" style="margin-top:26px">
+        <div><h2>In Thieme-Becker (1907–1930)</h2><div class="meta">${plural(thieme.length, 'entry')} under this name in vols 1–24 of the lexicon, as printed. An entry linked to an Atlas identity says so, with its grade; the rest stand as printed, not yet linked.</div></div>
+      </div>
+      ${thieme.map(thiemeCardHtml).join('')}` : '';
     const attestedCardHtml = (c) => {
       const i = attested.indexOf(c);
       return `<article class="cand attested">
