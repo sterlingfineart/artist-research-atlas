@@ -13,7 +13,20 @@
  *   data/sales/graves-vol{1,2,3}.json   {source,label,records:[arrays]}
  *   data/sales/redford-vol2.json        {source,label,records:[arrays]}
  *   data/sales/modern.json              {source,label,records:[objects]}
+ *   data/sales/collector-sales.json     {source,label,records:[objects]}
+ *                                        The Collector and Art Critic
+ *                                        “Sales” columns 1899–1907,
+ *                                        verified against the page
+ *                                        images (built by
+ *                                        ~/workspace/collector-and-art-critic/release/build_atlas_release.py)
+ *   data/sales/collector-dealer.json    {source,label,records:[objects]}
+ *                                        the same journal's dealer
+ *                                        offerings & advertisements
  *   data/sales/apc-all.json             [records]  (Art Prices Current)
+ *   data/sales/aaa-all.json             [records]  (American Art Annual
+ *                                        "Art Sales" sections, vols.
+ *                                        12–13 and 15–27; vol. 14 held
+ *                                        out — see normAAA)
  *   data/sales/mireur-all.json          [records]  (Mireur)
  *   data/sales/seguier-1870.json        [records]  (Seguier 1870)
  *   data/sales/roberts-all.json         [records]  (Roberts, Memorials
@@ -100,6 +113,8 @@ const EXPECTED = {
   'seguier-1870': 9005, 'roberts-memorials': 6396, millington: 34735,
   knoedler: 40253, goupil: 43755, 'german-sales': 264864,
   'benezit-1924': 17133, 'poland-spring-1968': 8,
+  'collector-sales': 3460, 'collector-dealer': 19,
+  'american-art-annual': 32227,
 };
 
 /* Sharding caps. A part is closed when the next record would push its
@@ -132,6 +147,9 @@ const MANIFEST = {
     { id: 'benezit-1924', file: 'benezit-1924.json', label: 'Bénézit, Dictionnaire critique et documentaire des peintres (première édition, 1924) — Prix', short: 'Bénézit 1924', count: 17133, years: null, blurb: 'Emmanuel Bénézit, “Dictionnaire critique et documentaire des peintres, sculpteurs, dessinateurs et graveurs” — première édition (Ernest Gründ, 1924), tomes 1–3: the Prix sections, the sale prices Bénézit gathered under each artist\u2019s entry, as printed — the sale place and date, the sale or collection named where he prints one, and the price in francs, pounds or dollars as it stands. The text is OCR-derived from the printed page; records the extraction flagged carry their caveat with them, and flagged records whose entry attribution is unresolved are held out of artist reports. The first volume of this dictionary also circulates in the 1966 Nouvelle Édition; nothing from that edition is included here.', kind: 'historic', wire: false },
     { id: 'modern', file: 'modern.json', label: 'Modern landmark sales', short: 'Modern', count: 68, years: [1990, 2026], blurb: 'Ten landmark sales, each verified against public sources and cited on the record, together with the documented-prices corpus: auction prices published openly by the houses and in the press, each record carrying its source, its price basis (with premium or reported hammer) and its standing (documented or reported). Hammer and price-with-premium are separate fields throughout.', kind: 'modern', wire: true },
     { id: 'poland-spring-1968', file: 'poland-spring-1968.json', label: 'Poland Spring, 1968 — the Morrill dispersal', short: 'Poland Spring 1968', count: 8, years: [1968, 1968], blurb: 'The dispersal of the Poland Spring collection — the contents of the Maine State Building (Hiram Ricker Museum) at South Poland, Maine — by Gardner R. Morrill of Harrison, at the Poland Town Hall, 27–30 August 1968. These records rest on newspaper sources, not a sale catalogue (source class: newspaper report / clipping): the sale advertisements and the Portland Press Herald’s report of the first day. One record carries a reported price — $2,600 for Abbott Graves’s “Dividing the Shares”, the top price of the first day; the other pictures advertised for the sale, among them D. D. Coombs’s two large pastorals of Poland Spring itself, are carried as offered, sales result unknown, with their Poland Spring provenance and no price.', kind: 'modern', wire: true },
+    { id: 'collector-sales', file: 'collector-sales.json', label: 'The Collector and Art Critic — Sales columns (1899–1907)', short: 'Collector Sales', count: 3460, years: [1864, 1906], blurb: 'The “Sales” columns of The Collector and Art Critic (New York, 1899–1907): 3,460 priced sale reports — the New York, London and Paris salerooms as the journal reported them, issue by issue. Every figure was verified against the printed page image in December 2026: 3,088 as printed and 372 corrected, the corrected records carrying their first-pass reading in the data. Prices stand as the journal reported them, in the currency printed — dollars, francs, pounds, shillings or guineas — as reported prices, not hammer records. Two further entries could not be verified against the page image and are held out: a Jongkind whose price stands on a leaf the Internet Archive item does not include, and a Jan Beerstraaten withdrawn after a $450 bid — a bid on a withdrawn lot is not a price, and it is not carried as one.', kind: 'modern', wire: false },
+    { id: 'collector-dealer', file: 'collector-dealer.json', label: 'The Collector and Art Critic — Dealer offerings & advertisements (1899–1905)', short: 'Collector Offerings', count: 19, years: [1899, 1905], blurb: 'Dealer offerings and advertisements in The Collector and Art Critic (New York, 1899–1905): 19 specific works offered in the journal’s advertising and classified pages, 13 of them in J. W. Bouton’s list of February 1900. Offerings, not sales — no result is recorded for any of them. Only one carries an asking price: the Berlin Photographic Co.’s $5 photogravure of Rembrandt’s “Polish Rider”, a reproduction, and recorded as one.', kind: 'modern', wire: false },
+    { id: 'american-art-annual', file: 'aaa-all.json', label: 'American Art Annual — Art Sales (1915–1930)', short: 'Am. Art Annual', count: 32227, years: [1910, 1930], blurb: 'The “Art Sales” sections of the American Art Annual, vols. 12–13 and 15–27 (the seasons 1914–15 to 1929–30): the American saleroom’s results as the Annual compiled them from the monthly bulletin American Art Sales — artist, work, size, buyer and price as printed, in dollars; the earlier volumes list the sales alphabetically by artist, the later ones grouped by gallery. The text is OCR-derived from the printed volumes; the minority of records whose fields the extraction could not separate cleanly carry that caveat on the record. Vol. 14 (1917) is not in this release: its scan’s text layer is severely column-interleaved and the volume awaits re-OCR.', kind: 'historic', wire: false },
   ],
   conversionsBaseYear: 2025,
 };
@@ -964,7 +982,7 @@ function normGermanSales(recs) {
 
 /* ------------------------------------------------------------- haystack */
 function haystack(id, w) {
-  if (id === 'modern' || id === 'poland-spring-1968') {
+  if (id === 'modern' || id === 'poland-spring-1968' || id === 'collector-sales' || id === 'collector-dealer') {
     return [w.artist, w.work_title, w.house, w.city, w.sale_date].map(S).join(' ').toLowerCase();
   }
   if (id === 'apc') {
@@ -1005,6 +1023,10 @@ function haystack(id, w) {
      * though the record's artist stands as printed. */
     const x = w[19] || {};
     return [w[0], x.artist_reading_corrected, w[2], w[6], w[7], x.venue].map(S).join(' ').toLowerCase();
+  }
+  if (id === 'american-art-annual') {
+    const x = w[19] || {};
+    return [w[0], w[1], w[2], w[6], w[7], w[8], x.control_description].map(S).join(' ').toLowerCase();
   }
   return [w[0], w[2], w[6], w[7], w[8]].map(S).join(' ').toLowerCase();
 }
@@ -1059,10 +1081,155 @@ function normBenezit(recs) {
   });
 }
 
-const yearOf = (id, w) => (id === 'modern' || id === 'poland-spring-1968'
+/* American Art Annual mapping. The canonical file
+ * (data/sales/aaa-all.json, build-time only) is the sales-section
+ * build of ~/workspace/american-art-annual (parse_aaa.py over the
+ * volumes' OCR text layers; STATUS.md there is the build record):
+ * one record per lot in the Annual's "Art Sales" sections, vols.
+ * 12–13 and 15–27 (seasons 1914–15 to 1929–30). VOL. 14 IS HELD
+ * OUT of this release on the Dec 2026 QA gate: its scan's text
+ * layer is severely column-interleaved (the build captured ~72% of
+ * the volume's stated count, and 38% of its records carry
+ * field-separation garble against 11% corpus-wide) and it awaits
+ * re-OCR; the volume's records stay in the workspace corpus
+ * untouched.
+ *
+ * The mapping MAPS fields; values stand as the build extracted
+ * them, with three documented normalisations, all of OCR-layer
+ * artefacts rather than of the printed page:
+ *  (1) Whitespace: the text layers space their tokens ("Bega ,
+ *      Cornelius : 1620-1664 , Dutch"); runs are collapsed and the
+ *      space before punctuation removed, restoring the printed
+ *      reading. No character is added, dropped or reordered.
+ *  (2) Homoglyphs: the UC/IA text layers encode some Latin letters
+ *      as Greek/Cyrillic look-alike codepoints (an artist heading
+ *      with Greek capitals where the page prints Latin); the
+ *      unambiguous look-alikes are mapped back to the Latin
+ *      letters the page prints, so the names search and sort as
+ *      printed. 719 artist fields and 434 titles carried them.
+ *  (3) Title leaders: lot lines carry leader/rule fragments at
+ *      the head of the title in the text layer ("/ Navahjo
+ *      Weaver", "..... Morning"); a leading run of [/.;:,)] and
+ *      spaces is stripped. Nothing after the first letter is
+ *      touched.
+ * The artist heading is split at its first ':' or ';' into the
+ * name (slot 0) and the remainder — dates, nationality,
+ * qualifiers — (slot 1); headings printed without a separator
+ * stand whole in slot 0. Prices are dollars: the amount rides in
+ * x as sale_price (the Bénézit dollar route), priceAsPrinted
+ * carries the price column's figure exactly as the build took
+ * it, and the £sd/franc slots stay null. Dimensions are the
+ * build's flagged fraction repair where one was made
+ * (size_repaired; the as-extracted string and the repair basis
+ * ride in x), else the size as extracted; a size string that
+ * swallowed neighbouring text in the interleave (>45 chars) is
+ * not displayed — it rides in x as size_as_extracted and the
+ * record is flagged. Records whose fields the extraction could
+ * not separate cleanly (garble markers: an unsplit size in the
+ * title, a lifespan range in the title, an over-long title or
+ * size, a digit-led title) and records whose size the build
+ * marked suspect or unclosed carry flag bit 2 and the caveat in
+ * the note, on the Bénézit pattern. The sale identity is the
+ * build's: the canonical gallery from the volume's printed List
+ * of Sales where the control matched, else the parsed gallery,
+ * else (alphabetical vols. 12–20) the lot line's printed sale
+ * short name; the control fields ride in x. */
+const AAA_HOMO = {
+  'Α': 'A', 'Β': 'B', 'Ε': 'E', 'Η': 'H', 'Ι': 'I', 'Κ': 'K',
+  'Μ': 'M', 'Ν': 'N', 'Ο': 'O', 'Ρ': 'P', 'Τ': 'T', 'Χ': 'X',
+  'Υ': 'Y', 'Ζ': 'Z',
+  'α': 'a', 'ε': 'e', 'ι': 'i', 'κ': 'k', 'ν': 'v', 'ο': 'o',
+  'ρ': 'p', 'τ': 't', 'χ': 'x', 'υ': 'u', 'π': 'n',
+  'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Н': 'H', 'К': 'K',
+  'М': 'M', 'О': 'O', 'Р': 'P', 'Т': 'T', 'Х': 'X',
+  'а': 'a', 'с': 'c', 'е': 'e', 'о': 'o', 'р': 'p', 'х': 'x', 'у': 'y',
+};
+function aaaClean(v) {
+  if (v == null) return '';
+  let t = String(v).replace(/[\u202A-\u202E\u2060]/g, '');
+  t = t.replace(/[\u0391-\u03C9\u0400-\u04FF]/g, (c) => AAA_HOMO[c] || c);
+  t = t.replace(/\s+/g, ' ');
+  t = t.replace(/\s+([,.;:!?%])/g, '$1');
+  t = t.replace(/\s+([)\]])/g, '$1');
+  t = t.replace(/([(])\s+/g, '$1');
+  return t.trim();
+}
+function aaaTitle(v) {
+  return aaaClean(v).replace(/^[/\s.;:,)]+/, '');
+}
+function aaaHeading(v) {
+  const h = aaaClean(v);
+  const m = /[:;]/.exec(h);
+  if (m && m.index >= 2 && m.index <= 70) {
+    const name = h.slice(0, m.index).trim();
+    const rest = h.slice(m.index + 1).trim();
+    if (name && /[A-Za-z]/.test(name)) return [name, rest];
+  }
+  return [h, ''];
+}
+function aaaGarble(r) {
+  const t = r.title || ''; const s = r.size || '';
+  return (/\d+\s*[x×]\s*\d/.test(t) && !r.size)
+    || /\b\d{3,4}\s*[-–]\s*\d{3,4}\b/.test(t)
+    || t.length > 110 || s.length > 45
+    || /^[/\.,\);:\s]*\d/.test(t)
+    || !!r.size_suspect || !!r.size_paren_unclosed;
+}
+const AAA_CAVEAT = 'OCR-derived text — the extraction could not separate all of this record’s fields cleanly in the source text layer; check against the printed page';
+function normAAA(recs) {
+  const pageNum = (v) => (/^\d+$/.test(String(v == null ? '' : v)) ? parseInt(v, 10) : null);
+  return recs.map((r) => {
+    const [name, rest] = aaaHeading(r.artist);
+    const garble = aaaGarble(r);
+    let dims = null; let sizeExtracted = null;
+    const rawSize = r.size || '';
+    if (r.size_repaired) { dims = aaaClean(r.size_repaired); sizeExtracted = aaaClean(rawSize); }
+    else if (rawSize && rawSize.length <= 45) dims = aaaClean(rawSize);
+    else if (rawSize) sizeExtracted = aaaClean(rawSize);
+    const yrs = (r.sale_date || '').match(/(?:18|19)\d\d/g);
+    const year = yrs ? +yrs[yrs.length - 1] : null;
+    const priceStr = r.price == null ? '' : String(r.price).trim();
+    const amount = priceStr ? Number(priceStr.replace(/,/g, '')) : null;
+    const auctioneer = aaaClean(r.gallery) || aaaClean(r.sale_name) || aaaClean(r.gallery_parsed);
+    let owner = aaaClean(r.collection);
+    if (!owner && r.volume >= 21 && r.sale_tag) owner = aaaClean(r.sale_tag);
+    const page = pageNum(r.folio) != null ? pageNum(r.folio) : pageNum(r.control_page);
+    const noteParts = [];
+    if (r.category && r.category !== 'Paintings') noteParts.push(r.category);
+    if (garble) noteParts.push(AAA_CAVEAT);
+    const x = { volume: r.volume, season: r.season, category: r.category };
+    if (r.sale_name) x.sale_name = aaaClean(r.sale_name);
+    if (r.sale_tag) x.sale_tag = aaaClean(r.sale_tag);
+    if (r.gallery_parsed) x.gallery_parsed = aaaClean(r.gallery_parsed);
+    if (r.sale_date_parsed && r.sale_date_parsed !== r.sale_date) x.sale_date_parsed = aaaClean(r.sale_date_parsed);
+    if (r.control_match) x.control_match = r.control_match;
+    if (r.control_description) x.control_description = aaaClean(r.control_description);
+    if (r.control_page != null) x.control_page = r.control_page;
+    if (r.sale_total_as_printed) x.sale_total_as_printed = r.sale_total_as_printed;
+    if (r.lot_collection_tag) x.lot_collection_tag = aaaClean(r.lot_collection_tag);
+    if (r.collection) x.collection = aaaClean(r.collection);
+    x.pdf_page = r.pdf_page;
+    if (sizeExtracted) x.size_as_extracted = sizeExtracted;
+    if (r.size_repaired) x.size_repaired = aaaClean(r.size_repaired);
+    if (Array.isArray(r.size_repairs) && r.size_repairs.length) x.size_repairs = r.size_repairs;
+    if (r.size_suspect) x.size_suspect = true;
+    if (amount != null && isFinite(amount)) x.sale_price = { amount, currency: 'USD' };
+    return [
+      name, rest, aaaTitle(r.title), r.lot == null ? null : String(r.lot),
+      aaaClean(r.sale_date), year,
+      auctioneer, owner, aaaClean(r.buyer),
+      null, null, null, priceStr, '', null,
+      page, noteParts.join(' — '), garble ? 2 : 0,
+      dims, x,
+    ];
+  });
+}
+
+const OBJECT_SOURCES = ['modern', 'poland-spring-1968', 'collector-sales', 'collector-dealer'];
+const yearOf = (id, w) => (OBJECT_SOURCES.includes(id)
   ? (w.sale_date && /^\d{4}/.test(w.sale_date) ? +w.sale_date.slice(0, 4) : null)
   : (Number.isInteger(w[5]) ? w[5] : null));
-const artistOf = (id, w) => (id === 'modern' || id === 'poland-spring-1968' ? S(w.artist) : S(w[0]));
+const artistOf = (id, w) => (OBJECT_SOURCES.includes(id) ? S(w.artist) : S(w[0]));
 
 /* ----------------------------------------------------------------- main */
 function main() {
@@ -1143,6 +1310,9 @@ function main() {
     ['benezit-1924', () => normBenezit(load('benezit-1924.json').records)],
     ['modern', () => load('modern.json').records],
     ['poland-spring-1968', () => load('poland-spring-1968.json').records],
+    ['collector-sales', () => load('collector-sales.json').records],
+    ['collector-dealer', () => load('collector-dealer.json').records],
+    ['american-art-annual', () => normAAA(load('aaa-all.json'))],
   ];
   let total = 0;
   const problems = [];
