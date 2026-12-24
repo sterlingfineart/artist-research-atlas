@@ -2560,7 +2560,7 @@
     }
     return html;
   }
-  const SALES_NOTE_SHOW = /francs|brac|bought in|no price|dash|not put up|implausib|may fuse|garble|ocr/i;
+  const SALES_NOTE_SHOW = /francs|brac|bought in|no price|dash|not put up|implausib|may fuse|garble|ocr|sight/i;
   function salesNoteHtml(w) {
     const n = w[16] || '';
     if (!n || !SALES_NOTE_SHOW.test(n)) return '';
