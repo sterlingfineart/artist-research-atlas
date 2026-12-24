@@ -372,3 +372,587 @@ emission, store cleanup, size assertion), `lib/sales.js` (sharded
 loader, part-aware fetch), `data/sales/store/*` (regenerated),
 `data/sales/index.json` (regenerated manifest), this note. Nothing
 deployed yet — the upload itself is the release step.
+
+## Roberts added as the ninth source (2026-12-01)
+
+Owner approved the release Dec 1, 2026 ("Please go ahead"). William
+Roberts, *Memorials of Christie's* (1897) — built Nov 30, 2026 and
+held for this layer (dataset note:
+`~/workspace/historic-sales/data/roberts/BUILD-NOTE.md`) — joins the
+store as source **`roberts-memorials`** ("Roberts"): **6,396 records**,
+sales as printed, years 1693–1896, one part. New grand total:
+**435,321 records across 9 sources**.
+
+- **Registration**: canonical copy at `data/sales/roberts-all.json`
+  (build-time only, like the other corpora — not deployed);
+  `normRoberts` in `scripts/build-sales-store.js` follows the Seguier
+  pattern: artist_printed→artist, work_title→subject,
+  seller_or_collection→owner, £sd split from `price_decimal_gbp`
+  (guineas × 1.05 / £sd decimals from the parse), printed sale-date
+  text kept, page = page_printed, notes verbatim, flags 0,
+  `x = {volume, page_pdf, kind, sale_name}` (the tab renders
+  "· Vol. N" from `x.volume`, as for APC). The auctioneer slot is
+  "Christie's" — the book is that house's record — except the 11
+  records whose parse notes flag another auctioneer (Cock, Langford,
+  Squibb's, Robinson and Fisher, Greenwood: the pre-Christie's sales
+  Roberts quotes), where the flagged name is used. The haystack adds
+  `sale_name` (e.g. "The Marlborough Gems") to the default fields.
+- **Plates — stripped from the store copy only.** 64 Roberts records
+  carry `plate_images`/`plate_labels` in the canonical data (bare
+  filenames such as `v1-leaf193.jpg`). The sales tab renders no
+  record images (the price game's pictures come from the separate,
+  deliberately public `picture-matches.json`), so those filenames
+  would be dead references in the store. `normRoberts` does not copy
+  them; the canonical data is untouched and the plates stay in the
+  local archive with `plates.json`. Serving Roberts plates in the
+  tab is a future UI decision, not part of this release.
+- **Artist reports**: Roberts is NOT wired into `lib/report.js`
+  (APC/Mireur precedent — sales search and counts only). Verified:
+  the Reynolds market report is unchanged (atlasSalesTotal 2803, no
+  Roberts entries). The price-game and "sold on this day" pools are
+  Graves-only by construction and are likewise unchanged (game pool
+  21,859).
+- **Rebuild hygiene**: the store was snapshotted (sha256) before the
+  rebuild and diffed after: all 42 pre-existing store files are
+  byte-identical; the only changes are the regenerated manifest and
+  the three new Roberts store files.
+- **Local test evidence** (server on port 3214, 2026-12-01): store
+  ready line "435,321 records across 9 sources"; `/api/sales/counts`
+  → totalRecords 435321 with roberts-memorials 6396 and every other
+  source at its previous count; Roberts-only empty query → total
+  6,396, first record the 1693 Morillo sale (Evelyn footnote);
+  `q=marlborough gems&source=roberts-memorials` → the Marlborough
+  Gems record (£36,750 = 35,000 guineas, June 28th 1875, owner
+  "George, third Duke of Marlborough", buyer "Mr. Agnew", Vol. 1
+  p. 228); `pageSize=500` → capped at 50; the 1741-2 Holbein record
+  shows auctioneer "Cock" from its AUCTIONEER flag; all-sources
+  "reynolds" → 9,603 total (9,456 previously live + 147 Roberts).
+- **Tab prose**: the sales lede and the "About these records" notice
+  in `public/app.js` now name Roberts alongside the other sources
+  (the per-source counts line was already manifest-driven).
+- **Deploy set** (GitHub web route, one batch ≈ 3.3 MB):
+  `data/sales/index.json` (regenerated manifest),
+  `data/sales/store/roberts-memorials.artists.json`,
+  `data/sales/store/roberts-memorials.part-000.idx.json`,
+  `data/sales/store/roberts-memorials.part-000.jsonl`,
+  `scripts/build-sales-store.js`, `public/app.js`, `lib/sales.js`
+  (comment count only). `data/sales/roberts-all.json` is NOT part of
+  the deploy, per the standing rule for canonical corpora.
+
+## Millington added as the tenth source (2026-12-02)
+
+Owner approved the release Dec 2, 2026 ("Can you release the
+Millington"). The Millington-era picture sales — the earliest English
+picture-auction catalogues, built Dec 2, 2026 (dataset note:
+`~/workspace/historic-sales/data/millington/BUILD-NOTE.md`) — join
+the store as source **`millington`** ("Millington"): **34,735
+records** (123 sales, 1675–1692), three parts. New grand total:
+**470,056 records across 10 sources**.
+
+- **Registration**: canonical copy at `data/sales/millington-all.json`
+  (build-time only, like the other corpora — not deployed);
+  `normMillington` in `scripts/build-sales-store.js` flattens the
+  canonical file's sale-nested lots in sale order, carrying the sale
+  context on every record: artist_as_printed→artist (the name stands
+  as printed, always), description→subject verbatim, lot_no→lot as
+  printed, printed_date→saleDate with the year from date_iso,
+  auctioneer as printed (empty where the title page names none —
+  20,117 of the records), consignor→owner. Buyer is null throughout
+  and these pre-sale catalogues print no prices, so the price slots
+  are null and `price_status` rides in `x` to say why. There is no
+  printed page: the film page (`page_pdf`) rides in `x` and slot 15
+  stays null. `x` also carries the sale's full title, venue, ISO
+  date, date precision, `date_note` (the Old Style caveats), section,
+  `reading_uncertain` and the EEBO `ia_identifier`. The sale's prose
+  notes stay in the canonical data only, as Roberts' plate fields
+  did. The haystack adds the venue and — for the 8 corrected lots —
+  the corrected reading, so a corrected name finds its lot even
+  though the record's artist stands as printed.
+- **Corrections — carried, not displayed.** The build's 8 SPEC §8
+  name corrections (all artist names, all band "probable") ride in
+  `x` under their parse names (`artist_reading_raw`,
+  `artist_reading_corrected`, `correction_basis`,
+  `confidence_band`). No UI change was made: whether and how the tab
+  displays a correction is the owner's open question, and the data
+  now carries everything that decision needs. `reading_uncertain`
+  (2,547 records) likewise rides in `x`; flags stays 0 (bit 1 is the
+  braced-price badge, which this is not).
+- **Artist reports**: Millington is NOT wired into `lib/report.js`
+  (Roberts/APC/Mireur precedent — sales search and counts only).
+  Verified: the Joshua Reynolds market report is unchanged
+  (atlasSalesTotal 2803, no Millington entries). The price-game and
+  "sold on this day" pools are Graves-only by construction and are
+  likewise unchanged (game pool 21,859).
+- **Rebuild hygiene**: the store was snapshotted (sha256) before the
+  rebuild and diffed after: all 45 pre-existing store files are
+  byte-identical; the only changes are the regenerated manifest and
+  the seven new Millington store files.
+- **Local test evidence** (server on port 3214, 2026-12-02): store
+  ready line "470,056 records across 10 sources"; `/api/sales/counts`
+  → totalRecords 470056 with millington 34735 and every other source
+  at its previous count; Millington-only empty query → total 34,735,
+  first records the 1675 Overton trade catalogue; `q=guercino&
+  source=millington` → exactly 1 record, the 11 May 1686 lot 3,
+  artist as printed "Guircoino Del Cento" with the correction and
+  band in `x`; `q=stenwick` → 2 records (the corrected "Stenmick"
+  lot and a genuinely printed Stenwick); `q=exeter change` → 5,950
+  records via the venue haystack; `pageSize=500` → capped at 50;
+  `/data/sales/millington-all.json` → 404 and the store path returns
+  the app shell, not data (bulk URLs stay closed).
+- **Tab prose**: the sales lede and the "About these records" notice
+  in `public/app.js` now name the Millington-era catalogues
+  alongside the other sources (the per-source counts line was
+  already manifest-driven).
+- **Deploy set**: see `~/workspace/millington-release/DEPLOY.md`
+  (data first, the regenerated manifest — the switch — last).
+  `data/sales/millington-all.json` is NOT part of the deploy, per
+  the standing rule for canonical corpora. No Dockerfile change:
+  the new files sit under the existing `data/` copy.
+
+## Knoedler added as the eleventh source (2026-12-02)
+
+**LOCAL BUILD ONLY — not released.** Owner adopted the build Dec 2,
+2026 ("Definitely knoedler", "Knoedler first"); the release is a
+separate joint decision (deploy pack:
+`~/workspace/knoedler-release/DEPLOY.md`). The stock books of
+M. Knoedler & Co., New York, in the Getty Provenance Index's CSV
+transcription (CC0 1.0; dataset note:
+`~/workspace/knoedler/INVENTORY.md`), join the store as source
+**`knoedler`** ("Knoedler"): **40,253 records**, three parts. New
+grand total: **510,309 records across 11 sources**.
+
+- **Reconciliation**: the CSV holds exactly 40,253 data rows and
+  all 40,253 are loaded — no rows dropped, merged, or split. The
+  three PI Record Numbers the source assigns twice (K-1856,
+  K-5714, K-26044) are distinct works and both rows load; the PI
+  number is carried in `x` and never used as a key. Re-entries of
+  the same work under one Knoedler number (26,573 distinct numbers
+  over 35,045 numbered rows) stay separate passage records, linked
+  only by the number in `x`.
+- **Registration**: canonical copy at `data/sales/knoedler.csv`
+  (build-time only, like the other corpora — not deployed; the
+  builder parses it with a small zero-dependency CSV reader).
+  `normKnoedler` in `scripts/build-sales-store.js`: one row is one
+  work's *passage* through stock, not an auction lot — the stock
+  (Knoedler) number takes the lot slot, the stock-book page the
+  page slot, the house is "M. Knoedler & Co." itself. Artist Name 1
+  stands verbatim as transcribed (no normalisation; the PSCP
+  authority form and any variant spellings ride in `x`). The sale
+  date takes the date slots; where a passage never sold, the entry
+  date stands in their place (12,138 records) — both dates ride in
+  `x` in full ISO form, so the data is never ambiguous; 562 records
+  carry no year at all. Seller 1 → owner, Buyer 1 → buyer.
+  Dimensions (39.2%) → slot 18. The haystack adds the authority
+  forms of artist and buyer, the Knoedler number and the PI number.
+- **Prices**: the sale price fills the price slots where the tab's
+  shape carries it faithfully — sterling split into £sd by the
+  same total-pence rounding as APC/Seguier/Roberts (**2,314**
+  records), francs into the franc amount (**684**) — with the
+  currency carried as its code (GBP/FRF/USD). A dollar figure in
+  the sterling slots would print as pounds, so dollars (**22,637**)
+  and the remaining currencies (25: florins 15, marks 8, lire 1,
+  one "dollars [+450$ tax]") leave the amount slots null and ride
+  in `x` in full; the raw amount-and-currency pair also stands in
+  the priceAsPrinted slot. 14,579 records have no sale-price
+  amount. **Display consequence (open decision for the owner):**
+  the tab's `salesPriceText` renders only £sd and francs, so
+  non-sterling/franc Knoedler prices read "No price printed" in
+  the tab until a small generic branch is added there (sketch:
+  when slots 9–11 are null and `x.sale_price.amount` exists, print
+  the amount and its currency word). The patch was NOT applied —
+  the instruction for this build was prose-only in `app.js` — and
+  is flagged in the deploy pack as an optional release-time
+  commit. Artist reports are unaffected: the supplement formats
+  prices from `x` and shows dollars correctly.
+- **What rides in `x`** (source-faithful names; empty fields
+  omitted): PI Record No., transaction (Sold 27,009; Unsold
+  11,958; Returned 600; Expensed 405; Exchanged 256; Lost 20;
+  Stolen 3; Destroyed 2), Rosetta Handle (the stock-book page
+  image; 100% of rows), stock book/page/row, artist authority,
+  nationality, attribution modifiers, second artist, object type,
+  materials, subject, genre, entry and sale dates (ISO), purchase
+  price (37,718 records carry amount and/or currency and/or note),
+  Knoedler's share of the purchase price (5,105) and of the sale
+  price (928), sale price in full, seller/buyer authority forms,
+  locations and the buyer's authority address, additional sellers
+  (195 records) and buyer (9), consignor (1,740), joint owners
+  with shares (5,784), previous owners (1,996 — 1,995 with a
+  verbatim name; K-18724 carries an authority form only, as in the
+  source), post owner (20), present location (1,147 carry a
+  geography; 1,146 an institution, 1,064 an accession number),
+  sales-book folio, Description and Verbatim Notes, and the
+  stock-book page headings.
+- **Information that did not survive** (the canonical CSV keeps it
+  all; the store record and `x` do not): for second and third
+  sellers and the second buyer, only name/authority/location are
+  carried — their authority locations, modifiers and (buyer 2)
+  address are not (Sell Auth Loc 2 on 177 rows, Sell Auth Mod 2 on
+  173, Sell Auth Loc 3 on 3, Sell Auth Mod 3 on 4, Buy Auth Addr 2
+  on 7, Buy Auth Mod 2 on 9); the second artist's attribution-
+  modifier authority (28 rows) is likewise not carried. Date
+  components recorded as 0 in the source (month/day not recorded)
+  are normalised to absent in the ISO/text forms. Nothing else was
+  dropped: a field-by-field audit of all 40,253 store records
+  against the CSV found 0 mismatches on every checked field.
+- **Artist reports — YES, via the Seguier-pattern supplement.**
+  The mechanism allowed a clean per-source opt-in: `lib/sales.js`
+  gains `buildKnoedlerIndex` / `knoedlerForArtist` beside the
+  Seguier pair, and `lib/report.js` merges them on the same terms
+  (year-sorted, combined cap 450, totals added, withheld reasons
+  surfaced). Resolution keys on the PSCP **authority headings** in
+  `x` — dictionary forms, so the wire's parser and the Seguier
+  guards (given-name compatibility, ambiguity withholding,
+  descriptor split) apply — with three documented Knoedler
+  adaptations: (1) the Elder/Younger distinction is extracted from
+  its PSCP parenthetical ("CRANACH, LUCAS (THE ELDER)") before the
+  parenthetical is stripped, or Elder/Younger heading pairs would
+  merge; (2) an initials-only heading ("REYNOLDS, W.S.") is guarded
+  against a query carrying a contradictory full given name — the
+  wire parser drops initials-only givens, which would otherwise
+  make such a heading compatible with every artist of the surname
+  (without the guard, Joshua Reynolds's report would also take
+  W.S. Reynolds's three still lifes); (3) there is no first-token
+  (mononym-filing) route — a Seguier-dictionary filing habit that
+  misfires on authority headings (a query's first name is often
+  another artist's surname; it cost "David Teniers" a false
+  withholding on Jacques-Louis David's given name before it was
+  removed). The manifest `wire` flag stays **false**: the wire's
+  prebuilt shards do not include Knoedler; reports reach it only
+  through the supplement, exactly as with Seguier.
+- **Rebuild hygiene**: the store was snapshotted (sha256) before
+  the rebuild and diffed after: all 52 pre-existing store files
+  are byte-identical; the only changes are the regenerated
+  manifest and the seven new Knoedler store files.
+- **Local test evidence** (server on port 3215, 2026-12-02): store
+  ready line "510,309 records across 11 sources, game pool 21,859"
+  (pools unchanged — Graves-only by construction), ready in
+  ~1.6–2.3 s at rss 366 MB on the build machine (the 429k-record
+  store measured ~93 MB retained heap in Nov 2026; the ready-line
+  rss is a pre-settle figure, but the margin on the 512 MB Render
+  starter is thinner than after Millington — watch the first boot
+  if released). `/api/sales/counts` → totalRecords 510309 with
+  knoedler 40253 and every other source at its previous count;
+  `q=mellon&source=knoedler` → 175; `q=rembrandt mellon` → 4,
+  including PI K-27454 ("Pt of the artist", lot A409, January 1929,
+  P. & D. Colnaghi & Co → Hon. A.W. Mellon, "475000 dollars" as
+  printed, $475,000 in `x.sale_price`, Colnaghi 1/2 joint share,
+  now National Gallery of Art 1937.1.72); `q=K-27454` → exactly 1;
+  `pageSize=500` → capped at 50; all-sources "reynolds" → 9,744
+  (9,603 + 141 Knoedler). Reports: Rembrandt van Rijn
+  atlasSalesTotal 168 with 73 Knoedler rows listed (the
+  self-portrait at "$475,000"); Pierre Bonnard 86, all Knoedler;
+  Joshua Reynolds 2926 = 2803 + 123 Knoedler. Bulk URLs:
+  `/data/sales/knoedler.csv` → 404 (the `server.js` static guard
+  now covers `.csv` as well as `.json` — a one-line change this
+  corpus required, its canonical being a CSV); the store path
+  returns the app shell, not data.
+- **Tab prose**: the sales lede and the "About these records"
+  notice in `public/app.js` now name the Knoedler stock books
+  (the per-source counts line was already manifest-driven). No
+  display logic changed — see the open display decision above.
+- **Deploy set**: see `~/workspace/knoedler-release/DEPLOY.md`
+  (data first, the regenerated manifest — the switch — last).
+  `data/sales/knoedler.csv` is NOT part of the deploy, per the
+  standing rule for canonical corpora. No Dockerfile change: the
+  new files sit under the existing `data/` copy.
+
+## Search-by-work Phase 1 built locally (2026-12-02) — NOT released
+
+- **What**: one work-level search over the wire + all 11 sales
+  sources. `scripts/build-work-index.py` (~5 min) emits
+  `data/works/` (561 files, 212 MB): token postings (476 files),
+  groups (27), person idents (27), per-appearance meta (27),
+  artists dictionary, manifest, dedupe map, audit. `lib/works.js`
+  serves `/api/works/search` + `/api/works/group` behind the works
+  rate limiter (60/min/IP, page cap 50); `/data/works/` is a plain
+  404; the home box gains an Artists|Works toggle and `#/works`
+  renders works with their appearances, each appearance linking to
+  its source record. Bands surface per the standing display rule:
+  one quiet meta line with the basis, never badges.
+- **Totals**: 121,367 persons; **1,032,056 appearances** (589,346
+  wire − 884 same-event dedupes + 443,594 sales-only); **42,533
+  groups** (confirmed 6,266 / probable 17,305 / possible 18,962).
+  Confirmed in Phase 1 = the same-event dedupe or a shared Knoedler
+  stock number; a pair carrying two DIFFERENT stock numbers is
+  rejected outright (712,744 such pairs — the veto is what keeps a
+  dealer's same-size series apart). Printed work-dates are rare:
+  9,336 appearances (0.9%) carry one; date logic vetoed 97,411
+  pairs, anachronism 52,608. 209,096 initials-only heading units
+  were withheld as ambiguous rather than force-attached.
+- **Acceptance** (all through the local HTTP pipeline): Ford
+  Madox Brown's Last of England groups at Possible with the
+  Crossley chain in the basis; Brett's Val d'Aosta groups its six
+  appearances (Ruskin + Cooper chains) after a tokeniser fix for
+  spaced/curly apostrophes ("Val d' Aosta"); Osborne's Feeding
+  Chickens at Probable, his Portrait of a Lady nowhere grouped;
+  "bierstadt buffalo" returns seven genuine Knoedler works and no
+  Corcoran row; "landscape" / "portrait of a lady" return the
+  too-common-words notice; the sitter case (Knoedler's anonymous
+  "Portrait of Mrs. Rutherford", A6480) is findable by the
+  sitter's name alone and groups only with itself at Confirmed;
+  the inscribed-title case finds both Hopkins's Canoes in a fog
+  (ungrouped — the two name forms cannot be merged honestly) and
+  Bierstadt's Sand Island at Confirmed. 25-group hand-check
+  recorded in `data/works/audit.json` (`sampleCheck`): no
+  Confirmed/Probable group contradicted by its sources.
+- **⚠️ Capacity — the release blocker**: boot rss ~420 MB with
+  the works layer resident; one broad query peaks ~1.03 GB; the
+  acceptance battery's cumulative high-water is ~1.64 GB on the
+  build machine. Shard loads are batched per query (a two-letter
+  query fell from 42 s to 3.2 s) and both the works shard cache
+  (15 MB byte budget) and the wire letter cache (LRU cap 10, this
+  build) are bounded, but the working set does not fit the
+  512 MB Render starter alongside the 366 MB sales store.
+  **Do not release onto the starter; a 2 GB instance is the
+  recommended precondition.** Deploy pack:
+  `~/workspace/search-by-work/DEPLOY.md`.
+
+## Goupil added as the twelfth source (2026-12-02)
+
+**LOCAL BUILD ONLY — not released.** Owner directed the start
+Dec 2, 2026 ("Can you start on the Goupil? tonight?"), moving it
+in front of the queued Peale fix and the German Sales start; the
+release is a separate joint decision (deploy pack:
+`~/workspace/goupil-release/DEPLOY.md`). The stock books of
+Goupil & Cie, Paris — later Boussod, Valadon & Cie — in the Getty
+Provenance Index's CSV transcription (CC0 1.0, confirmed from the
+dataset's own README; dataset note:
+`~/workspace/goupil/INVENTORY.md`; build note:
+`~/workspace/goupil/BUILD-NOTE.md`), join the store as source
+**`goupil`** ("Goupil"): **43,755 records**, three parts. New
+grand total: **554,064 records across 12 sources**. The build
+mirrors Knoedler's exactly in pattern.
+
+- **Reconciliation**: the CSV holds exactly 43,755 data rows and
+  all 43,755 are loaded — no rows dropped, merged, or split. One
+  row is one EVENT in a work's passage (32,783 distinct
+  `goupil_object_ID`s; 7,870 works have several events, up to 8);
+  events stay separate records, linked only by the object ID in
+  `x`. The 12 PI Record Numbers the source assigns more than
+  once (14 extra rows; G-40475 four times) are distinct events
+  and all load; the PI number is carried in `x` and never used
+  as a key.
+- **Registration**: canonical copy at `data/sales/goupil.csv`
+  (build-time only, like the other corpora — not deployed; the
+  builder parses it with the same zero-dependency CSV reader).
+  The export is wide and ragged — 995 columns, of which the
+  named schema is the first ~120 (through 'Rosetta Handle') and
+  the remaining ~875 ('Column4'…'Column875') are overflow
+  padding, verified empty on every row (re-verified cell-by-cell
+  at audit: 0 non-empty). `loadCSV` now truncates header and
+  rows at the first `Column\d+` header before objectifying;
+  Knoedler's export has no such columns and its store files are
+  byte-identical after the rebuild. `normGoupil` in
+  `scripts/build-sales-store.js`: the Goupil stock number
+  (`stock_book_gno_1`) takes the lot slot, the first citation's
+  page the page slot, the house is "Goupil & Cie" itself. Artist
+  Name 1 stands verbatim as transcribed (no normalisation; the
+  PSCP authority form and the ULAN ID ride in `x`). The sale
+  date takes the date slots; where an entry never sold, the
+  entry date stands in their place (12,485 records) — both
+  dates ride in `x` in full ISO form; 319 records carry no year
+  at all, and a sale year recorded as 0 (157 rows) is no year.
+  Seller 1 → owner, Buyer 1 → buyer. Dimensions (36.1%) → slot
+  18. The haystack adds the authority forms of artist and
+  buyer, the Goupil number and the PI number, as Knoedler's
+  does. Manifest years [1846, 1921] (entries 1846–1918, sales
+  to 1921); the computed record-year span is 1810–1921 —
+  exactly 2 records carry a pre-1846 sale year as transcribed —
+  and the manifest span was kept as registered.
+- **Prices**: the first sale price fills the price slots where
+  the tab's shape carries it faithfully — francs into the franc
+  amount (**31,913** records), sterling split into £sd by the
+  same total-pence rounding as the other corpora (**8**) — with
+  the currency carried as its code (GBP/FRF/USD). Dollars
+  (**125**), florins (**60**) and one mixed "francs 8-8 pounds"
+  leave the amount slots null and ride in `x` in full; the raw
+  amount-and-currency pair also stands in the priceAsPrinted
+  slot. 11,625 records have no first sale-price amount. **No
+  display change is needed** (unlike Knoedler, whose release
+  carried the generic-currency fix): franc prices render from
+  the franc slot, and the generic branch that fix added renders
+  the rest from `x` — verified through the API ("700 francs"
+  from the slot; "250 dollars" via the generic branch).
+- **What rides in `x`** (source-faithful names; empty fields
+  omitted): PI Record No., transaction in the books' French
+  (Vendu 32,232; Non vendu 11,243 + Non Vendu 7; Repris 174;
+  Annulé/Annule 40; Donné 34; Echangé and variants 24; Perdu
+  1), Rosetta Handle (the stock-book page image; 100% of rows),
+  all stock-book citations (every row has at least one; 20,772
+  have two or more, up to eight), the Goupil object ID and
+  event order, artist authority, ULAN ID, STAR record number,
+  nationality, attribution modifiers, second artist (214),
+  object type, materials, subject, genre, entry and sale dates
+  (ISO), purchase price (the Purch. fields — a money object on
+  834 records) with its code/frame/question/location fields,
+  the dealer's cost (the Cost fields — Cost Translation as the
+  amount, a money object on 42,489 records; 867 translations
+  are non-numeric as written, e.g. "580 [rayé]", and ride as
+  `amount_raw`) with cost code/frame/number, sale price in
+  full with its letter code, a second sale price (47 records;
+  two amounts non-numeric as written), seller/buyer authority
+  forms, locations and the buyer's authority address,
+  additional seller (57) and buyer (291), joint owners with
+  shares (1,688), previous owner (489 — prose in this source),
+  previous/post sales, post owner, sale location (17,049),
+  present location (7 records), Description, Verbatim Notes,
+  Editor's Notes and No Name Notes. Two of the source's own
+  header spellings are read as printed: 'Joint Own Sh 33'
+  (the third share) and 'Buy Auth Addr 12' (the second buyer's
+  address).
+- **Information that did not survive**: none of the named
+  schema — every named Goupil field is either a slot or in
+  `x`. The ~875 overflow columns carry no data and are not in
+  the store. Date components recorded as 0 in the source are
+  normalised to absent in the ISO/text forms. A field-by-field
+  audit of all 43,755 store records against the CSV found 0
+  mismatches on every checked field.
+- **Artist reports — YES, via the Seguier/Knoedler-pattern
+  supplement.** `lib/sales.js` gains `buildGoupilIndex` /
+  `goupilForArtist` beside the Knoedler pair, and
+  `lib/report.js` merges them on the same terms (year-sorted,
+  combined cap 600, totals added, withheld reasons surfaced).
+  Resolution keys on the PSCP **authority headings** in `x` —
+  the resolver is the Knoedler discipline word for word (same
+  parser, given-name compatibility, the shared initials guard,
+  ambiguity withholding, descriptor split, no first-token
+  route), and the index applies Knoedler's adaptations,
+  including extracting the Elder/Younger distinction from its
+  parenthetical ("TENIERS, DAVID (THE YOUNGER)") before the
+  parenthetical is stripped; Goupil's other parentheticals
+  (birth years, alternate names — 1,038 headings) keep the
+  Seguier treatment. The ULAN ID rides in `x` for the record;
+  resolution follows the existing heading pattern. The
+  manifest `wire` flag stays **false**, exactly as with
+  Seguier and Knoedler.
+- **Rebuild hygiene**: the store was snapshotted (sha256)
+  before the rebuild and diffed after: all 59 pre-existing
+  store files are byte-identical; the only changes are the
+  regenerated manifest and the seven new Goupil store files.
+- **Local test evidence** (server on port 3215, 2026-12-02):
+  store ready line "554,064 records across 12 sources, game
+  pool 21,859" (pools unchanged — Graves-only by construction),
+  ready in ~2.4 s at rss 425 MB on the build machine (the
+  instance has been on the 2 GB Standard plan since the
+  search-by-work release the same evening). `/api/sales/counts`
+  → totalRecords 554064 with goupil 43755 and every other
+  source at its previous count; Goupil-only empty query →
+  43,755; `q=corot&source=goupil` → 1,015 (exactly the CSV's
+  count under the heading "COROT, JEAN BAPTISTE CAMILLE");
+  `pageSize=500` → capped at 50. The G-3464 record as served:
+  Corot, "[sans titre]", lot 2490, March 1867, buyer "M.
+  Petit", 700 francs in the franc slot, dealer cost 400
+  francs, citation book 3 p. 108 row 2. Reports: Corot
+  (Q148475) atlasSalesTotal 1,644 = wire 159 + Seguier 1 +
+  Knoedler 469 + Goupil **1,015** (the full heading, listed at
+  the 300 cap); Rembrandt van Rijn 786 = 772 baseline + **14**
+  Goupil (the heading "REMBRANDT HARMENSZ. VAN RIJN" carries
+  exactly 14 in the CSV), the Knoedler supplement unchanged at
+  73 rows including the Mellon self-portrait at "$475,000".
+  Rembrandt Peale's report is **unchanged** — total 303
+  (Redford 187, Seguier 94, Knoedler 22) with zero Goupil rows:
+  the known contamination defect (the comma-less ULAN variant
+  "peale rembrandt" parsing onto van Rijn's surname in the wire
+  and supplement paths) is neither fixed nor extended by this
+  build — Goupil holds no Peale heading and files nothing under
+  that surname key — and its fix is a separate job. Bulk URLs:
+  `/data/sales/goupil.csv` → 404 (the `server.js` static guard
+  already covered `.csv` from the Knoedler build; no server.js
+  change was needed); the store path returns the app shell,
+  not data.
+- **Tab prose**: the sales lede and the "About these records"
+  notice in `public/app.js` now name the Goupil stock books
+  alongside Knoedler's (the per-source counts line was already
+  manifest-driven). No display logic changed — see the prices
+  note above.
+- **Deploy set**: see `~/workspace/goupil-release/DEPLOY.md`
+  (data first, the regenerated manifest — the switch — last).
+  `data/sales/goupil.csv` is NOT part of the deploy, per the
+  standing rule for canonical corpora. No Dockerfile change:
+  the new files sit under the existing `data/` copy.
+
+## American Art Annual added as the eighteenth source (2026-12-23)
+
+- **What it is**: the "Art Sales" sections of the *American Art
+  Annual*, vols. 12–13 and 15–27 (seasons 1914–15 to 1929–30) —
+  32,227 lot records compiled by the Annual from the monthly
+  bulletin *American Art Sales*: artist heading, title, size,
+  buyer and price (dollars) as printed; vols. 12–20 list the
+  sales alphabetically by artist, vols. 21–27 grouped by gallery
+  against each volume's printed List of Sales. Canonical file
+  `data/sales/aaa-all.json` (build-time only, never deployed),
+  merged from the per-volume records of
+  `~/workspace/american-art-annual` (build record: STATUS.md
+  there). Source id `american-art-annual`, kind historic,
+  wire: false — like APC it has no artist-report supplement.
+- **Authorisation and QA gate**: John authorised release on
+  Dec 23, 2026, expressly conditional on the data being "parsed
+  and managed" to the gatekeeper's satisfaction. The Dec 23 QA
+  (scripts and numbers in `~/workspace/aaa-release/`) found:
+  per-volume counts reconcile exactly with the build's own
+  tables (34,423 built across vols. 12–27); prices numeric on
+  100% of priced records (93.9% of records priced); no duplicate
+  records (three candidate pairs resolved as distinct lots);
+  top prices are the documented ones (Gainsborough's *Harvest
+  Waggon*, $360,000, Apr. 1928; Rembrandt's *Titus*, $270,000,
+  Feb. 1927). An 80-record stratified spot-check against the
+  volumes' own PDF pages (clean and flagged strata) found the
+  artist/title/price present on the record's page at 92–100%.
+  Known limits, quantified rather than hidden: 11.0% of records
+  carry field-separation garble from the column-interleaved OCR
+  text layers (flagged, below); 2.3% of records have no title
+  (the lot line's title text did not survive extraction; artist,
+  lot, sale and price stand); 12.8% have no sale date (the lot
+  line prints the sale name only); adjacent-lot price swaps on
+  heavily interleaved pages remain a stated limit of the build.
+- **Vol. 14 held out**: the 1917 volume's scan text layer is
+  severely column-interleaved — the build captured ~72% of its
+  stated count and 38% of its records are garble-marked, three
+  times the corpus rate. It fails the gate and is NOT in this
+  release; its 2,196 records stay in the workspace corpus
+  untouched, awaiting re-OCR. The manifest blurb says so on the
+  site. (Release total is therefore 32,227, not 34,423.)
+- **Mapping** (`normAAA` in `scripts/build-sales-store.js`,
+  fully documented at the function): the common 20-slot shape.
+  Three normalisations, all of OCR-layer artefacts, none of
+  values: whitespace collapse (the text layers space their
+  tokens); Greek/Cyrillic homoglyph codepoints mapped back to
+  the Latin letters the page prints (719 artist fields, 434
+  titles — names now search as printed); leading leader/rule
+  fragments stripped from titles. The artist heading splits at
+  its first ':' or ';' into name and remainder (dates,
+  nationality, qualifiers); separator-less headings stand
+  whole. Prices ride as `x.sale_price {amount, USD}` (the
+  Bénézit dollar route) with the price column's figure verbatim
+  in priceAsPrinted; £sd/franc slots null. Dimensions are the
+  build's flagged fraction repairs where made (as-extracted
+  string and repair basis in x), else the size as extracted;
+  prose-swallowed size strings (>45 chars) are not displayed
+  and ride in x. Garble-marked and size-suspect records carry
+  flag bit 2 and the caveat in the note (Bénézit pattern).
+  Sale identity is the build's control-matched canonical
+  gallery where matched, else the parsed gallery or the lot
+  line's printed sale short name; control fields ride in x.
+- **Build**: `node scripts/build-sales-store.js` — all 18
+  sources at expected counts; american-art-annual 32,227
+  records in 2 parts, span 1910–1930, 10,343 distinct artist
+  headings; store total 871,833 (was 839,606 after the
+  Collector sources, 836,127 before them); every store file
+  ≤ 19 MB.
+- **Local verification** (server on port 3199, 2026-12-24):
+  `/api/sales/counts` → 18 sources, totalRecords 871833,
+  american-art-annual 32227. Searches: "gainsborough harvest"
+  → *The Harvest Waggon*, $360,000, Apr. 27–28 1928, folio
+  p. 460, flags 0; "navahjo" → Couse's *Navahjo Weaver*
+  (leader fragment gone, period spelling kept), $400;
+  "corot" → 263 records across the run; a garble-marked record
+  shows flags 2 with the caveat note and no dimensions.
+- **Deploy set**: see `~/workspace/aaa-release/DEPLOY.md`
+  (data first, the regenerated manifest — the switch — last).
+  `data/sales/aaa-all.json` is NOT part of the deploy, per the
+  standing rule for canonical corpora. No app.js, lib, server
+  or Dockerfile change: the tab's source list is manifest-
+  driven and the new files sit under the existing `data/`
+  copy. The Collector release (sources 16–17) must land first
+  or with this one — the manifest in this build already
+  carries both.
