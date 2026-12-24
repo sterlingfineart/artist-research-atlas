@@ -558,8 +558,35 @@
      "count": 19
     }
    ]
+  },
+  {
+   "id": "american-art-annual",
+   "file": "aaa-all.json",
+   "label": "American Art Annual — Art Sales (1915–1930)",
+   "short": "Am. Art Annual",
+   "count": 32227,
+   "years": [
+    1910,
+    1930
+   ],
+   "blurb": "The “Art Sales” sections of the American Art Annual, vols. 12–13 and 15–27 (the seasons 1914–15 to 1929–30): the American saleroom’s results as the Annual compiled them from the monthly bulletin American Art Sales — artist, work, size, buyer and price as printed, in dollars; the earlier volumes list the sales alphabetically by artist, the later ones grouped by gallery. The text is OCR-derived from the printed volumes; the minority of records whose fields the extraction could not separate cleanly carry that caveat on the record. Vol. 14 (1917) is not in this release: its scan’s text layer is severely column-interleaved and the volume awaits re-OCR.",
+   "kind": "historic",
+   "wire": false,
+   "artistsFile": "american-art-annual.artists.json",
+   "parts": [
+    {
+     "jsonl": "american-art-annual.part-000.jsonl",
+     "idx": "american-art-annual.part-000.idx.json",
+     "count": 30815
+    },
+    {
+     "jsonl": "american-art-annual.part-001.jsonl",
+     "idx": "american-art-annual.part-001.idx.json",
+     "count": 1412
+    }
+   ]
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 839606
+ "totalRecords": 871833
 }
