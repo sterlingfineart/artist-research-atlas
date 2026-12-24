@@ -514,8 +514,52 @@
      "count": 8
     }
    ]
+  },
+  {
+   "id": "collector-sales",
+   "file": "collector-sales.json",
+   "label": "The Collector and Art Critic — Sales columns (1899–1907)",
+   "short": "Collector Sales",
+   "count": 3460,
+   "years": [
+    1864,
+    1906
+   ],
+   "blurb": "The “Sales” columns of The Collector and Art Critic (New York, 1899–1907): 3,460 priced sale reports — the New York, London and Paris salerooms as the journal reported them, issue by issue. Every figure was verified against the printed page image in December 2026: 3,088 as printed and 372 corrected, the corrected records carrying their first-pass reading in the data. Prices stand as the journal reported them, in the currency printed — dollars, francs, pounds, shillings or guineas — as reported prices, not hammer records. Two further entries could not be verified against the page image and are held out: a Jongkind whose price stands on a leaf the Internet Archive item does not include, and a Jan Beerstraaten withdrawn after a $450 bid — a bid on a withdrawn lot is not a price, and it is not carried as one.",
+   "kind": "modern",
+   "wire": false,
+   "artistsFile": "collector-sales.artists.json",
+   "parts": [
+    {
+     "jsonl": "collector-sales.part-000.jsonl",
+     "idx": "collector-sales.part-000.idx.json",
+     "count": 3460
+    }
+   ]
+  },
+  {
+   "id": "collector-dealer",
+   "file": "collector-dealer.json",
+   "label": "The Collector and Art Critic — Dealer offerings & advertisements (1899–1905)",
+   "short": "Collector Offerings",
+   "count": 19,
+   "years": [
+    1899,
+    1905
+   ],
+   "blurb": "Dealer offerings and advertisements in The Collector and Art Critic (New York, 1899–1905): 19 specific works offered in the journal’s advertising and classified pages, 13 of them in J. W. Bouton’s list of February 1900. Offerings, not sales — no result is recorded for any of them. Only one carries an asking price: the Berlin Photographic Co.’s $5 photogravure of Rembrandt’s “Polish Rider”, a reproduction, and recorded as one.",
+   "kind": "modern",
+   "wire": false,
+   "artistsFile": "collector-dealer.artists.json",
+   "parts": [
+    {
+     "jsonl": "collector-dealer.part-000.jsonl",
+     "idx": "collector-dealer.part-000.idx.json",
+     "count": 19
+    }
+   ]
   }
  ],
  "conversionsBaseYear": 2025,
- "totalRecords": 836127
+ "totalRecords": 839606
 }

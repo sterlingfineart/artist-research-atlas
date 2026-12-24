@@ -1,0 +1,773 @@
+{
+ "source": "collector-dealer",
+ "label": "The Collector and Art Critic — Dealer offerings & advertisements (1899–1905)",
+ "records": [
+  {
+   "artist": "REMBRANDT",
+   "city": "14 East 23d Street, New York",
+   "currency": "USD",
+   "dimensions": "15x18 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "BERLIN PHOTOGRAPHIC CO.",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1899-04-15",
+   "lot": null,
+   "medium": "photogravure",
+   "note": "[reproduction product] A fine photogravure taken directly from the original in the collection of Count Tarnowski in Krakau, printed on Van Gelder paper. Headed 'JUST PUBLISHED'. Title verified against the page image. Special catalogue of the firm's standard series of Masterpieces of Ancient Art offered at 10 cents in stamps. Asking price $5.00, title and dimensions read from the IA page image of jstor-25435178 (journal p. 15), 2026-12-23. Pass-1 OCR title garble preserved in title_pass1_ocr.",
+   "price_as_reported": "$5.00 (asking price)",
+   "price_basis": "asking price",
+   "price_status": "verified against page image",
+   "price_with_premium": null,
+   "sale_date": "1899-04-15",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 15 April 1899",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Back Matter”, issue of 15 April 1899",
+   "source_url": "https://www.jstor.org/stable/25435178",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Back Matter”, issue of 15 April 1899",
+     "url": "https://www.jstor.org/stable/25435178"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "The Polish Rider",
+   "work_year": null,
+   "title_pass1_ocr": "COe Polish Kider",
+   "journal_page": "15"
+  },
+  {
+   "artist": "BRANGWYN",
+   "city": "care THE COLLECTOR AND ART CRITIC 13 West 28th Street NEW YORK",
+   "currency": null,
+   "dimensions": "48½ x 38½ inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "H. H. H.",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1899-09-01",
+   "lot": null,
+   "medium": null,
+   "note": "Anonymous classified 'For Sale' notice (not a named dealer), verified against the IA page image: 'BRANGWYN / For Sale.—One of the best known and most important examples of this Artist — 48½ x 38½ inches — from a Private Collection.' No title printed, no price. The same standing notice appears in the Oct. 15, 1899 Front Matter (jstor-25435266, recorded in batch 1899); the editor's note in the Sept. 1, 1899 issue (jstor-25435249) says the advertisement appeared 'in the last and in this number', i.e. Aug. 1 and Sept. 1, 1899 — the August appearance is not in the held Aug. 1 back-matter slice.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1899-09-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 September 1899",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Art and Life”, issue of 1 September 1899",
+   "source_url": "https://www.jstor.org/stable/25435263",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Art and Life”, issue of 1 September 1899",
+     "url": "https://www.jstor.org/stable/25435263"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "",
+   "work_year": null,
+   "journal_page": "110"
+  },
+  {
+   "artist": "BRANGWYN",
+   "city": "care THE COLLECTOR AND ART CRITIC 13 West 28th Street NEW YORK",
+   "currency": null,
+   "dimensions": "48½ x 38½ inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "H. H. H.",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1899-10-15",
+   "lot": null,
+   "medium": null,
+   "note": "Anonymous classified 'For Sale' notice (not a named dealer): 'One of the best known and most important examples of this Artist — from a Private Collection.' No title printed for the work. Fractional dimensions garbled in this slice's OCR [reading doubtful] — read as 48½ x 38½ inches from the page image of the same notice in the Sept. 1, 1899 issue. Fractional dimensions read from the IA page image of the same standing classified in the Sept. 1, 1899 issue (journal p. 110), 2026-12-23; the Oct. 15 printing is the same notice (see dealer-offerings-pass1.md).",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1899-10-15",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 15 October 1899",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 15 October 1899",
+   "source_url": "https://www.jstor.org/stable/25435266",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 15 October 1899",
+     "url": "https://www.jstor.org/stable/25435266"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "",
+   "work_year": null,
+   "dimensions_pass1_ocr": "48^x38^ inches"
+  },
+  {
+   "artist": "Caspar Netcher",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "30x28 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "Comprising the artist seated before his easel surrounded by his wife and three children, the faces finished with microscopic minuteness. In black ebony frame. Painted with great brilliancy of color; the portraits finished with the careful detail of ivory miniatures.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Family Group",
+   "work_year": null
+  },
+  {
+   "artist": "Cornelius Jansen",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "19x24 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "A most life-like portrait, in gilt frame. No subject/title heading for this work appears in the OCR text; the accompanying quoted passage (James's 'Painters and their Works') describes Jansen's career in England, 1618-1648. [reading doubtful]",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "",
+   "work_year": null
+  },
+  {
+   "artist": "Dante G. Rosetti",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "24x20 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "The two principal figures represent Rosetti's brother and Mrs. Dante G. Rosetti, the model from which he painted his principal female figures. In frame and shadow box. Artist name as printed ('Rosetti').",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Italian Fortune Teller",
+   "work_year": null
+  },
+  {
+   "artist": "Henry Bone, R. A.",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "8x6 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": "Enamel",
+   "note": "Enamel by Henry Bone, R.A., enamel painter to his majesty Geo. IV., after the original by Vandyke in the Collection of the Earl of Clarendon at Grove, Herts. An extremely fine example of the artist. In a curious old tortoise-shell frame. Subject described as Poet, Traveller, Military Officer, Vice-Admiral, Governor of Dover Castle, etc., born 1508, died 1670 (dates as printed).",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Admiral Sir John Minnes",
+   "work_year": null
+  },
+  {
+   "artist": "Major Andre",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "24x30 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "Painted by Himself. Half length. The present portrait, executed with great fidelity and most brilliant in tone and color, places him in a high rank as a portrait painter. Photographs of any or all of the works in this list will be sent for inspection if desired (printed at foot of list).",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Major Andre",
+   "work_year": null
+  },
+  {
+   "artist": "Pierre Mignard",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "39x29 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "A beautiful example of the famous artist, in an elaborate gilt frame. Title as printed, with superscript abbreviation 'M^me'.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Portrait of M^me de Montespan",
+   "work_year": null
+  },
+  {
+   "artist": "Qainsborough",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": null,
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "A fine specimen of the world-renowned artist. Artist heading printed 'Qainsborough' in the OCR text. [reading doubtful]",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Mrs. Fitz Herbert (Mistress of Geo. IV)",
+   "work_year": null
+  },
+  {
+   "artist": "Richard Evans",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "43x29 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": "oil",
+   "note": "An oil portrait of John Philip Kemble in the character of Coriolanus, worthy of a place of honor in any dramatic collection. The work is from the brush of a pupil of Sir Thomas Lawrence; represents the tragedian seated, with a scroll unrolled upon his lap, in the interior of a palace colonnade. In massive gold frame.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "\" Kemble, as Coriolanus.\"",
+   "work_year": null
+  },
+  {
+   "artist": "School of Rembrandt",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "20x24 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "A fine characteristic example, in ebonized frame. From one of the finest collections ever sold in England.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Portrait of an Old Woman",
+   "work_year": null
+  },
+  {
+   "artist": "Sir David Wilkie",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "24x30 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "Portraits of Wilkie's father, mother and sister. Details worked out with the greatest care; color superb in its mellow and harmonious ripeness; a work of a quality rarely represented out of England. For subject and style it belongs to the period of the 'Rent Day' and the 'Village Politicians.'",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Wilkie Family",
+   "work_year": null
+  },
+  {
+   "artist": "Sir Joshua Reynolds",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "19x24 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "A masterpiece, and was evidently painted by Sir Joshua in the zenith of his career. One of the best examples of the artist ever seen in this country.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Edmund Burke",
+   "work_year": null
+  },
+  {
+   "artist": "Sir Peter Lely",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "30x25 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": null,
+   "note": "In handsome gilt frame.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "Duchess of Portsmouth",
+   "work_year": null
+  },
+  {
+   "artist": "William Etty",
+   "city": "10 West 28th Street, New York",
+   "currency": null,
+   "dimensions": "9x7 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "J. W. BOUTON",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1900-02-01",
+   "lot": null,
+   "medium": "ivory",
+   "note": "Painted on ivory in the miniature style. A fine specimen of this artist's brilliant coloring. In a very elaborate gilt-bronze frame in the Renaissance and Empire style.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1900-02-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 February 1900",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+   "source_url": "https://www.jstor.org/stable/25435351",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Front Matter”, issue of 1 February 1900",
+     "url": "https://www.jstor.org/stable/25435351"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "A Bacchante",
+   "work_year": null
+  },
+  {
+   "artist": "D. W. Tryon",
+   "city": "office The Collector and Art Critic",
+   "currency": null,
+   "dimensions": "26x30",
+   "estimate": null,
+   "hammer": null,
+   "house": "X. Y. Z.",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1905-06-01",
+   "lot": null,
+   "medium": null,
+   "note": "Anonymous classified notice on the issue's masthead page, verified against the IA page image: 'FOR SALE.—An important example of D. W. Tryon, 26x30, at a very reasonable price. Apply X. Y. Z., office The Collector and Art Critic.' No figure printed — 'a very reasonable price' is the whole of the price statement. No title printed.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1905-06-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 June 1905",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Oriental Ceramic Art”, issue of 1 June 1905",
+   "source_url": "https://www.jstor.org/stable/25435527",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Oriental Ceramic Art”, issue of 1 June 1905",
+     "url": "https://www.jstor.org/stable/25435527"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "",
+   "work_year": null,
+   "journal_page": "1"
+  },
+  {
+   "artist": "Jean Baptist Simeon Chardin",
+   "city": "Information can be had from The Collector and Art Critic",
+   "currency": null,
+   "dimensions": "13½x10 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "[no name printed]",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1905-06-01",
+   "lot": null,
+   "medium": "panels",
+   "note": "Anonymous classified notice on the issue's masthead page (Vol. III, No. 8, June 1905), verified against the IA page image: 'FOR SALE.—Two examples by Jean Baptist Simeon Chardin, panels, 13½x10 inches. Information can be had from The Collector and Art Critic.' Two examples offered in the one notice; this record is the first of the two. No titles printed. The same page is carried in the overlapping slice jstor-25435528.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1905-06-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 June 1905",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Oriental Ceramic Art”, issue of 1 June 1905",
+   "source_url": "https://www.jstor.org/stable/25435527",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Oriental Ceramic Art”, issue of 1 June 1905",
+     "url": "https://www.jstor.org/stable/25435527"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "",
+   "work_year": null,
+   "journal_page": "1"
+  },
+  {
+   "artist": "Jean Baptist Simeon Chardin",
+   "city": "Information can be had from The Collector and Art Critic",
+   "currency": null,
+   "dimensions": "13½x10 inches",
+   "estimate": null,
+   "hammer": null,
+   "house": "[no name printed]",
+   "image_source": null,
+   "image_url": null,
+   "journal_issue": "1905-06-01",
+   "lot": null,
+   "medium": "panels",
+   "note": "Second of the two examples in the same classified notice (see the companion record): 'FOR SALE.—Two examples by Jean Baptist Simeon Chardin, panels, 13½x10 inches.' Verified against the IA page image. No titles printed.",
+   "price_as_reported": null,
+   "price_basis": null,
+   "price_status": "OCR — unverified",
+   "price_with_premium": null,
+   "sale_date": "1905-06-01",
+   "sale_name": "Offering in The Collector and Art Critic, issue of 1 June 1905",
+   "sale_type": "dealer offering",
+   "series_note": {
+    "href": "#/collector",
+    "link_label": "The Collector and Art Critic in the Atlas",
+    "text": "Offered in the advertising pages of The Collector and Art Critic (New York) — an offering, not a sale"
+   },
+   "source_class": "dealer advertisement / classified offering",
+   "source_name": "The Collector and Art Critic — “Oriental Ceramic Art”, issue of 1 June 1905",
+   "source_url": "https://www.jstor.org/stable/25435527",
+   "sources": [
+    {
+     "name": "The Collector and Art Critic — “Oriental Ceramic Art”, issue of 1 June 1905",
+     "url": "https://www.jstor.org/stable/25435527"
+    }
+   ],
+   "status": "offered",
+   "w_number": null,
+   "work_title": "",
+   "work_year": null,
+   "journal_page": "1"
+  }
+ ]
+}
